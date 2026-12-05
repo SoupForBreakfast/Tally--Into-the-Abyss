@@ -618,7 +618,7 @@ const QUESTS=[
 function checkQuests(){for(const q of QUESTS)if(!meta.quests.includes(q.id)&&q.c()){meta.quests.push(q.id);meta.essence+=q.r;saveMeta();sys(`Auftrag erfüllt: ${q.t} · +${q.r} ✧`)}}
 const INTRO=['Varga sitzt am Feuer neben der Grube. Ihr linker Ärmel ist leer.\n„Das da ist der Riss. Wie tief er geht, weiß keiner. Die Gänge sind jede Nacht anders.“',
 '„Unten gibt es Erz, alte Waffen und Kram, den die Händler gut bezahlen. Früher kam kaum jemand zurück.“',
-'„Dann hat die erste Expedition den Stein da gefunden. Er lag einfach da.“\n„Wer sein Blut draufgibt, ist an ihn gebunden. Stirbst du unten, wachst du hier oben wieder auf. Was du dabeihattest, ist weg. Du nicht.“',
+'„Dann hat die erste Expedition den Stein da gefunden. Damals ging er einem bis zum Knie.“ Sie nickt zu dem schwarzen Fels hinter dir, der höher ist als jedes Zelt im Lager.\n„Wer sein Blut draufgibt, ist an ihn gebunden. Stirbst du unten, wachst du hier oben wieder auf. Was du dabeihattest, ist weg. Du nicht.“',
 '„Seitdem gehen jeden Tag Leute runter. Ankerträger.“\n„Du bist neu in der Stadt, hast kein Geld und niemanden. So jemanden nimmt der Orden.“',
 'Sie nimmt deine Hand, ritzt sie mit dem Messer auf und drückt sie auf den Stein. Er ist eiskalt. In der Brust zieht es, als hinge da jetzt ein Faden dran.\n„Ich bin Varga. Jetzt gehörst du dazu. Komm, ich zeig dir, wie man da unten den ersten Tag überlebt.“'];
 const TUT_END=[
