@@ -13,6 +13,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="TALLY">
 <style>
+html,body{max-width:100%;overflow-x:hidden}
+#log,#scene,.small,.dim,pre,code,td{overflow-wrap:anywhere}
+pre{white-space:pre-wrap}
+img,svg,video,canvas,table{max-width:100%}
+
 :root{--bg:#0c0c0e;--fg:#d9d6cf;--dim:#77746d;--line:#2b2b30;--accent:#6fb3ff;--red:#d65a5a;--gold:#d9b45a;--green:#80c784;--purple:#b98bff;--orange:#ff9d4d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.45}
@@ -210,6 +215,7 @@ body.lowhp #stage{animation:lowhp 1s ease-in-out infinite}
 <div class="foot">Fortschritt wird in diesem Browser gespeichert.</div>
 </div>
 <script>
+(function(){function fz(){try{var d=document.documentElement;d.style.zoom='';var sw=screen.width,iw=innerWidth;if(matchMedia('(pointer:coarse)').matches&&sw>0&&iw>sw*1.15){d.style.zoom=(iw/sw).toFixed(3)}}catch(e){}}fz();addEventListener('resize',fz);addEventListener('orientationchange',function(){setTimeout(fz,300)})})();
 const $=s=>document.querySelector(s);
 let _rng=Math.random;const R=()=>_rng(), ri=(a,b)=>Math.floor(R()*(b-a+1))+a, pick=a=>a[Math.floor(R()*a.length)];
 const BAL={xpB:16,xpE:1.4,lh:3,laEvery:1,ia:.55,id:.25,ih:1.6,eh:1.042,ea:1.031,ed:.4,bb:3.6,bs:2.8};
@@ -327,11 +333,12 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
-/* Anonyme Laufberichte (nur mit Einwilligung). Supabase-Tabelle runs: nur Einfügen erlaubt, Lesen gesperrt. */
-const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndjaXFyZnd0anZxYnJwZGZxa3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0OTE3OTMsImV4cCI6MjExMjA2Nzc5M30.BYn1SGOQJKkXQKRrh5jyI22hXWEKbS-wX9TnHd-FNQg',v:'1'};
+/* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
+const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:'1'};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
+document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
 function rptPid(){if(!meta.pid){let r='';try{r=crypto.randomUUID()}catch(e){r='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}meta.pid=r;saveMeta()}return meta.pid}
-function rptSend(){try{if(!RPT.url||meta.share!==1||!meta.lastRun||!meta.lastRunT||meta.sentT===meta.lastRunT)return;const T=meta.lastRunT;fetch(RPT.url,{method:'POST',headers:{'Content-Type':'application/json',apikey:RPT.key,Authorization:'Bearer '+RPT.key,Prefer:'return=minimal'},body:JSON.stringify({pid:rptPid(),ver:RPT.v,report:rlReport()})}).then(r=>{if(r.ok){meta.sentT=T;saveMeta()}}).catch(()=>{})}catch(e){}}
+function rptSend(){try{if(!RPT.url||meta.share!==1||!meta.lastRun||!meta.lastRunT||meta.sentT===meta.lastRunT)return;const T=meta.lastRunT;fetch(RPT.url,{method:'POST',headers:{'Content-Type':'application/json',apikey:RPT.key,Prefer:'return=minimal'},body:JSON.stringify({pid:rptPid(),ver:RPT.v,report:rlReport()})}).then(r=>{if(r.ok){meta.sentT=T;saveMeta()}}).catch(()=>{})}catch(e){}}
 const SIGN={'Brakk, der Grubenoger':5,'Goblinhäuptling Krag':10,'Morvane, die Grabhüterin':15,'Der Knochenkönig':20,'Die Aschenbrut':25,'Ignaroth, Herr der Glut':30,'Skadi, die Eiswächterin':35,'Hrimfang der Ewige':40,'Der Leerenhüter':45,'Das Namenlose':50,'Die Weberin des Grundes':55,'Joren, der Seilmann':60,'Der Vergessene König':65,'Ysolde, die Kartenzeichnerin':70,'Der Hohle Stern':75,'Bruder Aldo, der Laternenträger':80,'Der Erste Anker':85,'Vargas Schatten':90,'Das Ungezählte':95,
 'Brakk, der Entfesselte':'vbrakk','Vurm, der Stollenfresser':'vurm','Grinna, die Kesselmutter':'grinna','Sorvald, der Totengräber':'sorvald','Der Gebeinchor':'chor','Ossa-Kar, die Glutmutter':'ossakar','Der Erloschene':'erloschen','Skadi und Svala':'zwillinge','Der Gefrorene Orden':'orden12','Echo deiner selbst':'echo','Der Stein':'stein'};
 const SIGD={5:'Einsturz',10:'Plünderer',15:'Gebet',20:'Thron',25:'Glutkern',30:'Aufheizen',35:'Kälte',40:'Eismantel',45:'Ernte',50:'Dein Name',55:'Kokon',60:'Strick',65:'Masken',70:'Vorhersage',75:'Lichthunger',80:'Laterne',85:'Bindung',90:'Zwei Arme',95:'Fünferstrich',
