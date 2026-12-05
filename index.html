@@ -616,12 +616,11 @@ const QUESTS=[
 {id:'lift',t:'Fahr mit dem Förderkorb hoch',c:()=>!!meta.lifted,r:80},
 ];
 function checkQuests(){for(const q of QUESTS)if(!meta.quests.includes(q.id)&&q.c()){meta.quests.push(q.id);meta.essence+=q.r;saveMeta();sys(`Auftrag erfüllt: ${q.t} · +${q.r} ✧`)}}
-const INTRO=[
-'Unter der Stadt Aschwald liegt der Riss. Keiner weiß, wie tief er geht. Jede Nacht verschieben sich seine Gänge, als würde da unten jemand umräumen.',
-'Wer hinabsteigt, findet Erz, alte Waffen und Dinge, für die Händler viel Geld bezahlen. Früher kam fast niemand zurück.\nDann fand die erste Expedition den Ankerstein.',
-'Wer sein Blut auf den Stein gibt, ist an ihn gebunden. Stirbt er unten, wacht er oben neben dem Stein wieder auf. Waffen und Gold sind dann weg, aber er lebt.\nSeitdem gehen jeden Tag Leute runter. Man nennt sie Ankerträger.',
-'Du bist seit einer Woche in Aschwald. Kein Geld, keine Familie, nichts, was dich irgendwo hält.\nGenau solche Leute nimmt der Orden.',
-'Eine Frau mit nur einem Arm ritzt dir mit einem Messer die Hand auf und drückt sie auf den Stein. Er ist eiskalt. Es zieht in der Brust, als würde dir jemand einen Faden durchs Herz fädeln.\n„Ich bin Varga“, sagt sie. „So. Jetzt gehörst du dazu. Komm mit, ich zeig dir, wie man da unten nicht gleich am ersten Tag draufgeht.“'];
+const INTRO=['Am Rand der Grube brennt ein Feuer. Eine Frau sitzt daneben, der linke Ärmel ihres Mantels ist leer und festgesteckt. Sie sieht dich nicht an, als sie spricht.\n„Da unten liegt der Riss. Keiner weiß, wie tief er geht. Jede Nacht verschieben sich die Gänge, als würde da unten jemand umräumen. Hör nachts mal genau hin. Dann hörst du es.“',
+'„Die Leute gehen runter für Erz. Für alte Waffen. Für Zeug, für das dir die Händler in Aschwald mehr zahlen, als dein Leben wert ist.“\nSie stochert im Feuer. „Früher kam fast keiner zurück. Ich hab Freunde da unten gelassen, die hatten nicht mal Zeit zu schreien.“',
+'„Dann hat die erste Expedition den Stein gefunden. Sagen sie jedenfalls.“ Sie nickt zu dem schwarzen Fels hinter dir. „Ich sag: Der lag da und hat gewartet.“\n„Wer sein Blut draufgibt, gehört ihm. Stirbst du unten, wachst du hier oben wieder auf. Ohne Gold, ohne Waffen, nackt wie ein Neugeborenes. Aber du atmest. Seitdem gehen jeden Tag Leute runter. Ankerträger nennen sie uns. Klingt nach was. Ist es nicht.“',
+'Jetzt sieht sie dich an. Lange.\n„Du bist seit einer Woche in der Stadt. Ich hab dich gesehen. Du schläfst hinter dem Gerberhaus und isst, was die Hunde übrig lassen. Keiner fragt nach dir. Keiner weint, wenn du nicht wiederkommst.“\n„Genau solche wie dich nimmt der Orden.“ Sie sagt es nicht gemein. Eher so, als täte es ihr leid.',
+'Sie steht auf und zieht ein Messer. Bevor du zurückweichen kannst, packt sie deine Hand, ritzt sie auf und presst sie auf den Stein. Er ist eiskalt. Etwas fährt dir durch die Brust, als würde dir jemand einen Faden durchs Herz fädeln. Und am anderen Ende zieht jemand zurück.\n„Varga“, sagt sie und lässt dich los. „So heiß ich. Du gehörst jetzt dazu, ob du willst oder nicht.“\nSie wischt das Messer am Mantel ab. „Komm. Ich zeig dir, wie man da unten nicht gleich am ersten Tag stirbt. Den Rest lernst du beim Sterben.“'];
 const TUT_END=[
 'Varga wartet oben am Rand der Grube und hält dir die Hand hin.\n„Na also. Geht doch.“',
 '„Eins musst du wissen: Unten wirst du sterben, und zwar öfter. Dann wachst du hier am Stein auf, und alles, was du dabeihattest, ist weg. Gold, Waffen, alles.“',
