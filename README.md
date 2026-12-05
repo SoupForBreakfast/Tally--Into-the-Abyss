@@ -43,3 +43,5 @@ Beim ersten Start fragt das Spiel, ob nach jedem Abstieg ein Laufbericht geteilt
 - Inhalt: der Laufbericht des Spiels (Etage, Todesursache, Entscheidungen, Werte) und die Version der Einwilligung.
 - Kein Name, keine E-Mail-Adresse. Eine zufällige Spieler-Nummer verbindet die Läufe eines Geräts miteinander.
 - Zeitpunkt und Version der Zustimmung werden im Spielstand des Geräts gespeichert (meta.shareAt, meta.shareV).
+- Speicherort: eine Supabase-Datenbank in Frankfurt (EU). Das Spiel darf dort nur Berichte einliefern, nicht lesen.
+- Die Datenbank-Tabelle speichert keine IP-Adressen. Wie bei jedem Webserver kann der Anbieter beim Empfang aber technisch bedingt die IP-Adresse in seinen Server-Protokollen erfassen, die er nach einer gewissen Zeit wieder löscht. Diese Protokolle werden nicht mit den Laufberichten verknüpft.
