@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""RISS-Prüfstand: Bot-Simulation, Fehlerwächter und Inhaltstest.
+Aufruf: python3 tools/sim.py [runs_pro_klasse] [lager_stufe]
+"""
+import asyncio, os, sys, json
+from playwright.async_api import async_playwright
+
+ROOT = '/home/claude'
+RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
+PROF = sys.argv[2] if len(sys.argv) > 2 else 'mid'
+CONTENT = 'nocontent' not in sys.argv
+
+BOT_JS = r"""
+() => {
+  window.__B = [];
+  if (!window.__meta0) window.__meta0 = JSON.stringify(meta);
+  const _btn = window.__btn0 || window.btn; window.__btn0 = _btn;
+  window.btn = function(par, label, fn, o = {}) { const b = _btn(par, label, fn, o); window.__B.push({label: String(label).replace(/<[^>]+>/g, ''), fn, dis: !!o.dis, sub: String(o.sub || '').replace(/<[^>]+>/g, '')}); return b; };
+  window.sayQ = () => {}; window.smp = () => {}; try { AU.on = false } catch (e) {}
+  window.__issues = [];
+  const bad = v => typeof v === 'number' && !isFinite(v);
+  window.__check = (tag) => {
+    if (!P) return;
+    const vals = {hp: P.hp, maxHp: maxHp(), atk: atk(), def: def(), crit: crit(), dodge: dodge(), gold: P.gold, ess: P.ess, potions: P.potions};
+    if (E) Object.assign(vals, {eHp: E.hp, eMax: E.maxHp, eAtk: E.atk, eDef: E.def});
+    for (const k in vals) { const v = vals[k]; if (bad(v) || (typeof v === 'number' && isNaN(v)) || (k !== 'hp' && k !== 'eHp' && v < 0) || (k === 'eAtk' && v > 1e6)) window.__issues.push(`${tag}: ${k}=${v} · Bildschirm ${S.screen} · Etage ${P.floor} · ${logs.slice(0,2).map(l=>l.t).join(' | ').replace(/<[^>]+>/g,'').slice(0,160)}`) }
+    const t = document.body.innerText;
+    if (/NaN|undefined|\[object Object\]/.test(t)) { const m = t.match(/.{0,60}(NaN|undefined|\[object Object\]).{0,40}/); window.__issues.push(`${tag}: Text enthält "${m ? m[0] : '?'}" · Bildschirm ${S.screen} · Etage ${P.floor}`) }
+  };
+  window.__runOne = (cls, camp) => {
+    localStorage.clear(); meta = JSON.parse(window.__meta0);
+    meta.tut = true; meta.intro = true; meta.vq = 99; meta.runs = 30; meta.classes = Object.keys(CLS);
+    const PR_ = {early: {camp: 0, up: {}}, mid: {camp: 2, up: {str: 8, def: 5, crit: 4, vit: 8, trank: 1}}, late: {camp: 4, up: {str: 18, def: 13, crit: 9, vit: 18, trank: 3, wahl: 1}}}[camp] || {camp: 2, up: {}};
+    meta.camp = PR_.camp; meta.up = PR_.up; if (window.__frost) meta.frost = 1;
+    if (camp === 'heiko') { meta.camp = 3; meta.up = {vit: 13, str: 14, def: 10, crit: 7, trank: 2, gier: 5}; meta.frost = 1; meta.best = 50; meta.rank = 5;
+      meta.beast = {}; AREAS.forEach((a, i) => { meta.beast[a.boss] = 3; meta.beast[TW[i].n] = 3 });
+      const W = {krieger: 'wurmkiefer', klinge: 'vurmzahn', magier: 'brutstab', blut: 'schlundsense'}[cls];
+      const mk = (id) => { const it = makeUnique(id, 30); it.r = 4; it.soul = 1; it.aid = 's_' + id; return it };
+      const kap = {slot: 'h', type: Object.keys(XT.h)[0], r: 3, name: 'Kapuze +3', aid: 'h1', tier: 3, ref: 3}; Object.assign(kap, buildItem('h', kap.type, 3, 38, RAR[3].m), {aid: 'h1', name: 'Kapuze +3'});
+      meta.armory = [mk(W), mk('chitin'), mk('auge'), kap]; meta.take = meta.armory.map(i => i.aid); meta.soulOwn = [W, 'chitin', 'auge'] }
+    S.sagaDone = true; S.story = null;
+    startRun(cls); P.tut = false; S.queue = [];
+    const res = {cls, floor: 0, lvl: 0, killer: null, steps: 0, potionsUsed: 0, fights: 0, turns: 0, gold: 0, stuck: null, retreat: false};
+    let last = '', same = 0;
+    for (let step = 0; step < 6000; step++) {
+      res.steps = step;
+      window.__B = []; try { render() } catch (e) { window.__issues.push('render: ' + e.message + ' · ' + S.screen); break }
+      __check('step');
+      if (S.screen === 'end' || !P) break;
+      const B = window.__B.filter(b => !b.dis);
+      const sig = S.screen + '|' + (P && P.floor) + '|' + (P && P.hp) + '|' + (E ? E.hp : '') + '|' + B.map(b => b.label).join(',');
+      if (sig === last) { if (++same > 40) { res.stuck = `${S.screen} · ${B.map(b=>b.label).join(' / ')}`; break } } else { same = 0; last = sig }
+      const find = re => B.find(b => re.test(b.label));
+      let pick = null;
+      const sc = S.screen;
+      if (sc === 'combat') {
+        const low = P.hp < maxHp() * .35;
+        if (low && P.potions > 0) { pick = find(/^Heiltrank/); if (pick) res.potionsUsed++ }
+        const intent = ((document.querySelector('.intent') || {}).textContent || '');
+        const danger = /großen|gewaltig|holt aus|Atem|Kriegsschrei|saugt|Schlag/.test(intent) && !E.stun;
+        if (!pick && danger && (P.cls === 'krieger' || P.hp < maxHp() * .6)) pick = find(/^Abwehren/);
+        if (!pick && P.cd === 0) {
+          const sk = B.find(b => b.label === CLS[P.cls].skill.name);
+          if (P.cls === 'magier' && (P.ovl || 0) < 2 && !E.shield && E.type !== 'kampf' && P.hp > maxHp() * .5) pick = null; else pick = sk;
+        }
+        if (!pick) pick = find(/^Angriff/);
+        res.turns++;
+      } else if (sc === 'loot') {
+        const it = S.item, cur = P[SK[it.slot]];
+        const better = !cur || it.r > cur.r || (it.r === cur.r && ((it.atk||0)+(it.def||0)*1.5+(it.hp||0)/4) > ((cur.atk||0)+(cur.def||0)*1.5+(cur.hp||0)/4));
+        pick = better ? find(/^Anlegen/) : (find(/^Einpacken/) || find(/^Liegen lassen/));
+        if (!pick) pick = find(/^Liegen lassen/) || B[B.length - 1];
+      } else if (sc === 'doors') {
+        if (P.hp < maxHp() * .55 && P.kindling > 0 && P.fireF !== P.floor) { if (!S.fireOpen) pick = find(/Lagerfeuer anzünden/); else pick = find(/^Ausruhen/) }
+        if (!pick && S.fireOpen) pick = find(/^Doch nicht/);
+        if (!pick) pick = find(/Zum Torwächter|^Weitergehen/);
+      } else if (sc === 'room') {
+        const opts = B.filter(b => !/Hochklettern|Förderkorb|herausfordern|wecken/.test(b.label));
+        const pa = find(/Prüfung annehmen/); if (pa && P.hp > maxHp() * .7) pick = pa; else
+        pick = (opts.length ? opts[Math.floor(Math.random() * opts.length)] : B[0]);
+      } else if (sc === 'perks') {
+        pick = B[Math.floor(Math.random() * B.length)];
+      } else if (sc === 'climbpick') {
+        pick = find(/Nichts davon|Fertig/);
+      } else if (sc === 'inv') {
+        pick = find(/^Zurück/);
+      } else {
+        pick = B[0];
+      }
+      if (!pick) { res.stuck = `kein Button · ${sc} · ${window.__B.map(b => b.label + (b.dis ? '(aus)' : '')).join(' / ')}`; break }
+      if (sc === 'combat' && !E) { }
+      const fBefore = P.floor;
+      try { pick.fn() } catch (e) { window.__issues.push(`Aktion "${pick.label}" auf ${sc}, Etage ${P && P.floor}: ${e.message}`); break }
+      if (sc === 'combat' && !E && P) res.fights++;
+    }
+    const x = S.end || {};
+    res.floor = x.floor != null ? x.floor : (P ? P.floor : 0);
+    res.lvl = x.lvl || (P ? P.lvl : 0);
+    res.killer = x.recap ? x.recap.killer : null;
+    res.retreat = !!x.retreat;
+    res.gold = x.goldHome || 0; res.tot = x.tot || 0;
+    if (!S.end && !res.stuck) res.stuck = 'Lauf ohne Ende abgebrochen (6000 Schritte) · ' + S.screen;
+    return res;
+  };
+  return true;
+}
+"""
+
+CONTENT_JS = r"""
+() => {
+  const out = [], err = (w, e) => out.push(`${w}: ${e && e.message || e}`);
+  const fs = window.__files;
+  meta.tut = true; meta.frost = 1; meta.endWon = 1; meta.vurm = 1; meta.wk = {grinna:1, sorvald:1, chor:1, glut:1, erlo:1, zwill:1, orden:1, echo:1};
+  const fresh = (cls, f) => { startRun(cls); P.tut = false; S.queue = []; P.floor = f; P.gold = 5000; P.keys = 3; P.kindling = 2; P.bells = 1; };
+  const scan = w => { try { window.__B = []; render() } catch (e) { err(w + ' render', e); return }
+    const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`${w}: Text "${m[0]}"`);
+    for (const im of document.querySelectorAll('.art img')) { const s = im.getAttribute('src'); if (s && !fs.includes(s)) out.push(`${w}: Bild fehlt ${s}`) } };
+  // Ereignisse
+  for (let i = 0; i < EVENTS.length; i++) if (EVENTS[i]) for (const f of [6, 18, 33]) { fresh('krieger', f); try { EVENTS[i]() } catch (e) { err(`Ereignis ${i} (Etage ${f})`, e); continue } scan(`Ereignis ${i} (Etage ${f})`);
+    if (S.screen === 'room' && S.room) for (const o of S.room.opts()) { if (!o || o.dis) continue; fresh('krieger', f); try { EVENTS[i](); const o2 = S.room.opts().find(x => x && x.l === o.l); if (o2) o2.fn() } catch (e) { err(`Ereignis ${i} Option "${String(o.l).replace(/<[^>]+>/g,'')}"`, e) } scan(`Ereignis ${i} → ${String(o.l).replace(/<[^>]+>/g,'').slice(0,30)}`) } }
+  // Räume
+  for (const k of ['haendler','tresorTuer','wurm','grab','koenig','pruefung']) { fresh('blut', k==='koenig'?20:k==='grab'?14:8); try { ({haendler:roomHaendler,tresorTuer:roomTresorTuer,wurm:roomWurm,grab:roomGrab,koenig:roomKoenig,pruefung:()=>{roomPruefung();S.room.opts()[0].fn();scan('Prüfer');E.hp=0;win();next()}})[k]() } catch (e) { err('Raum ' + k, e) } scan('Raum ' + k) }
+  fresh('klinge', 8); try { roomNest(); scan('Wurmnest'); brutFight(false); scan('Brutmutter') } catch (e) { err('Wurmnest', e) }
+  // Bosse und Ersatz-Wächter
+  for (let f = 5; f <= 50; f += 5) for (const ev of [false, true]) { fresh('magier', f); P.ngp = ev; try { startCombat('boss'); scan(`Boss Etage ${f}${ev ? ' (Ersatz)' : ''}`); if (!isFinite(E.hp) || !isFinite(E.atk)) out.push(`Boss Etage ${f}: Werte ${E.hp}/${E.atk}`); for (const m of (E.mechs || [])) { try { doMech(m) } catch (e) { err(`Mechanik ${m} Etage ${f}`, e) } } E.hp = 0; win(); } catch (e) { err(`Boss Etage ${f}${ev ? ' Ersatz' : ''}`, e) } }
+  // Elites und normale Gegner pro Gebiet
+  for (const f of [3, 13, 23, 33, 43]) for (const t of ['kampf', 'elite']) { fresh('krieger', f); try { startCombat(t); scan(`${t} Etage ${f}`); for (let i = 0; i < 6 && E; i++) act(i % 3 ? 'atk' : 'skill'); } catch (e) { err(`${t} Etage ${f}`, e) } }
+  // Fähigkeiten in allen Seltenheiten
+  for (const cls of Object.keys(CLS)) for (const p of PERKS) for (let r = 0; r < 4; r++) { fresh(cls, 12); try { const m = PR[r].m; const pv = p.pv(m); if (/NaN|undefined/.test(pv)) out.push(`Fähigkeit ${p.n} (${cls}, r${r}) Vorschau: ${pv}`); p.f(m); const c = p.cur ? p.cur() : ''; if (/NaN|undefined/.test(c)) out.push(`Fähigkeit ${p.n} (${cls}) Anzeige: ${c}`); if (!isFinite(atk()) || !isFinite(maxHp()) || !isFinite(def())) out.push(`Fähigkeit ${p.n} (${cls}, r${r}) zerstört Werte`) } catch (e) { err(`Fähigkeit ${p.n} (${cls})`, e) } }
+  // Unikate, Narben, Sets
+  for (const id in UNIQ) { fresh('klinge', 15); try { const it = makeUnique(id); equip(it); startCombat('kampf'); for (let i = 0; i < 5 && E; i++) act('atk'); scan('Unikat ' + id) } catch (e) { err('Unikat ' + id, e) } }
+  for (const id in SCARS) { fresh('krieger', 10); try { P.scars = [id]; scan('Narbe ' + id); startCombat('kampf'); act('atk') } catch (e) { err('Narbe ' + id, e) } }
+  for (const id in SETS) { fresh('krieger', 20); try { for (const [k, sl] of [['weapon','w'],['armor','a'],['helm','h'],['gloves','g'],['jewel','j']]) { P[k] = genItem(1, 1, null, ['w','a','h','g','j'].filter(x => x !== sl)); P[k].set = id } scan('Set ' + id); if (!isFinite(maxHp()) || !isFinite(drP())) out.push('Set ' + id + ' Werte kaputt') } catch (e) { err('Set ' + id, e) } }
+  // Bilder aller IMG-Einträge
+  for (const k in IMG) if (!fs.includes('img/' + k + '.webp')) out.push('IMG-Eintrag ohne Datei: ' + k);
+  // Lagerbildschirme
+  for (const sc of ['hub','forge','guild','bounty','quests','chronik','settings','ranks','beast']) { P = null; S.screen = sc; try { window.__B = []; render() } catch (e) { err('Lager ' + sc, e) } const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`Lager ${sc}: Text "${m[0]}"`) }
+  return out;
+}
+"""
+
+async def main():
+    files = []
+    for d in ['img', 'sfx', 'mus']:
+        files += [f'{d}/{f}' for f in os.listdir(os.path.join(ROOT, d))]
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        pg = await b.new_page(viewport={'width': 420, 'height': 900})
+        perr = []
+        pg.on('pageerror', lambda e: perr.append(str(e)[:300]))
+        async def h(route):
+            u = route.request.url.replace('https://riss.test/', '')
+            f = os.path.join(ROOT, u or 'riss.html')
+            if os.path.exists(f) and not u.endswith(('.mp3',)):
+                await route.fulfill(path=f)
+            else:
+                await route.fulfill(status=404 if not os.path.exists(f) else 204, body='')
+        await pg.route('https://riss.test/**', h)
+        await pg.goto('https://riss.test/riss.html')
+        await pg.wait_for_timeout(800)
+        await pg.evaluate(f'window.__files={json.dumps(files)}')
+        if 'frost' in sys.argv: await pg.evaluate('window.__frost=1')
+        await pg.evaluate(BOT_JS)
+
+        print('=== INHALTSTEST ===')
+        res = await pg.evaluate(CONTENT_JS) if CONTENT else []
+        await pg.evaluate(BOT_JS)
+        for r in res[:80]:
+            print(' -', r)
+        print(f'  {len(res)} Auffälligkeiten' if res else '  alles sauber')
+
+        print(f'\n=== BOT-SIMULATION ({RUNS} Abstiege pro Klasse, Profil {PROF}) ===')
+        allres = {}
+        for cls in ['krieger', 'klinge', 'magier', 'blut']:
+            rs = []
+            for i in range(RUNS):
+                try:
+                    rs.append(await pg.evaluate(f"__runOne('{cls}', '{PROF}')"))
+                except Exception as e:
+                    perr.append(f'{cls} Lauf {i}: {str(e)[:200]}')
+            allres[cls] = rs
+            if 'report' in sys.argv:
+                rep = await pg.evaluate("(()=>{try{return rlReport()}catch(e){return 'ERR '+e.message}})()")
+                print(f'--- Bericht letzter {cls}-Run (Auszug) ---'); print(rep.split('=== Automatische Prüfung ===')[-1][:3000])
+            fl = sorted(r['floor'] for r in rs)
+            if not fl:
+                continue
+            killers = {}
+            for r in rs:
+                if r['killer']:
+                    killers[r['killer']] = killers.get(r['killer'], 0) + 1
+            top = sorted(killers.items(), key=lambda x: -x[1])[:5]
+            stuck = [r['stuck'] for r in rs if r['stuck']]
+            print(f"\n{cls}: Etage Ø {sum(fl)/len(fl):.1f} · Median {fl[len(fl)//2]} · max {fl[-1]} · Stufe Ø {sum(r['lvl'] for r in rs)/len(rs):.1f} · Splitter Ø {sum(r.get('tot',0) for r in rs)/len(rs):.0f}")
+            print('   Etagen-Verteilung:', ' '.join(f'{a}-{a+4}:{sum(1 for f in fl if a<=f<a+5)}' for a in range(0, 51, 5) if any(a<=f<a+5 for f in fl)))
+            print('   Häufigste Todesursachen:', ', '.join(f'{k} ({v})' for k, v in top))
+            if stuck:
+                print('   HÄNGT FEST:', len(stuck), '×', stuck[0][:200])
+        issues = await pg.evaluate('window.__issues')
+        print('\n=== FEHLERWÄCHTER ===')
+        uniq = list(dict.fromkeys(issues + perr))
+        for i in uniq[:60]:
+            print(' -', i)
+        print(f'  {len(uniq)} Auffälligkeiten' if uniq else '  keine Fehler, keine kaputten Werte')
+        json.dump(allres, open('/tmp/sim_last.json', 'w'))
+        await b.close()
+
+asyncio.run(main())

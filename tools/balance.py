@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""TALLY Balance-Prüfstand.
+
+Drei Spielertypen (Neuling, Mittel, Profi) spielen automatisch Abstiege.
+Der Bericht zeigt, wo sie sterben und wie oft jeder Boss besiegt wird.
+Bosse außerhalb der Zielwerte bekommen einen Vorschlag für BALT (Leben/Angriff),
+der direkt mit neuen Läufen gegengeprüft wird. Nichts wird automatisch übernommen.
+
+Aufruf: python3 tools/balance.py [läufe_pro_klasse_und_typ] [tune]
+"""
+import asyncio, os, sys, json, re, time
+from playwright.async_api import async_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get('TALLY_ROOT', os.path.dirname(HERE))
+GAME = os.environ.get('TALLY_GAME', 'riss.html' if os.path.exists(os.path.join(ROOT, 'riss.html')) else 'index.html')
+RUNS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
+TUNE = 'tune' in sys.argv
+TARGETS = json.load(open(os.path.join(HERE, 'targets.json')))
+
+SIM = open(os.path.join(HERE, 'sim.py'), encoding='utf-8').read()
+BOT_JS = re.search(r'BOT_JS = r"""(.*?)"""', SIM, re.S).group(1)
+
+# Kampf-Entscheidungen der Bots um Boss-Wissen und Spielertyp erweitern
+HOOK_A = "if (sc === 'combat') {\n        const low"
+assert HOOK_A in BOT_JS
+BOT_JS = BOT_JS.replace(HOOK_A, "if (sc === 'combat') {\n        if (E && (E.type === 'boss' || E.kam || E.bounty) && window.__cf !== E) { window.__cf = E; window.__fl.push({n: E.name, f: P.floor, w: 0}) }\n        { const pp = window.__pol(find, B); if (pp) { pick = pp; } }\n        const low")
+HOOK_B = "if (sc === 'combat' && !E && P) res.fights++;"
+assert HOOK_B in BOT_JS
+BOT_JS = BOT_JS.replace(HOOK_B, HOOK_B + " if (sc === 'combat' && !E && P && P.hp > 0 && S.screen !== 'end' && window.__cf) { window.__fl[window.__fl.length - 1].w = 1; window.__cf = null }")
+HOOK_C = "const res = {cls,"
+BOT_JS = BOT_JS.replace(HOOK_C, "window.__fl = []; window.__cf = null; const res = {cls,")
+BOT_JS = BOT_JS.replace("return res;\n  };", "res.bf = window.__fl; return res;\n  };")
+
+POLICY_JS = r"""
+(persona) => {
+  window.__persona = persona;
+  const R = Math.random;
+  window.__pol = (find, B) => {
+    if (!E) return null;
+    const atkB = () => find(/^Angriff/), defB = () => find(/^Abwehren/), potB = () => P.potions > 0 ? find(/^Heiltrank/) : null;
+    const skB = () => P.cd === 0 ? B.find(b => b.label === CLS[P.cls].skill.name) : null;
+    if (persona === 'neuling') { const r = R(); if (r < .12) return defB(); if (r < .25) return skB(); return null }
+    const err = persona === 'mittel' ? .25 : .05;   // wie oft der Spieler die Mechanik nicht durchschaut
+    if (R() < err) return null;
+    const lo = P.hp < maxHp() * .4, s = E.sig, t = E.turn + 1;
+    if (E.kam === 2 && E.offer && P.gold >= E.offer) { const pay = find(/^Bezahlen/); if (pay) return pay }
+    if (E.kam === 1) { if (E.open) return atkB(); if (E.wpn && E.wpn.k === 'hammer') return defB() }
+    if (E.kam === 3) { if ((E.souls || 0) >= 4) return defB(); if (E.souls) return skB() }
+    switch (s) {
+      case 5: if (E.cave) return defB(); break;
+      case 10: if (E.eye && P.potions > 0 && P.hp < maxHp() * .8) return potB(); break;
+      case 15: if (E.praying) return skB(); break;
+      case 20: if (E.throne) return lo ? potB() || defB() : defB(); break;
+      case 25: if (E.core) return skB() || atkB(); if (t % 3 === 2) return defB(); break;
+      case 35: if ((P.cold || 0) >= 3) return skB(); break;
+      case 40: if (E.mantle > 0) return skB(); break;
+      case 45: if (E.reap) return P.hp < maxHp() * .3 ? (potB() || defB()) : null; break;
+      case 50: if (t % 3 === 0) return defB(); break;
+      case 55: if (P.cocoon) return skB(); if ((P.threads || 0) === 2) return null; break;
+      case 60: if (E.knot) return skB() || defB(); break;
+      case 65: if (E.mask === 'narr') return defB(); break;
+      case 70: if (E.mark) { const o = ['atk', 'def', 'skill'].filter(k => k !== E.mark); const k = o[Math.floor(R() * o.length)]; return k === 'atk' ? atkB() : k === 'def' ? defB() : (skB() || atkB()) } break;
+      case 75: return atkB();
+      case 80: if (!E.lamp) return skB() || atkB(); break;
+      case 85: if (t % 3 === 0 && E.bnd) return defB(); break;
+      case 95: if ((E.tally || 0) + 1 >= (E.need || 5)) return defB(); break;
+      case 'vbrakk': if (t % 3 === 0) return defB(); break;
+      case 'grinna': if (t % 3 === 0) return skB() || atkB(); break;
+      case 'erloschen': return atkB();
+      case 'zwillinge': if (E.twin === 'svala') return defB(); break;
+      case 'grimmzahn': if (E.rats >= 2) return skB(); break;
+      case 'aldric': if (E.guard) return skB() || defB(); break;
+      case 'weinende': if (!E.vis) return defB(); break;
+      case 'schlacke': return skB();
+      case 'weissfell': if (E.away) return defB(); break;
+      case 'zaehlende': if (((P.zc || 0) + 1) % 5 === 0) return skB() || defB(); break;
+      case 'kaelen': if (P.la === 'atk') return defB(); break;
+    }
+    return null;
+  };
+  return true;
+}
+"""
+
+
+async def setup(pg, files):
+    await pg.evaluate(f'window.__files={json.dumps(files)}')
+    await pg.evaluate(BOT_JS)
+
+
+async def play(pg, persona, runs, balt=None):
+    await pg.evaluate(POLICY_JS, persona)
+    await pg.evaluate(f"BALT={json.dumps(balt or {})}")
+    prof = TARGETS['personas'][persona]['profile']
+    out = []
+    for cls in ['krieger', 'klinge', 'magier', 'blut']:
+        for _ in range(runs):
+            try:
+                out.append(await pg.evaluate(f"__runOne('{cls}', '{prof}')"))
+            except Exception as e:
+                out.append({'cls': cls, 'floor': 0, 'error': str(e)[:200], 'bf': []})
+    return out
+
+
+def boss_stats(res):
+    st = {}
+    for r in res:
+        for f in r.get('bf') or []:
+            d = st.setdefault(f['n'], {'n': 0, 'w': 0, 'f': f['f']})
+            d['n'] += 1
+            d['w'] += f['w']
+    return st
+
+
+def median(xs):
+    xs = sorted(xs)
+    return xs[len(xs) // 2] if xs else 0
+
+
+async def main():
+    t0 = time.time()
+    files = []
+    for d in ['img', 'sfx', 'mus']:
+        p = os.path.join(ROOT, d)
+        if os.path.isdir(p):
+            files += [f'{d}/{f}' for f in os.listdir(p)]
+    lines = []
+    say = lambda s='': (print(s), lines.append(s))
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(viewport={'width': 420, 'height': 900}, service_workers='block')
+        pg = await ctx.new_page()
+        perr = []
+        pg.on('pageerror', lambda e: perr.append(str(e)[:200]))
+
+        async def h(route):
+            u = route.request.url.replace('https://tally.test/', '')
+            f = os.path.join(ROOT, u or GAME)
+            if os.path.exists(f) and not u.endswith('.mp3'):
+                await route.fulfill(path=f)
+            else:
+                await route.fulfill(status=404, body='')
+        await pg.route('https://tally.test/**', h)
+        await pg.goto('https://tally.test/' + GAME)
+        await pg.wait_for_timeout(800)
+        await setup(pg, files)
+
+        say(f'# TALLY Balance-Bericht · {time.strftime("%d.%m.%Y %H:%M")}')
+        say(f'{RUNS} Läufe pro Klasse und Spielertyp')
+        allres = {}
+        for persona, cfg in TARGETS['personas'].items():
+            res = await play(pg, persona, RUNS)
+            allres[persona] = res
+            fl = [r['floor'] for r in res]
+            md = median(fl)
+            lo, hi = cfg['median_floor']
+            mark = 'OK' if lo <= md <= hi else ('ZU SCHWER' if md < lo else 'ZU LEICHT')
+            say(f'\n## {cfg["label"]}: Median Etage {md} (Ziel {lo}–{hi}) → {mark}')
+            for cls in ['krieger', 'klinge', 'magier', 'blut']:
+                c = [r['floor'] for r in res if r['cls'] == cls]
+                say(f'- {cls}: Median {median(c)}, bestes {max(c) if c else 0}')
+            kill = {}
+            for r in res:
+                if r.get('killer'):
+                    kill[r['killer']] = kill.get(r['killer'], 0) + 1
+            say('- Häufigste Todesursachen: ' + ', '.join(f'{k} ({v})' for k, v in sorted(kill.items(), key=lambda x: -x[1])[:5]))
+
+        # Boss-Siegquoten des mittleren Spielers
+        ref = TARGETS['boss_reference']
+        st = boss_stats(allres[ref])
+        lo, hi = TARGETS['boss_winrate']
+        say(f'\n## Bosse ({TARGETS["personas"][ref]["label"]}, Ziel {int(lo*100)}–{int(hi*100)} % Siege)')
+        prop = {}
+        for n, d in sorted(st.items(), key=lambda x: x[1]['f']):
+            wr = d['w'] / d['n']
+            flag = ''
+            if d['n'] >= TARGETS['min_encounters']:
+                if wr < lo:
+                    flag = ' ← zu schwer'
+                    prop[n] = {'hp': round(max(.7, 1 - (lo - wr) * .6), 2), 'at': round(max(.8, 1 - (lo - wr) * .4), 2)}
+                elif wr > hi and d['f'] % 10 == 0:
+                    flag = ' ← zu leicht'
+                    prop[n] = {'hp': round(min(1.3, 1 + (wr - hi) * .8), 2), 'at': round(min(1.2, 1 + (wr - hi) * .5), 2)}
+            say(f'- Etage {d["f"]} {n}: {d["w"]}/{d["n"]} ({wr*100:.0f} %){flag}')
+        unseen = [n for n in TARGETS.get('watch', []) if n not in st]
+        if unseen:
+            say(f'- Nicht erreicht (zu tief für die Bots): {", ".join(unseen[:12])}{" …" if len(unseen) > 12 else ""}')
+
+        # Gegenprobe der Vorschläge
+        if prop and TUNE:
+            say('\n## Vorschläge (gegengeprüft, NICHT übernommen)')
+            res2 = await play(pg, ref, RUNS, prop)
+            st2 = boss_stats(res2)
+            for n, v in prop.items():
+                a = st.get(n, {'w': 0, 'n': 1})
+                bb = st2.get(n)
+                after = f'{bb["w"]}/{bb["n"]} ({bb["w"]/bb["n"]*100:.0f} %)' if bb else 'nicht erreicht'
+                say(f'- {n}: Leben ×{v["hp"]}, Angriff ×{v["at"]} · vorher {a["w"]}/{a["n"]}, nachher {after}')
+            say('\nBALT-Vorschlag: ' + json.dumps(prop, ensure_ascii=False))
+        elif prop:
+            say('\nVorschläge vorhanden (mit "tune" gegenprüfen): ' + json.dumps(prop, ensure_ascii=False))
+        else:
+            say('\nKeine Boss-Vorschläge: alle erreichten Bosse liegen im Zielbereich.')
+
+        errs = list(dict.fromkeys((await pg.evaluate('window.__issues')) + perr))
+        say(f'\n## Fehlerwächter: {len(errs)} Auffälligkeiten')
+        for e in errs[:20]:
+            say('- ' + e)
+        stuck = [r.get('stuck') for rs in allres.values() for r in rs if r.get('stuck')]
+        if stuck:
+            say(f'- Bots hingen {len(stuck)}× fest, z. B.: {stuck[0][:160]}')
+        say(f'\nDauer: {(time.time()-t0)/60:.1f} Minuten')
+        await b.close()
+    open(os.path.join(HERE, 'letzter_bericht.md'), 'w').write('\n'.join(lines) + '\n')
+
+asyncio.run(main())
