@@ -33,3 +33,13 @@ Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren. 
 - Geräusche: „RPG Sound Pack“ von artisticdude – [OpenGameArt](https://opengameart.org/content/rpg-sound-pack) – CC0. Ins MP3-Format umgewandelt und am Anfang gekürzt.
 - Monsterlaute (CC0): „Monster Snarls“ und „Big Scary Troll Sounds“ von darsycho, „Monster Sound Pack Volume 2“ von ogrebane, „Silent Beast Growls“ von pauliuw – opengameart.org
 - Rangaufstieg: „Fanfare“ von Wolfgang_, CC-BY 3.0 – https://opengameart.org/content/fanfare-0
+
+## Datenschutz: Laufberichte (Testphase)
+
+Beim ersten Start fragt das Spiel, ob nach jedem Abstieg ein Laufbericht geteilt werden darf. Wortlaut der Einwilligung:
+„Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.“
+
+- Gesendet wird nur mit Zustimmung. Die Entscheidung lässt sich jederzeit in den Einstellungen ändern.
+- Inhalt: der Laufbericht des Spiels (Etage, Todesursache, Entscheidungen, Werte) und die Version der Einwilligung.
+- Kein Name, keine E-Mail-Adresse. Eine zufällige Spieler-Nummer verbindet die Läufe eines Geräts miteinander.
+- Zeitpunkt und Version der Zustimmung werden im Spielstand des Geräts gespeichert (meta.shareAt, meta.shareV).
