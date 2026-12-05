@@ -326,7 +326,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 {mechs:['mirror','drain','heavy']}];
 
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
-let BALT={};
+let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
 const RPT={url:'',key:'',v:'1'};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
@@ -345,7 +345,7 @@ const ACTN={atk:'deinen nächsten Angriff',skill:'deine nächste Fähigkeit',def
 function sigDm(){return (P.defending?(P.cls==='krieger'?.3:.4):1)*(1-drP()/100)}
 function sigInit(){const e=E;if(!e||!e.sig)return;e.atk0=e.atk;P.cold=0;P.cocoon=0;P.zc=0;if(e.sig===40)e.mantle=Math.round(e.maxHp*.12);if(e.sig===80)e.lamp=1;if(e.sig===95)e.need=5;if(e.sig==='orden12')e.mem=12;if(e.sig==='zwillinge')e.twin='skadi';if(e.sig==='weinende')e.vis=1;if(e.sig==='echo'){e.atk=Math.max(e.atk,Math.round(atk()*.9));e.def=Math.max(e.def,Math.round(def()*.8));e.atk0=e.atk}log(`◆ ${e.name}: ${SIGD[e.sig]}.`,'sys')}
 function sigInt(e){const t=e.turn+1;switch(e.sig){
-case 5:return e.cave?'Über dir knirscht es. Staub rieselt aus der Decke.':t%4===2?'Brakk schielt zu den Stützbalken.':'';
+case 5:return e.cave?'⚠ Achtung! Die Decke bricht gleich ein, Trümmer lösen sich über dir!':t%4===2?'Brakk schielt zu den Stützbalken.':'';
 case 10:return e.eye?'Krags Blick klebt an deinem Gürtel.':e.loot?`Krag hat ${e.loot} ${e.loot>1?'deiner Tränke':'deinen Trank'} im Beutel.`:'';
 case 15:return e.praying?'Morvane kniet und betet. Ihre Wunden fangen an zu leuchten.':'';
 case 20:return e.throne?'Er sitzt auf seinem Thron. Nichts scheint ihn zu berühren.':'';
@@ -386,7 +386,7 @@ case 'ylva':return e.copies?(e.copies>1?`${e.copies} Eisbilder umkreisen dich.`:
 case 'zaehlende':return `Er zählt: ${(P.zc||0)%5}`;
 case 'kaelen':return 'Er sieht aus, als hätte er Heimweh.'}return''}
 function sigTurn(){const e=E,t=e.turn;switch(e.sig){
-case 5:if(e.cave){e.cave=0;const d=mechHit(maxHp()*.25*sigDm());log(`Die Decke kommt runter! Steinschlag: −${d} LP`,'bad');return true}if(t%4===2){e.cave=1;log('Brakk rammt seinen Hammer gegen die Stützbalken. Es knirscht über dir.','warn');return true}return false;
+case 5:if(e.cave){e.cave=0;const d=mechHit(maxHp()*.25*sigDm());log(`Die Decke kommt runter! Steinschlag: −${d} LP`,'bad');return true}if(t%4===2){e.cave=1;log('Brakk rammt seinen Hammer gegen die Stützbalken. Achtung! Über dir lösen sich Trümmer von der Decke!','warn');return true}return false;
 case 10:if(e.eye){e.eye=0;if(P.potions>0){P.potions--;e.loot=(e.loot||0)+1;log('Krag reißt dir einen Heiltrank vom Gürtel und stopft ihn in seinen Beutel.','bad')}else{const g=Math.min(P.gold,Math.round(P.gold*.1)+P.floor*2);P.gold-=g;e.bank=(e.bank||0)+g;log(`Krag greift in deinen Beutel. −${g} Gold`,'bad')}return true}if(t%4===2){e.eye=1;log('Krag schielt auf deinen Gürtel.','warn')}return false;
 case 15:if(e.praying){e.praying=0;if(e.intr){log('Dein Schlag reißt Morvane aus dem Gebet. Das Leuchten erlischt.','good')}else{const h=Math.round(e.maxHp*.3);e.hp=Math.min(e.maxHp,e.hp+h);log(`Morvane beendet ihr Gebet. +${h} LP`,'bad')}e.intr=0;return false}if((e.prayN||0)<2&&e.hp<e.maxHp*((e.prayN||0)?.25:.5)){e.prayN=(e.prayN||0)+1;e.praying=1;e.intr=0;log('Morvane kniet nieder und beginnt zu beten.','warn');return true}return false;
 case 20:if(e.throne){e.throne=0;e.atk=Math.round(e.atk*1.15);log('„Kniet!“ Der Knochenkönig erhebt sich. +15 % Angriff.','bad');return false}if((!e.th1&&e.hp<e.maxHp*.667)||(!e.th2&&e.hp<e.maxHp*.333)){if(!e.th1)e.th1=1;else e.th2=1;e.throne=1;log('Der Knochenkönig setzt sich auf seinen Thron.','warn');return true}return false;
