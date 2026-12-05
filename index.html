@@ -616,11 +616,11 @@ const QUESTS=[
 {id:'lift',t:'Fahr mit dem Förderkorb hoch',c:()=>!!meta.lifted,r:80},
 ];
 function checkQuests(){for(const q of QUESTS)if(!meta.quests.includes(q.id)&&q.c()){meta.quests.push(q.id);meta.essence+=q.r;saveMeta();sys(`Auftrag erfüllt: ${q.t} · +${q.r} ✧`)}}
-const INTRO=['Am Rand der Grube brennt ein Feuer. Eine Frau sitzt daneben, der linke Ärmel ihres Mantels ist leer und festgesteckt. Sie sieht dich nicht an, als sie spricht.\n„Da unten liegt der Riss. Keiner weiß, wie tief er geht. Jede Nacht verschieben sich die Gänge, als würde da unten jemand umräumen. Hör nachts mal genau hin. Dann hörst du es.“',
-'„Die Leute gehen runter für Erz. Für alte Waffen. Für Zeug, für das dir die Händler in Aschwald mehr zahlen, als dein Leben wert ist.“\nSie stochert im Feuer. „Früher kam fast keiner zurück. Ich hab Freunde da unten gelassen, die hatten nicht mal Zeit zu schreien.“',
-'„Dann hat die erste Expedition den Stein gefunden. Sagen sie jedenfalls.“ Sie nickt zu dem schwarzen Fels hinter dir. „Ich sag: Der lag da und hat gewartet.“\n„Wer sein Blut draufgibt, gehört ihm. Stirbst du unten, wachst du hier oben wieder auf. Ohne Gold, ohne Waffen, nackt wie ein Neugeborenes. Aber du atmest. Seitdem gehen jeden Tag Leute runter. Ankerträger nennen sie uns. Klingt nach was. Ist es nicht.“',
-'Jetzt sieht sie dich an. Lange.\n„Du bist seit einer Woche in der Stadt. Ich hab dich gesehen. Du schläfst hinter dem Gerberhaus und isst, was die Hunde übrig lassen. Keiner fragt nach dir. Keiner weint, wenn du nicht wiederkommst.“\n„Genau solche wie dich nimmt der Orden.“ Sie sagt es nicht gemein. Eher so, als täte es ihr leid.',
-'Sie steht auf und zieht ein Messer. Bevor du zurückweichen kannst, packt sie deine Hand, ritzt sie auf und presst sie auf den Stein. Er ist eiskalt. Etwas fährt dir durch die Brust, als würde dir jemand einen Faden durchs Herz fädeln. Und am anderen Ende zieht jemand zurück.\n„Varga“, sagt sie und lässt dich los. „So heiß ich. Du gehörst jetzt dazu, ob du willst oder nicht.“\nSie wischt das Messer am Mantel ab. „Komm. Ich zeig dir, wie man da unten nicht gleich am ersten Tag stirbt. Den Rest lernst du beim Sterben.“'];
+const INTRO=['Varga sitzt am Feuer neben der Grube. Ihr linker Ärmel ist leer.\n„Das da ist der Riss. Wie tief er geht, weiß keiner. Die Gänge sind jede Nacht anders.“',
+'„Unten gibt es Erz, alte Waffen und Kram, den die Händler gut bezahlen. Früher kam kaum jemand zurück.“',
+'„Dann hat die erste Expedition den Stein da gefunden. Er lag einfach da.“\n„Wer sein Blut draufgibt, ist an ihn gebunden. Stirbst du unten, wachst du hier oben wieder auf. Was du dabeihattest, ist weg. Du nicht.“',
+'„Seitdem gehen jeden Tag Leute runter. Ankerträger.“\n„Du bist neu in der Stadt, hast kein Geld und niemanden. So jemanden nimmt der Orden.“',
+'Sie nimmt deine Hand, ritzt sie mit dem Messer auf und drückt sie auf den Stein. Er ist eiskalt. In der Brust zieht es, als hinge da jetzt ein Faden dran.\n„Ich bin Varga. Jetzt gehörst du dazu. Komm, ich zeig dir, wie man da unten den ersten Tag überlebt.“'];
 const TUT_END=[
 'Varga wartet oben am Rand der Grube und hält dir die Hand hin.\n„Na also. Geht doch.“',
 '„Eins musst du wissen: Unten wirst du sterben, und zwar öfter. Dann wachst du hier am Stein auf, und alles, was du dabeihattest, ist weg. Gold, Waffen, alles.“',
