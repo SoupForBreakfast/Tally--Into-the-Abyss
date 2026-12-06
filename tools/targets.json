@@ -1,11 +1,57 @@
 {
   "personas": {
-    "neuling": {"label": "Neuling (ohne Lager-Ausbau, durchschaut keine Mechaniken)", "profile": "early", "median_floor": [6, 15]},
-    "mittel": {"label": "Mittlerer Spieler (Lager-Stufe 2, durchschaut 3 von 4 Mechaniken)", "profile": "mid", "median_floor": [18, 30]},
-    "profi": {"label": "Erfahrener Spieler (Lager-Stufe 4, spielt fast fehlerfrei)", "profile": "late", "median_floor": [28, 50]}
+    "erstlauf": {
+      "label": "Erster Lauf (frisches Profil, nur Krieger, spielt wie ein Neuling)",
+      "profile": "first",
+      "policy": "neuling",
+      "classes": [
+        "krieger"
+      ],
+      "median_floor": [
+        5,
+        12
+      ]
+    },
+    "neuling": {
+      "label": "Neuling (ohne Lager-Ausbau, durchschaut keine Mechaniken)",
+      "profile": "early",
+      "median_floor": [
+        6,
+        15
+      ]
+    },
+    "mittel": {
+      "label": "Mittlerer Spieler (Lager-Stufe 2, durchschaut 3 von 4 Mechaniken)",
+      "profile": "mid",
+      "median_floor": [
+        18,
+        30
+      ]
+    },
+    "profi": {
+      "label": "Erfahrener Spieler (Lager-Stufe 4, spielt fast fehlerfrei)",
+      "profile": "late",
+      "median_floor": [
+        28,
+        50
+      ]
+    }
   },
   "boss_reference": "mittel",
-  "boss_winrate": [0.45, 0.85],
+  "boss_winrate": [
+    0.45,
+    0.85
+  ],
   "min_encounters": 6,
-  "watch": ["Die Weberin des Grundes", "Joren, der Seilmann", "Der Vergessene König", "Ysolde, die Kartenzeichnerin", "Der Hohle Stern", "Bruder Aldo, der Laternenträger", "Der Erste Anker", "Vargas Schatten", "Das Ungezählte"]
+  "watch": [
+    "Die Weberin des Grundes",
+    "Joren, der Seilmann",
+    "Der Vergessene König",
+    "Ysolde, die Kartenzeichnerin",
+    "Der Hohle Stern",
+    "Bruder Aldo, der Laternenträger",
+    "Der Erste Anker",
+    "Vargas Schatten",
+    "Das Ungezählte"
+  ]
 }

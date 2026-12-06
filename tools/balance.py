@@ -31,6 +31,14 @@ BOT_JS = BOT_JS.replace(HOOK_B, HOOK_B + " if (sc === 'combat' && !E && P && P.h
 HOOK_C = "const res = {cls,"
 BOT_JS = BOT_JS.replace(HOOK_C, "window.__fl = []; window.__cf = null; const res = {cls,")
 BOT_JS = BOT_JS.replace("return res;\n  };", "res.bf = window.__fl; return res;\n  };")
+# Erster Lauf: frisches Profil (Lauf 1, kein Lager, keine Freischaltungen), damit die Einstiegs-Hilfen wirken
+HOOK_D = "S.sagaDone = true;"
+assert HOOK_D in BOT_JS
+BOT_JS = BOT_JS.replace(HOOK_D, "if (camp === 'first') { meta.runs = 0; meta.best = 0; meta.camp = 0; meta.up = {}; meta.classes = ['krieger'] } " + HOOK_D, 1)
+# Etage, auf der zum ersten Mal eine Waffe getragen wird
+HOOK_E = "__check('step');"
+assert HOOK_E in BOT_JS
+BOT_JS = BOT_JS.replace(HOOK_E, HOOK_E + " if (P && P.weapon && res.wf == null) res.wf = P.floor;", 1)
 
 POLICY_JS = r"""
 (persona) => {
@@ -90,12 +98,14 @@ async def setup(pg, files):
 
 
 async def play(pg, persona, runs, balt=None):
-    await pg.evaluate(POLICY_JS, persona)
+    cfg = TARGETS['personas'][persona]
+    await pg.evaluate(POLICY_JS, cfg.get('policy', persona))
     await pg.evaluate(f"BALT={json.dumps(balt or {})}")
-    prof = TARGETS['personas'][persona]['profile']
+    prof = cfg['profile']
     out = []
-    for cls in ['krieger', 'klinge', 'magier', 'blut']:
-        for _ in range(runs):
+    cl = cfg.get('classes', ['krieger', 'klinge', 'magier', 'blut'])
+    for cls in cl:
+        for _ in range(runs * 4 // len(cl)):
             try:
                 out.append(await pg.evaluate(f"__runOne('{cls}', '{prof}')"))
             except Exception as e:
@@ -157,9 +167,14 @@ async def main():
             lo, hi = cfg['median_floor']
             mark = 'OK' if lo <= md <= hi else ('ZU SCHWER' if md < lo else 'ZU LEICHT')
             say(f'\n## {cfg["label"]}: Median Etage {md} (Ziel {lo}–{hi}) → {mark}')
-            for cls in ['krieger', 'klinge', 'magier', 'blut']:
+            for cls in cfg.get('classes', ['krieger', 'klinge', 'magier', 'blut']):
                 c = [r['floor'] for r in res if r['cls'] == cls]
                 say(f'- {cls}: Median {median(c)}, bestes {max(c) if c else 0}')
+            if cfg['profile'] == 'first':
+                n = len(res) or 1
+                wf = [r['wf'] for r in res if r.get('wf') is not None]
+                say(f'- Waffe getragen: in {len(wf)} von {len(res)} Läufen, meist ab Etage {median(wf) if wf else "–"}; ohne Waffe bis Etage 5: {sum(1 for r in res if r.get("wf") is None or r["wf"] > 5)}')
+                say(f'- Gestorben vor dem ersten Wächter (Etage 1–4): {sum(1 for r in res if r["floor"] < 5 and not r.get("retreat"))} von {len(res)}')
             kill = {}
             for r in res:
                 if r.get('killer'):
