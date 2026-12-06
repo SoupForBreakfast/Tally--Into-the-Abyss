@@ -1515,9 +1515,9 @@ function showPerks(title){const ch=[],sg=P.sgPerk;P.sgPerk=0;for(let i=0;i<3+ul(
 S.screen='perks';S.ptitle=title;S.choices=ch}
 function showLoot(it){if(it.r===3&&!P.tut){meta.legend++;saveMeta()}
 if(!P.tut&&it&&it.slot){const cur=P[SK[it.slot]];
- if(!cur&&!it.curse){lootFx(it,true);if(equip(it)!==false){log(`${it.name} angelegt.`,(it.r||0)>=2?'lr'+Math.min(4,it.r):'good');try{if(P.rl)P.rl.push(`Automatisch angelegt (Platz war leer): ${it.name}`)}catch(e){}return next()}}
+ if(!cur&&!it.curse){if(equip(it)!==false){log(`${it.name} angelegt.`,(it.r||0)>=2?'lr'+Math.min(4,it.r):'good');try{if(P.rl)P.rl.push(`Automatisch angelegt (Platz war leer): ${it.name}`)}catch(e){}if((it.r||0)<2)return next();S.screen='loot';S.item=it;S.lootAuto=1;if(!(!it.src&&smp('chest',.5)))sfx(it.src&&it.src!=='Hild'?'rustle':'creak');lootFx(it,true);return}}
  else if(cur&&CFG.lf!==0&&lfWeak(it,cur)){try{smp('cloth',.25)}catch(e){}if(P.bag.length<BAG){P.bag.push(it);log(`${it.name} eingepackt. ${myN(cur)}`,'dim')}else{drop(it);log(`${it.name} ${vN(it,'bleibt','bleiben')} liegen. ${myN(cur)}`,'dim')}try{if(P.rl)P.rl.push(`Beutefilter: ${it.name} nicht vorgelegt (schwächer als ${cur.name})`)}catch(e){}return next()}}
-S.screen='loot';S.item=it;if(!(!it.src&&smp('chest',.5)))sfx(it.src&&it.src!=='Hild'?'rustle':'creak');lootFx(it,false)}
+S.screen='loot';S.item=it;S.lootAuto=0;if(!(!it.src&&smp('chest',.5)))sfx(it.src&&it.src!=='Hild'?'rustle':'creak');lootFx(it,false)}
 const myN=c=>{const [w,g]=nounOf(c);return ({m:'Dein',f:'Deine',n:'Dein',p:'Deine'})[g]+' '+w+(g==='p'?' sind':' ist')+' besser.'};
 const LFK=['atk','def','hp','crit','dodge','ls','luck','gold','skill','bleed','stun'];
 function lfWeak(it,cur){if(!it||!cur||it.curse||it.set||it.uq||it.soul||it.memento||it.forged||it.lock||(it.r||0)>1||it.type!==cur.type)return false;return LFK.every(k=>(+it[k]||0)<=(+cur[k]||0))}
@@ -2212,6 +2212,7 @@ const mx=(meta.wk||{}).erlo?2:1;P.keepL=P.keepL||[];if(mx>1)g.insertAdjacentHTML
 for(const k of ['weapon','armor','helm','gloves','jewel']){const it=P[k];if(!it||it.soul)continue;const on=P.keepL.includes(k);btn(g,(on?'✓ ':'')+`<span style="color:${RAR[it.r].c}">${esc(it.name)}</span>`,()=>{if(on)P.keepL=P.keepL.filter(x=>x!==k);else P.keepL.push(k);if(P.keepL.length>=mx)endRun(true)},{sub:`${RAR[it.r].n} ${slotN(it)} · ${iStats(it)}`,dis:!on&&room<=P.keepL.length,cls:'big'})}
 btn(group(''),P.keepL.length?'Fertig':'Nichts davon',()=>endRun(true),{sub:room<1?'Die Waffenkammer ist voll':''})},
 loot(){const it=S.item,cur=P[SK[it.slot]];
+if(S.lootAuto||cur===it){scene(`<p>Beute!${it.src?` <span class="small dim">Von: ${it.src}</span>`:''}</p><div class="item${rvC(it)}" style="border-color:${RAR[it.r].c};--rc:${RAR[it.r].c}">${iName(it)}<br><span class="small dim">${RAR[it.r].n} ${slotN(it)} · ${fxc(iStats(it))}</span></div><p class="small dim">Angelegt. Der Platz war noch leer.</p>`);btn(group(''),'Weiter',()=>{S.lootAuto=0;next()},{cls:'big'});return}
 scene(`<p>Beute!${it.src?` <span class="small dim">Von: ${it.src}</span>`:''}</p><div class="item${rvC(it)}" style="border-color:${RAR[it.r].c};--rc:${RAR[it.r].c}">${iName(it)}<br><span class="small dim">${RAR[it.r].n} ${slotN(it)} · ${fxc(iStats(it))}${iDiff(it)}</span></div>
 ${cur?`<div class="item" style="border-color:#333"><span class="small dim">Aktuell: ${iName(cur)}<br>${fxc(iStats(cur))}</span></div>`:'<p class="small dim">Du trägst nichts in diesem Platz.</p>'}`);
 const full=P.bag.length>=BAG,g=group('');
