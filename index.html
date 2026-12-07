@@ -91,7 +91,7 @@ h1{font-weight:normal;letter-spacing:.45em;font-size:1rem;margin:0;color:var(--d
 .chip{border:1px solid #444;padding:3px 9px;cursor:pointer;color:var(--dim)}
 .chip.on{border-color:var(--accent);color:var(--accent)}.chl{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#6f6b64;margin:8px 0 0}.chip.eq{border-left-width:3px;background:#16161a;display:inline-flex;align-items:baseline;gap:7px}.chip.eq em{font-style:normal;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#7d7870}.chip.pk{border-radius:999px;border-style:dashed;padding:3px 12px}.chip.pk::before{content:'✦ ';opacity:.6}
 .pinfo{border-left:2px solid var(--accent);padding:4px 10px;margin:6px 0 2px}
-.fx-crit{color:#ff6b3d;font-weight:bold}.fx-bleed{color:#e5484d;font-weight:bold}.fx-poison{color:#6fdc6f}.fx-burn{color:#ffa04d}.fx-stun{color:#e8d36a}
+.fx-crit{color:#ff6b3d;font-weight:bold}.fx-bleed{color:#e5484d;font-weight:bold}.fx-poison{color:#6fdc6f}.fx-burn{color:#ffa04d}.fx-stun{color:#e8d36a}.stag{font-size:.62em;font-weight:normal;letter-spacing:.04em;padding:1px 6px;border:1px solid currentColor;border-radius:3px;vertical-align:middle;white-space:nowrap}
 .eqtag{display:inline-block;font-size:.68em;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border:1px solid var(--gold);color:var(--gold);border-radius:3px;margin-right:4px;vertical-align:2px}.btn.eqbtn{border-left:3px solid var(--gold);background:rgba(232,211,106,.06)}
 .fx-alarm{color:#ff5a4a;font-weight:bold;animation:alarmP 1s ease-in-out infinite alternate}@keyframes alarmP{from{opacity:1}to{opacity:.6}}.winb{text-align:center;border:1px solid var(--gold);border-radius:10px;padding:14px 12px;margin:0 0 12px;background:radial-gradient(ellipse at top,rgba(217,180,90,.18),rgba(217,180,90,0) 70%);box-shadow:0 0 24px rgba(217,180,90,.25)}.winb .wt{letter-spacing:.4em;color:var(--gold);font-size:.85em}.winb .wn{font-size:1.45em;color:var(--gold);margin-top:4px;text-shadow:0 0 12px rgba(217,180,90,.5)}
 .shopc{flex-basis:100%;border:1px solid;border-radius:10px;padding:10px 12px;background:linear-gradient(180deg,#1b1a20,#141418)}.sch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.vd{font-size:.72em;letter-spacing:.06em;white-space:nowrap;padding:1px 7px;border-radius:999px;border:1px solid}.vd.up{color:#80c784;border-color:#80c78466}.vd.dn{color:#d65a5a;border-color:#d65a5a66}.vd.mid{color:#c9a86a;border-color:#c9a86a66}.schips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.schip{font-size:.85em;padding:3px 9px;border-radius:999px;background:#222128;border:1px solid #33323a;white-space:nowrap}.schip.off{opacity:.55}.schip .cl{color:var(--dim);font-size:.9em}.schip .up{color:#80c784;font-size:.85em}.schip .dn{color:#d65a5a;font-size:.85em}
@@ -1391,33 +1391,42 @@ function roomKoenig(){room('Der Thronsaal ist still. Keine Särge stehen offen. 
 const PRFB=[{id:'klinge',n:'Weihe der Klinge',d:'+25 % Angriff, wächst mit allem späteren Angriff mit',f:()=>{P.bonus.atkP=(P.bonus.atkP||0)+25}},{id:'eisen',n:'Weihe des Eisens',d:'−15 % erlittener Schaden, +15 % max. LP (wächst mit)',f:()=>{P.bonus.dr=(P.bonus.dr||0)+15;const a=maxHp();P.bonus.hpP=(P.bonus.hpP||0)+15;P.hp+=maxHp()-a}},{id:'blut',n:'Weihe des Blutes',d:'+8 % Lebensraub, +10 % Krit',f:()=>{P.bonus.ls+=8;P.bonus.crit+=10}},{id:'stein',n:'Weihe des Steins',d:'Fähigkeit +40 % Schaden, lädt 1 Runde schneller',f:()=>{P.bonus.skill=(P.bonus.skill||0)+40;P.bonus.cdr=(P.bonus.cdr||0)+1}}];
 /* ---------- Prüfungsfragen ---------- */
 const QPOOL=[
- {lv:1,q:'Was holt dich zurück, wenn du unten stirbst?',a:['Der Ankerstein','Varga','Ein Heiltrank','Der Förderkorb']},
- {lv:1,q:'Wer führt das Buch mit den Strichen?',a:['Brenn','Hild','Varga','Mott']},
- {lv:1,q:'Wer schmiedet im Lager?',a:['Hild','Brenn','Torvik','Joren']},
- {lv:1,q:'Ein Gegner holt zu einem gewaltigen Schlag aus. Was hilft am sichersten?',a:['Abwehren','Den Heiltrank trinken','Fliehen','Weiter angreifen']},
- {lv:1,q:'Was brauchst du für eine versiegelte Tür?',a:['Einen Schlüssel','Zunder','Eine Händlerglocke','Seelensplitter']},
- {lv:1,q:'Wohin geht Gold, das du in den Korb legst?',a:['Sicher ins Lager','Zum nächsten Händler','An Varga als Abgabe','Es bleibt im Rucksack']},
- {lv:1,q:'Wer wartet auf Etage 10 als Torwächter?',a:['Goblinhäuptling Krag','Der Knochenkönig','Brakk','Ignaroth, Herr der Glut']},
- {lv:1,q:'Wie heißt die einarmige Frau, die dich in den Orden geholt hat?',a:['Varga','Ysolde','Hild','Die Sammlerin']},
- {lv:2,q:'Wer ist der Herr des Glutschlunds?',a:['Ignaroth','Hrimfang','Krag','Das Namenlose']},
- {lv:2,q:'Was verlierst du an Splittern, wenn du unten stirbst?',a:['40 %','Alle','Keine','Die Hälfte']},
- {lv:2,q:'Wie viele Teile darfst du aus der Waffenkammer mit hinabnehmen?',a:['Zwei','Eins','Drei','So viele du willst']},
- {lv:2,q:'Welches dieser Wesen lebt in der Frostgruft?',a:['Eiswolf','Salamander','Banshee','Kobold']},
- {lv:2,q:'Welches dieser Wesen lebt in der Vergessenen Krypta?',a:['Knochenhund','Feuerimp','Reifgeist','Höhlenfledermaus']},
- {lv:2,q:'Wer hütet die Frostgruft als Torwächter?',a:['Hrimfang der Ewige','Ignaroth, Herr der Glut','Der Knochenkönig','Das Namenlose']},
- {lv:3,q:'Wer war der Seilmann der ersten Expedition?',a:['Joren','Aldo','Brenn','Torvik']},
- {lv:3,q:'Wer trägt im Sternenschacht noch immer seine Laterne?',a:['Bruder Aldo','Joren','Ysolde','Mott']},
- {lv:3,q:'Was zeichnet Ysolde im Vergessenen Reich?',a:['Wege, die nur nach unten führen','Die Namen der Toten','Die Höhe des Steins','Gesichter in Eis']},
- {lv:3,q:'Wovon sind alle Steine abgebrochen?',a:['Vom Ersten Anker','Vom Thron des Knochenkönigs','Von Hrimfangs Eismantel','Von der Decke der Höhlen']}];
+ {lv:1,q:'Auf welcher Etage wartet Goblinhäuptling Krag?',a:['Etage 10','Etage 5','Etage 15','Etage 20']},
+ {lv:1,q:'Wer bewacht Etage 15?',a:['Morvane, die Grabhüterin','Der Knochenkönig','Brakk, der Grubenoger','Die Aschenbrut']},
+ {lv:1,q:'Wie viel deiner Splitter verlierst du, wenn du unten stirbst?',a:['40 %','25 %','50 %','60 %']},
+ {lv:1,q:'Wie viel behält der Abgrund, wenn du Gold in einen schwarzen Ankersplitter legst?',a:['Ein Zehntel','Ein Viertel','Die Hälfte','Nichts']},
+ {lv:1,q:'Welches dieser Wesen lebt NICHT in den Tropfenden Höhlen?',a:['Ghul','Kobold','Schleim','Riesenratte']},
+ {lv:1,q:'Wie heißt Brakks besondere Gefahr?',a:['Einsturz','Plünderer','Gebet','Thron']},
+ {lv:1,q:'Was tut Krag, wenn du ihn lässt?',a:['Er plündert dich','Er betet','Er ruft Knochen herbei','Er heizt sich auf']},
+ {lv:2,q:'Auf welcher Etage wartet die Aschenbrut?',a:['Etage 25','Etage 20','Etage 30','Etage 35']},
+ {lv:2,q:'Wer hütet Etage 35?',a:['Skadi, die Eiswächterin','Svala','Ylva','Hrimfang der Ewige']},
+ {lv:2,q:'Wie heißt Ignaroths besondere Gefahr?',a:['Aufheizen','Eismantel','Glutkern','Mutterglut']},
+ {lv:2,q:'Welches dieser Wesen gehört NICHT in den Glutschlund?',a:['Reifgeist','Salamander','Höllenhund','Aschenkultist']},
+ {lv:2,q:'Welches dieser Wesen gehört NICHT in die Frostgruft?',a:['Grabwächter','Eishexe','Gletscherwyrm','Frostriese']},
+ {lv:2,q:'Wer stellt sich dir auf Etage 45 in den Weg?',a:['Der Leerenhüter','Das Namenlose','Hrimfang der Ewige','Der Hohle Stern']},
+ {lv:2,q:'Womit schützt sich Hrimfang der Ewige?',a:['Mit einem Eismantel','Mit einem Gebet','Mit einem Kokon','Mit einer Laterne']},
+ {lv:2,q:'Wie viele Teile darfst du aus der Waffenkammer mit hinabnehmen?',a:['Zwei','Eins','Drei','Vier']},
+ {lv:3,q:'Wer wartet auf Etage 60?',a:['Joren, der Seilmann','Bruder Aldo','Der Vergessene König','Ysolde, die Kartenzeichnerin']},
+ {lv:3,q:'Wessen Schatten wartet auf Etage 90?',a:['Vargas','Brenns','Hilds','Motts']},
+ {lv:3,q:'Was wartet ganz unten, auf Etage 95?',a:['Das Ungezählte','Der Erste Anker','Der Hohle Stern','Die Weberin des Grundes']},
+ {lv:3,q:'Wie heißt die Gefahr des Ersten Ankers?',a:['Bindung','Strick','Kokon','Vorhersage']},
+ {lv:3,q:'Was trägt Bruder Aldo bei sich?',a:['Eine Laterne','Ein Seil','Eine Karte','Eine Krone']},
+ {lv:3,q:'Was zeichnet Ysolde?',a:['Wege, die nur nach unten führen','Die Namen der Toten','Die Höhe des Steins','Gesichter im Eis']},
+ {lv:3,q:'Wovon sind alle Steine abgebrochen?',a:['Vom Ersten Anker','Vom Thron des Knochenkönigs','Von Hrimfangs Eismantel','Von der Decke der Höhlen']},
+ {lv:3,q:'Welches dieser Wesen lebt im Sternenschacht?',a:['Lichtfresser','Fadenläufer','Kronloser Ritter','Steinwächter']}];
 const RPOOL=[
- {q:'Je mehr du davon machst, desto mehr lässt du hinter dir.',a:['Schritte','Fehler','Feinde','Gold']},
+ {q:'Je mehr du davon machst, desto mehr lässt du hinter dir.',a:['Schritte','Fehler','Feinde','Spuren im Gold']},
  {q:'Es gehört dir, aber andere benutzen es öfter als du.',a:['Dein Name','Dein Schwert','Dein Gold','Dein Schatten']},
  {q:'Ich habe Städte ohne Häuser, Wälder ohne Bäume und Wasser ohne Fische.',a:['Eine Karte','Ein Traum','Ein Grab','Der Riss']},
- {q:'Je mehr davon da ist, desto weniger siehst du.',a:['Dunkelheit','Nebel','Gold','Rauch']},
- {q:'Man kann es brechen, ohne es zu berühren.',a:['Einen Schwur','Einen Knochen','Eine Kette','Das Schweigen']},
- {q:'Was wird nasser, je mehr es trocknet?',a:['Ein Tuch','Ein Fluss','Eine Wunde','Ein Brunnen']}];
+ {q:'Man kann es brechen, ohne es zu berühren.',a:['Einen Schwur','Einen Knochen','Eine Kette','Das Eis']},
+ {q:'Wer es macht, braucht es nicht. Wer es kauft, will es nicht. Wer es benutzt, sieht es nicht.',a:['Ein Sarg','Eine Glocke','Ein Seil','Eine Laterne']},
+ {q:'Je mehr man davon wegnimmt, desto größer wird es.',a:['Ein Loch','Ein Feuer','Ein Schatten','Ein Hunger']},
+ {q:'Leichter als eine Feder, und doch hält es selbst der Stärkste nicht lange.',a:['Den Atem','Einen Gedanken','Ein Versprechen','Einen Funken']}];
 function quiz(n,lv,intro,done,opt={}){const pool=[...QPOOL.filter(q=>q.lv<=lv).sort(()=>R()-.5).slice(0,n-(opt.rid||0)),...RPOOL.slice().sort(()=>R()-.5).slice(0,opt.rid||0)].sort(()=>R()-.5);let i=0,r=0,w=0;
- const ask=()=>{if(i>=pool.length)return done(r,w);const Q=pool[i],ans=Q.a.slice().sort(()=>R()-.5);room(`${i===0&&intro?intro+'</p><p>':''}<b>Frage ${i+1} von ${pool.length}${RPOOL.includes(Q)?' · Rätsel':''}:</b> ${Q.q}`,()=>ans.map(x=>({l:x,fn:()=>{i++;if(x===Q.a[0]){r++;log(`„${x}.“ Der Prüfer nickt.`,'good')}else{w++;log(`„${x}.“ Der Prüfer schüttelt den Kopf. „${Q.a[0]}.“`,'bad')}ask()}})),'pruefung')};ask()}
+ const ask=()=>{clearInterval(window.QTI);if(i>=pool.length)return done(r,w);const Q=pool[i],ans=Q.a.slice().sort(()=>R()-.5),rid=RPOOL.includes(Q);let left=rid?30:20,over=false;
+ const answer=x=>{if(over)return;over=true;clearInterval(window.QTI);i++;if(x===Q.a[0]){r++;log(`„${x}.“ Der Prüfer nickt.`,'good')}else if(x==null){w++;log(`Du zögerst zu lange. Der Prüfer schüttelt den Kopf. „${Q.a[0]}.“`,'bad')}else{w++;log(`„${x}.“ Der Prüfer schüttelt den Kopf. „${Q.a[0]}.“`,'bad')}ask()};
+ room(`${i===0&&intro?intro+'</p><p>':''}<b>Frage ${i+1} von ${pool.length}${rid?' · Rätsel':''}:</b> ${Q.q}<br><span class="small dim">⏳ <span class="qtime">${left}</span> Sekunden</span>`,()=>ans.map(x=>({l:x,fn:()=>answer(x)})),'pruefung');
+ window.QTI=setInterval(()=>{if(document.hidden||S.screen!=='room'||S.roomKey!=='pruefung')return;left--;document.querySelectorAll('.qtime').forEach(e=>e.textContent=Math.max(0,left));if(left<=0)answer(null)},1000)};ask()}
 function exApply(r,w){if(!E)return;if(r){E.maxHp=E.hp=Math.round(E.maxHp*(1-.1*r));log(`Deine Antworten haben ihn verunsichert: −${r*10} % LP.`,'good')}if(w){E.atk=Math.round(E.atk*(1+.1*w));log(`Deine Fehler machen ihn wütend: +${w*10} % Angriff.`,'bad')}}
 const EXQ={2:1,4:1};
 function trialExam(){const t=P.trial,lv=t>=4?3:t>=2?2:1;P.exQ=1;
@@ -2495,8 +2504,8 @@ g=group('');btn(g,'Rucksack',()=>{S.invSel=null;S.screen='inv'},{sub:`${P.bag.le
 if(P.potions>0&&P.hp<maxHp())btn(g,'Heiltrank trinken',drink,{sub:`${P.potions} übrig`})},
 combat(){const e=E,nm=e.mechs&&e.mechEvery&&(e.turn+1)%e.mechEvery===0&&!(e.sig===5&&(e.turn+1)%6===0)?e.mechs[(e.mi||0)%e.mechs.length]:null,warn=!e.stun&&(nm||(!e.mechs&&e.heavyEvery&&(e.turn+1)%e.heavyEvery===0));
 const col=e.type==='boss'||e.bounty?'var(--orange)':e.type==='elite'?'var(--red)':'var(--fg)';
-scene(`<div class="enemy${e.stun>0&&e.hp>0?' stun':''}"><div class="nm" style="color:${col}">${e.bounty?'<span class="small">KOPFGELD · </span>':e.awk?'<span class="small">ERWACHT · </span>':e.type==='elite'?'<span class="small">ELITE · </span>':''}${e.name}</div><div class="srow small"><span>LP ${Math.max(0,e.hp)}/${e.maxHp}</span>${bar(e.hp,e.maxHp,col)}</div>
-<div class="srow small dim">⚔ ${e.atk} · ⛨ ${e.def}${fxc(`${e.stun?' · betäubt':''}`)}${fxc(`${e.burn?' · brennt':''}${e.bleed?' · blutet':''}${e.poison?' · giftig':''}${e.ls?' · saugt Leben':''}${e.regen?(e.burn>0||e.pdot>0||e.bleed>0?' · Heilung gestoppt':' · regeneriert'):''}${e.double?' · schlägt doppelt':''}${e.evade?` · weicht aus (${Math.round(e.evade*100)} %)`:''}${e.enrage?(e.raged?' · <span class="bad">rasend</span>':' · wird rasend'):''}`)}</div>
+scene(`<div class="enemy${e.stun>0&&e.hp>0?' stun':''}"><div class="nm" style="color:${col}">${e.bounty?'<span class="small">KOPFGELD · </span>':e.awk?'<span class="small">ERWACHT · </span>':e.type==='elite'?'<span class="small">ELITE · </span>':''}${e.name}${(()=>{const t=[];if(e.stun>0&&e.hp>0)t.push(['fx-stun','betäubt']);if(e.burn>0)t.push(['fx-burn','brennt']);if(e.bleed>0)t.push(['fx-bleed','blutet']);if(e.pdot>0)t.push(['fx-poison','vergiftet']);if(e.weakD)t.push(['fx-stun','geschwächt']);return t.map(([c,w])=>` <span class="stag ${c}">${w}</span>`).join('')})()}</div><div class="srow small"><span>LP ${Math.max(0,e.hp)}/${e.maxHp}</span>${bar(e.hp,e.maxHp,col)}</div>
+<div class="srow small dim">⚔ ${e.atk} · ⛨ ${e.def}${fxc(`${e.poison?' · giftig':''}${e.ls?' · saugt Leben':''}${e.regen?(e.burn>0||e.pdot>0||e.bleed>0?' · Heilung gestoppt':' · regeneriert'):''}${e.double?' · schlägt doppelt':''}${e.evade?` · weicht aus (${Math.round(e.evade*100)} %)`:''}${e.enrage?(e.raged?' · <span class="bad">rasend</span>':' · wird rasend'):''}`)}</div>
 ${(()=>{const L=[];if(P.bonus.exec&&e.hp/e.maxHp<.3)L.push(`Henker: +${P.bonus.exec} % Schaden`);if(P.cls==='blut'&&P.hp<maxHp()*.5)L.push(`Blutdurst: +${25+(P.bonus.rdurst||0)} % Schaden`);if(P.bonus.berserk&&P.hp<maxHp()*.5)L.push(`Berserkerblut: +${P.bonus.berserk} % Schaden`);if(hasU('kaelen')&&P.hp<maxHp())L.push(`Kaelens Klinge: +${Math.round((1-P.hp/maxHp())*60)} % Schaden`);return L.length?`<div class="dmgup">${L.map(x=>`<span>▲ ${x}</span>`).join('')}</div>`:''})()}
 <div class="intent ${e.stun?'stun':warn?'warn':''}">${e.stun?'💫 Betäubt – setzt den nächsten Zug aus.':e.kam&&kamInt(e)?kamInt(e):e.shield?'Verschanzt sich hinter dem Schild.':e.mirror?'Spiegelt jeden Treffer.':nm?TELE[nm]:warn?TELE.heavy:'Lauert auf eine Lücke.'}</div></div>${P.poison?'<p class="small"><span class="fx-poison">Du bist vergiftet.</span></p>':''}${P.burn?'<p class="small"><span class="fx-burn">Du brennst.</span></p>':''}${P.frozen?'<p class="small"><span class="fx-stun">Deine Hände sind steif: nächster Angriff halb so stark.</span></p>':''}${P.voidL?`<p class="small"><span class="fx-poison">Leere: max. LP −${P.voidL} % bis Kampfende</span></p>`:''}${P.threads?`<p class="small"><span class="fx-stun">Fäden ${P.threads}/3</span></p>`:''}${P.bound?'<p class="small"><span class="fx-burn">Du hängst fest: nächster Schlag +60 %.</span></p>':''}${P.blind?'<p class="small"><span class="fx-stun">Geblendet: nächster Angriff 50 % Fehlschlag.</span></p>':''}${E&&E.stl===2?'<p class="small"><span class="fx-alarm" style="white-space:normal">◆ Einsturz: ⚠ Achtung! Die Decke bricht gleich ein, Trümmer lösen sich über dir!</span></p>':''}${E&&E.sig&&sigInt(E)?`<p class="small"><span class="${/^⚠/.test(sigInt(E))?'fx-alarm':'fx-stun'}" style="white-space:normal">◆ ${SIGD[E.sig]}: ${sigInt(E)}</span></p>`:''}${E&&E.weakD?`<p class="small"><span class="fx-stun">Geschwächt: ${E.name} ${WEFF[E.weak.e]}.</span></p>`:''}${E&&E.afx!=null&&AFX[E.afx]?`<p class="small dim">◆ ${AFX[E.afx].n}: ${AFX[E.afx].d}</p>`:''}${P.rsh>0?`<p class="small"><span class="fx-dodge">Runenschild: ${P.rsh}</span></p>`:''}${P.rhy?`<p class="small"><span class="fx-crit">Rhythmus ×${P.rhy} · +${P.rhy*(6+(P.bonus.brhy||0))} % Krit</span></p>`:''}${P.bulw?'<p class="small"><span class="fx-stun">Bollwerk: nächster Angriff +40 %</span></p>':''}${P.cls==='krieger'&&wucht()?`<p class="small"><span class="c-def">Eiserne Wucht: +${wucht()} % Schaden</span></p>`:''}${P.cls==='magier'&&P.ovl?`<p class="small"><span class="fx-burn">Überladung ${P.ovl}/3: Runenfeuer +${P.ovl*20} %</span></p>`:''}${P.cls==='blut'&&P.bres?`<p class="small"><span class="fx-rage">Blutreserve: +${P.bres} Schaden beim nächsten Treffer</span></p>`:''}${P.cls==='blut'&&P.hp<maxHp()*.5?`<p class="small"><span class="fx-rage">Blutdurst: +${25+(P.bonus.rdurst||0)} % Schaden</span></p>`:''}`);
 const sk=CLS[P.cls].skill;let g=group('');
