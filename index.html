@@ -1322,7 +1322,7 @@ function wpick(w){const t=w.reduce((s,x)=>s+x[1],0);let r=R()*t;for(const x of w
 function genDoors(){const nf=P.floor+1;
 if(P.tut)return nf===1?[{t:'kampf'}]:nf===2?[{t:'tresor'},{t:'schatz'}]:[{t:'boss'}];
 if(nf%5===0)return[{t:'boss'}];
-const w=[['kampf',48],['schatz',10],['haendler',nf>=3?9:0],['ereignis',17]];
+const w=[['kampf',nf<=10?42:48],['schatz',10],['haendler',nf>=3?9:0],['ereignis',nf<=10?24:19]];
 const n=R()<.2?3:2,a=[],used=new Set();
 for(let i=0;i<n;i++){const t=wpick(w.filter(x=>x[1]>0&&!used.has(x[0])));used.add(t);a.push({t,s:pick(FLAV[t])})}
 if(P.side>0)return[{t:'pfadk',s:pick(FLAV.pfadk)}];if(P.tmap&&P.tmap===nf&&a.length<4)a.push({t:'versteck',s:FLAV.versteck[0]});const ar=Math.floor((nf-1)/10);if(!P.daily&&nf%10>=2&&nf%10<=4&&nf>=12&&!(P.pfadA||[]).includes(ar)&&R()<.3&&a.length<4){P.pfadA=(P.pfadA||[]).concat(ar);a.push({t:'pfad',s:pick(FLAV.pfad)})}if(!P.daily&&nf%10>=7&&nf%10<=9&&nf>=17&&!(P.kamA||[]).includes(ar)&&R()<.35&&a.length<4){P.kamA=(P.kamA||[]).concat(ar);a.push({t:'kammern',s:pick(FLAV.kammern)})}
@@ -1403,7 +1403,7 @@ if(P.weekly){const W=weekly();if(P.weekly===W.k&&meta.weekDone!==W.k&&P.floor>=W
  const pool2=pool.filter(b=>(b.id!=='kaelen'||meta.vq>=3)&&!(P.bSeen||[]).includes(b.id));pool.length=0;pool.push(...pool2);const open2=open.filter(b=>b.id!=='kaelen'||meta.vq>=3);open.length=0;open.push(...open2);
  const deep=P.floor-ai*10>=4&&(meta.best||0)>=(ai===4?45:(ai+1)*10),fsb=P.forceSB?BOUNTIES.find(x=>x.id===P.forceSB):null;P.forceSB=null;const b=fsb||(!deep?null:open.length&&R()<.4?pick(open):pool.length&&R()<.12?pick(pool):null);
  if(b){P.bSeen=[...(P.bSeen||[]),b.id];startCombat('elite');Object.assign(E,{name:b.name,bounty:b.id,hp:Math.round(E.maxHp*b.hp*.85),maxHp:Math.round(E.maxHp*b.hp*.85),atk:Math.round(E.atk*b.atk),def:E.def+(b.def||0),heavyEvery:3,gm:6,ess:10,xp:E.xp*2},b.traits);logs.shift();log('Die Luft wird kalt. Etwas tritt aus dem Schatten …','bad');log(`${b.name} – ${b.t}! Auf der Kopfgeldliste.`,'bad');{const bt=b.traits||{};Object.assign(E,{afx:null,ice:0,awk:0,double:!!bt.double,poison:!!bt.poison,ls:bt.ls||0,regen:bt.regen||0,evade:bt.evade||0,enrage:bt.enrage||0})}E.sig=b.id;E.heavyEvery=3;try{sigInit()}catch(x){}}
- else{startCombat('elite');logs.shift();log('Der Raum ist zu still. Dann bewegt sich etwas Großes …','bad');log(`${E.name} – ein Elite!`,'bad')}}else startCombat('kampf')},elite:()=>startCombat('elite'),boss:()=>{if(!P.tut&&P.floor===20&&(meta.wk||{}).chor&&R()<.35)return roomKoenig();startCombat('boss')},schatz:roomSchatz,rast:roomRast,haendler:roomHaendler,anker:roomAnker,ereignis:()=>{if((meta.rank||0)>=3&&P.floor>=12&&!P.shrine&&R()<.22){P.shrine=1;roomSchrein();return}const all=EVENTS.map((_,i)=>i),rec=P.evRecent||[],noG=!['weapon','armor','helm','gloves','jewel'].some(k=>P[k]&&!P[k].uq&&(P[k].r||0)<3),bad=i=>(P.floor>40&&HUMANEV.includes(i))||(noG&&GEAREV.includes(i)),pool=all.filter(i=>!rec.includes(i)&&!bad(i)),i=pick(pool.length?pool:all.filter(i=>!bad(i)));P.evRecent=[...rec,i].slice(-4);EVENTS[i]();if(S.screen==='room')S.roomKey='ev'+i}})[t]()}
+ else{startCombat('elite');logs.shift();log('Der Raum ist zu still. Dann bewegt sich etwas Großes …','bad');log(`${E.name} – ein Elite!`,'bad')}}else startCombat('kampf')},elite:()=>startCombat('elite'),boss:()=>{if(!P.tut&&P.floor===20&&(meta.wk||{}).chor&&R()<.35)return roomKoenig();startCombat('boss')},schatz:roomSchatz,rast:roomRast,haendler:roomHaendler,anker:roomAnker,ereignis:()=>{if((meta.rank||0)>=3&&P.floor>=12&&!P.shrine&&R()<.22){P.shrine=1;roomSchrein();return}const all=EVENTS.map((_,i)=>i),rec=P.evRecent||[],noG=!['weapon','armor','helm','gloves','jewel'].some(k=>P[k]&&!P[k].uq&&(P[k].r||0)<3),bad=i=>(P.floor>40&&HUMANEV.includes(i))||(noG&&GEAREV.includes(i))||(EVC[i]&&!EVC[i]()),pool=all.filter(i=>!rec.includes(i)&&!bad(i)),i=pick(pool.length?pool:all.filter(i=>!bad(i)));P.evRecent=[...rec,i].slice(-4);EVENTS[i]();if(S.screen==='room')S.roomKey='ev'+i}})[t]()}
 function roomTresorTuer(){room('Eine schwere Tür mit Siegeln aus Eisen. Dahinter ist es still.',()=>[
  {l:'Aufschließen',sub:P.keys>0?`1 Schlüssel (${P.keys} übrig)`:'Du hast keinen Schlüssel',dis:!(P.keys>0),fn:()=>{if(P.tut){P.kindling++;log('Gleich hinter der Tür liegt ein Bündel Zunder.','goldt')}roomTresor()}},
  {l:'Weitergehen',fn:next}],'tresorTuer')}
@@ -1543,6 +1543,92 @@ const EVENTS=[
  {l:'Heiltrank geben',sub:P.potions>0?'Kostet einen Heiltrank':'Du hast keinen Trank',dis:!(P.potions>0),fn:()=>{P.potions--;const t=pick(BROQ);log('Er trinkt in einem Zug. Dann erzählt er dir etwas, das er unten gesehen hat.','good');sayQ(t,'Ordensbruder');P.broAt=P.floor+ri(2,4);P.broN=pick(COMPN);next()}},
  {l:'Weitergehen',fn:()=>{log('Er sieht dir nach, ohne etwas zu sagen.','dim');next()}}]),
 ];
+
+/* ---------- Gebietsereignisse, Gespräche, Rätsel ---------- */
+const EVC={};
+const aIdx=()=>AREAS.indexOf(areaOf(P.floor));
+function evHurt(f,t){const d=Math.max(1,Math.round(maxHp()*f));P.hp=Math.max(1,P.hp-d);log(`${t} −${d} LP`,'bad');return d}
+function addEv(cond,f){EVENTS.push(f);EVC[EVENTS.length-1]=cond}
+const inA=(...a)=>()=>a.includes(aIdx());
+const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
+
+/* Tropfende Höhlen */
+addEv(inA(0),()=>room('Unter einer Felsspalte steht ein Eimer, randvoll mit Tropfwasser. Daneben klemmt ein Zettel: „Nicht trinken. Brenn.“',()=>[
+ {l:'Trotzdem trinken',fn:()=>{if(R()<.4){P.bonus.hp+=8;P.hp+=8;sys('Das Wasser schmeckt nach Eisen und Stein. Danach fühlst du dich zäher: +8 max. LP.')}else{P.poison=3;log('Es schmeckt nach Eisen. Dann krampft dein Magen. Du bist vergiftet.','bad')}next()}},
+ {l:'Eimer auskippen',fn:()=>{if(R()<.5){P.keys++;log('Am Boden des Eimers liegt ein Schlüssel. Jemand wollte ihn verstecken. +1 Schlüssel','goldt')}else log('Nur Schlamm. Und der Zettel ist jetzt nass.','dim');next()}},
+ {l:'Weitergehen',fn:next}]));
+addEv(inA(0),()=>room('Ein Goblin steckt bis zur Hüfte in einer Felsspalte fest. Er zappelt, flucht und hält einen prall gefüllten Beutel über den Kopf.',()=>[
+ {l:'Rausziehen',fn:()=>{if(R()<.7){const g=goldAmt(1.5);P.gold+=g;log(`Er plumpst heraus, starrt dich an, wirft dir den Beutel zu und rennt. +${g} Gold`,'goldt')}else{evHurt(.08,'Kaum ist er frei, beißt er dir in die Hand und rennt mit dem Beutel davon.')}next()}},
+ {l:'Den Beutel nehmen',fn:()=>{const g=goldAmt(1);P.gold+=g;log(`Du nimmst ihm den Beutel ab. Er schreit dir Dinge hinterher, die du zum Glück nicht verstehst. +${g} Gold`,'goldt');P.gobGrudge=1;next()}},
+ {l:'Weitergehen',fn:next}]));
+
+/* Vergessene Krypta */
+addEv(inA(1),()=>room('Drei Särge in einer Nische. In den ersten ist ein Name geritzt. Der zweite ist offen und leer. Der dritte ist von innen zerkratzt.',()=>[
+ {l:'Den mit dem Namen öffnen',fn:()=>{const it=genItem(2);it.src='einem Sarg mit Namen';S.queue.unshift({k:'loot',it});log('Darin liegt jemand, der ordentlich begraben wurde. Und seine Ausrüstung.','good');next()}},
+ {l:'In den leeren greifen',fn:()=>{P.ess+=5;sys('Der Sarg ist leer, aber unter dem Polster ist es warm. +5 Seelensplitter');next()}},
+ {l:'Den zerkratzten öffnen',sub:'Was drin ist, wollte raus',fn:()=>{log('Der Deckel fliegt dir entgegen.','bad');startCombat('elite',{name:'Der Lebendbegrabene',base:'Ghul',gm:4,ess:6})}}]));
+addEv(inA(1),()=>room('Eine Totenglocke hängt über einem Schacht. Das Seil ist neu. Jemand hat es erst vor Kurzem hier festgebunden.',()=>[
+ {l:'Läuten',sub:'Lockt etwas an',fn:()=>{log('Der Ton geht dir durch Mark und Bein. Von unten antwortet ein Heulen.','bad');startCombat('elite',{name:'Rudel der Glocke',base:'Knochenhund',gm:3.5,ess:5})}},
+ {l:'Seil abschneiden und mitnehmen',fn:()=>{P.kindling++;log('Gutes Seil. Und es brennt gut. +1 Zunder','goldt');next()}},
+ {l:'Weitergehen',fn:next}]));
+
+/* Glutschlund */
+addEv(inA(2),()=>room('Ein Aschenkultist hämmert an einem Lavastrom auf eine Klinge. Er hört nicht auf, als du hereinkommst. „Leg deine Waffe in die Glut. Sie kommt stärker zurück. Oder gar nicht.“',()=>[
+ {l:'Waffe in die Glut legen',sub:P.weapon?'Riskant':'Du hast keine Waffe',dis:!P.weapon,fn:()=>{if(R()<.7){P.bonus.atk+=3;sys('Die Klinge kommt dunkelrot und summend zurück: +3 Angriff.')}else{P.bonus.atk-=2;log('Sie kommt zurück, aber verzogen. −2 Angriff.','bad')}next()}},
+ {l:'Ihn angreifen',fn:()=>startCombat('elite',{name:'Schmied der Glut',base:'Aschenkultist',gm:3,ess:5})},
+ {l:'Weitergehen',fn:next}]));
+addEv(inA(2),()=>room('Ein schmaler Steg aus erstarrter Lava führt über einen glühenden Spalt. Auf der anderen Seite liegt ein verbrannter Rucksack.',()=>[
+ {l:'Rüberrennen',fn:()=>{if(R()<.65){const g=goldAmt(2.5);P.gold+=g;gainPot();log(`Du kommst rüber. Im Rucksack: ${g} Gold und ein Heiltrank.`,'goldt')}else{P.burn=3;log('Der Steg bricht unter deinem Fuß weg. Du ziehst dich hoch, aber du brennst.','bad')}next()}},
+ {l:'Umkehren',fn:next}]));
+
+/* Frostgruft */
+addEv(inA(3),()=>room('Im Eis steckt eine Ankerträgerin, die Augen offen. In der Hand hält sie eine Laterne, die noch brennt.',()=>[
+ {l:'Freihacken',sub:'Kostet Kraft',fn:()=>{evHurt(.1,'Die Kälte zieht dir in die Finger.');if(R()<.3){P.keys++;gainPot();log('Sie hustet. Sie lebt. „Danke. Nimm das, ich geh hoch.“ +1 Schlüssel und ein Heiltrank','good')}else{const it=genItem(2);it.src='einer Erfrorenen';S.queue.unshift({k:'loot',it});log('Zu spät. Aber ihre Ausrüstung ist noch gut.','dim')}next()}},
+ {l:'Nur die Laterne nehmen',fn:()=>{P.kindling++;log('Die Flamme springt auf deinen Zunder über. +1 Zunder','goldt');next()}},
+ {l:'Weitergehen',fn:next}]));
+addEv(inA(3),()=>room('Ein zugefrorener See. In der Mitte glitzert etwas unter dem Eis.',()=>[
+ {l:'Übers Eis gehen',fn:()=>{if(R()<.6){const g=goldAmt(3);P.gold+=g;log(`Ein eingefrorener Geldbeutel. Du hackst ihn frei. +${g} Gold`,'goldt')}else evHurt(.2,'Das Eis bricht. Das Wasser ist so kalt, dass es wehtut.');next()}},
+ {l:'Weitergehen',fn:next}]));
+
+/* Abgrund */
+addEv(inA(4),()=>room('Eine Stimme ohne Mund bietet dir einen Tausch an. „Ein Stück von dir gegen ein Stück Kraft.“',()=>[
+ {l:'Annehmen',sub:'+4 Angriff, −15 % max. LP',fn:()=>{P.bonus.atk+=4;P.bonus.hpP=(P.bonus.hpP||0)-15;P.hp=Math.min(P.hp,maxHp());log('Etwas wird leiser in dir. Dafür sind deine Hände ruhig. +4 Angriff, −15 % max. LP','bad');next()}},
+ {l:'Ablehnen',fn:()=>{log('Die Stimme lacht. Dann ist sie weg.','dim');next()}}]));
+addEv(inA(4),()=>room('In einer schwarzen Pfütze siehst du dein Spiegelbild. Es bewegt sich nicht mit dir.',()=>[
+ {l:'Hineingreifen',fn:()=>{log('Es greift zuerst.','bad');startCombat('elite',{name:'Dein Spiegelbild',base:'Gesichtsloser',gm:3.5,ess:7})}},
+ {l:'Weitergehen',fn:next}]));
+
+/* Rätseltür: zufälliges Rätsel, drei Hebel in der richtigen Reihenfolge */
+const RIDDLES=[
+ {s:['Mond','Schlange','Hand'],t:'Zuerst, was frisst. Dann, was greift. Zuletzt, was wacht.',o:[1,2,0]},
+ {s:['Krone','Schwert','Kelch'],t:'Erst wird getrunken, dann gekämpft, dann geherrscht.',o:[2,1,0]},
+ {s:['Feder','Stein','Wasser'],t:'Was fällt, liegt unten. Was liegt, wird ausgewaschen. Was bleibt, fliegt davon.',o:[1,2,0]},
+ {s:['Kerze','Schlüssel','Tür'],t:'Erst siehst du sie, dann sperrst du auf, dann gehst du durch.',o:[0,1,2]},
+ {s:['Rabe','Knochen','Grab'],t:'Erst wird begraben, dann bleibt nur das, was übrig ist, und zuletzt kommt einer, der es holt.',o:[2,1,0]}];
+function riddleRoom(){const rd=pick(RIDDLES);let seq=[],fails=0;const show=()=>room(`Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: ${rd.s.join(', ')}. Darüber ist eingeritzt: <i>„${rd.t}“</i>${seq.length?`<br><span class="small">Gezogen: ${seq.map(i=>rd.s[i]).join(' → ')}</span>`:''}`,()=>[
+ ...rd.s.map((n,i)=>({l:n,dis:seq.includes(i),fn:()=>{if(rd.o[seq.length]===i){seq.push(i);if(seq.length===3){log('Ein tiefes Klicken. Die Tür schwingt auf.','good');const it=genItem(3,R()<.3?3:2);it.src='einer Rätseltür';S.queue.unshift({k:'loot',it});const g=goldAmt(2);P.gold+=g;log(`Dahinter: ${g} Gold.`,'goldt');if(!P.tut){meta.riddles=(meta.riddles||0)+1;saveMeta()}next()}else show()}else{fails++;seq=[];evHurt(.08,'Falsch. Aus der Wand schnellt ein Pfeil.');if(fails>=3){log('Die Hebel klemmen jetzt. Die Tür bleibt zu.','dim');next()}else show()}}})),
+ {l:'Aufgeben',fn:next}]);show()}
+addEv(()=>P.floor>=3,riddleRoom);
+
+/* Gespräche */
+function talk(text,qs,done){const asked=new Set();const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(q.l)&&(!q.c||q.c())).map(q=>({l:q.l,sub:q.sub,fn:()=>{asked.add(q.l);const r=q.fn?q.fn():null;if(r===false)return;show(q.a)}})),...done()]);show(text)}
+/* Mott: bleibt unten */
+addEv(()=>P.floor>=6&&P.floor<=35,()=>{const m=npcM('mott');m.n++;saveMeta();const first=m.n===1;
+ talk(first?'An einer Feuerstelle sitzt ein Mann mit grauem Bart und brät eine Ratte. Seine Narbe an der Hand ist fast schwarz. „Setz dich. Oder geh. Mir egal.“':`Mott sitzt wieder an einem Feuer, diesmal ${P.floor} Etagen tief. „Du schon wieder. Lebst ja noch.“`,[
+  {l:'„Wer bist du?“',a:'„Mott. War mal im Orden. Bin seit neun Jahren nicht mehr oben gewesen.“ Er dreht die Ratte. „Oben fragen sie zu viel.“'},
+  {l:'„Warum gehst du nicht hoch?“',a:'„Jedes Mal, wenn ich oben aufwache, ist der Stein größer. Irgendwann hab ich aufgehört, mir das anzusehen.“',fn:()=>{m.stein=1}},
+  {l:'„Was ist weiter unten?“',a:'„Kommt drauf an, wie tief. Bis zum Eis kann man’s aushalten. Danach hört man Sachen, die man nicht hören will.“'},
+  {l:'Ihm einen Heiltrank geben',sub:`Du hast ${P.potions}`,c:()=>P.potions>0&&!m.gift,fn:()=>{P.potions--;m.gift=(m.gift||0)+1;saveMeta();P.keys++;log('Er nimmt den Trank, ohne Danke zu sagen. Dann schiebt er dir einen Schlüssel rüber. +1 Schlüssel','goldt')},a:'„Hier. Den hab ich einem abgenommen, der ihn nicht mehr braucht.“'},
+  {l:'„Komm doch mit.“',c:()=>m.n>=3&&!P.comp,a:'Er sieht lange ins Feuer. „Ein Stück vielleicht.“',fn:()=>{const hp=Math.round(maxHp()*.5);P.comp={n:'Mott',hp,max:hp,atk:Math.max(2,Math.round(atk()*.4)),left:3};log('Mott kommt für drei Kämpfe mit.','good');next();return false}}],
+ ()=>[{l:'Weitergehen',fn:()=>{log(first?'„Pass auf dich auf. Oder nicht.“':'Mott hebt nur die Hand.','dim');next()}}])});
+/* Die Sammlerin: zählt Namen */
+addEv(()=>P.floor>=21&&P.floor<=45,()=>{const m=npcM('sammlerin');m.n++;saveMeta();
+ talk(m.n===1?'Eine Frau sitzt im Schneidersitz vor einer Wand voller Namen. Sie ritzt einen neuen dazu. „Nicht stören. Ich zähle.“':'Die Sammlerin ist ein Stück weitergezogen. Die Wand neben ihr ist schon halb voll. „Ah. Du. Noch nicht auf meiner Liste.“',[
+  {l:'„Was zählst du?“',a:'„Die, die nicht wiederkommen. Der Stein holt nicht jeden zurück. Das sagt euch oben nur keiner.“'},
+  {l:'„Woher kennst du die Namen?“',a:'„Sie sagen sie mir. Nicht laut.“ Sie tippt sich an die Schläfe. „Hier unten ist nichts ganz tot.“'},
+  {l:'„Brenn zählt auch. Oben im Buch.“',c:()=>(meta.runs||0)>=10,a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Frag ihn mal, ob seine Zahl zu der Höhe vom Stein passt.“',fn:()=>{if(!m.hint){m.hint=1;saveMeta()}}},
+  {l:'Ihr deinen Namen nennen',sub:'Für ihre Liste',c:()=>!m.named,fn:()=>{m.named=1;saveMeta();P.ess+=8;sys('Sie ritzt ihn klein in eine Ecke, abseits der anderen. „Für später.“ Dir wird warm in der Narbe. +8 Seelensplitter')},a:'„So. Jetzt weiß ich, nach wem ich suchen muss.“'}],
+ ()=>[{l:'Weitergehen',fn:()=>{log('Hinter dir hörst du sie wieder ritzen.','dim');next()}}])});
 
 function rollPR(){const L=luckV()*.25,x=R()*100,t=P&&!P.tut?Math.min(1.3,Math.max(0,(P.floor-15)/50)):0;return x<1+7*t+L*.2?3:x<4.5+21*t+L*.6?2:x<18+52*t+L?1:0}
 function showPerks(title){const ch=[],sg=P.sgPerk;P.sgPerk=0;for(let i=0;i<3+ul('wahl');i++){let r=rollPR();if(sg)r=Math.max(1,r);const pool=PERKS.filter(p=>(!p.cls||p.cls===P.cls)&&(!p.max||pCount(p.id)<p.max)&&(!p.minR||p.minR<=r)&&(!p.tier||tierCur(p.id)<0||p.tier[Math.max(r,p.minR||0)]>p.tier[tierCur(p.id)])&&(!p.ok||p.ok(PR[Math.max(r,p.minR||0)].m))&&!ch.some(c=>c.id===p.id));if(!pool.length)break;
