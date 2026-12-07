@@ -1492,7 +1492,7 @@ const EVENTS=[
  {l:'Ignorieren',fn:next}]),
 ()=>room('Ein toter Ankerträger lehnt an der Wand. Die Narbe auf seiner Hand ist grau geworden. Der Stein hat ihn nicht mehr zurückgeholt.',()=>[
  {l:'Durchsuchen',fn:()=>{if(R()<.3){log('Sein Schatten steht auf, und er ist wütend!','bad');startCombat('elite',{name:'Rachsüchtiger Geist',base:'Rachsüchtiger Geist'})}else{const g=goldAmt(1.5);P.gold+=g;log(`Du nimmst ${g} Gold an dich.`,'goldt');const it=genItem(1);it.src='einem toten Ankerträger';S.queue.unshift({k:'loot',it});next()}}},
- {l:'Begraben',fn:()=>{if(R()<.2){log('Als du den letzten Stein auflegst, schlägt er die Augen auf.','bad');startCombat('elite',{name:'Erwachter Toter',base:'Ghul'})}else{P.ess+=4;sys('Du deckst ihn mit Steinen zu. Etwas Warmes bleibt an dir hängen. +4 Seelensplitter');next()}}}]),
+ {l:'Begraben',fn:()=>{if(!P.tut){meta.buried=(meta.buried||0)+1;saveMeta()}if(R()<.2){log('Als du den letzten Stein auflegst, schlägt er die Augen auf.','bad');startCombat('elite',{name:'Erwachter Toter',base:'Ghul'})}else{P.ess+=4;sys('Du deckst ihn mit Steinen zu. Etwas Warmes bleibt an dir hängen. +4 Seelensplitter');next()}}}]),
 ()=>room('Eine Quelle schimmert in blassem Blau. Das Wasser summt leise.',()=>[
  {l:'Trinken',fn:()=>{if(R()<.65){const h=heal(Math.round(maxHp()*.5));log(`Das Wasser ist eiskalt und tut gut. +${h} LP`,'good')}else{const d=Math.round(maxHp()*.15);P.hp=Math.max(1,P.hp-d);log(`Das Wasser brennt in der Kehle. −${d} LP`,'bad')}next()}},
  {l:'Flasche füllen',fn:()=>{if(R()<.25){const d=Math.round(maxHp()*.1);P.hp=Math.max(1,P.hp-d);log(`Das Wasser wird in der Flasche schwarz und stinkt nach Fäulnis. Dir wird übel. −${d} LP`,'bad')}else{log('Du füllst eine Flasche. Ein Heiltrank.','good');gainPot()}next()}}]),
@@ -1548,7 +1548,7 @@ const EVENTS=[
 const EVC={};
 const aIdx=()=>AREAS.indexOf(areaOf(P.floor));
 function evHurt(f,t){const d=Math.max(1,Math.round(maxHp()*f));P.hp=Math.max(1,P.hp-d);log(`${t} −${d} LP`,'bad');return d}
-function addEv(cond,f){EVENTS.push(f);EVC[EVENTS.length-1]=cond}
+const EVIMG={};function addEv(cond,f,img){EVENTS.push(f);EVC[EVENTS.length-1]=cond;if(img)EVIMG['ev'+(EVENTS.length-1)]=img}
 const inA=(...a)=>()=>a.includes(aIdx());
 const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
 
@@ -1556,48 +1556,43 @@ const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
 addEv(inA(0),()=>room('Unter einer Felsspalte steht ein Eimer, randvoll mit Tropfwasser. Daneben klemmt ein Zettel: „Nicht trinken. Brenn.“',()=>[
  {l:'Trotzdem trinken',fn:()=>{if(R()<.4){P.bonus.hp+=8;P.hp+=8;sys('Das Wasser schmeckt nach Eisen und Stein. Danach fühlst du dich zäher: +8 max. LP.')}else{P.poison=3;log('Es schmeckt nach Eisen. Dann krampft dein Magen. Du bist vergiftet.','bad')}next()}},
  {l:'Eimer auskippen',fn:()=>{if(R()<.5){P.keys++;log('Am Boden des Eimers liegt ein Schlüssel. Jemand wollte ihn verstecken. +1 Schlüssel','goldt')}else log('Nur Schlamm. Und der Zettel ist jetzt nass.','dim');next()}},
- {l:'Weitergehen',fn:next}]));
+ {l:'Weitergehen',fn:next}]),'e19');
 addEv(inA(0),()=>room('Ein Goblin steckt bis zur Hüfte in einer Felsspalte fest. Er zappelt, flucht und hält einen prall gefüllten Beutel über den Kopf.',()=>[
  {l:'Rausziehen',fn:()=>{if(R()<.7){const g=goldAmt(1.5);P.gold+=g;log(`Er plumpst heraus, starrt dich an, wirft dir den Beutel zu und rennt. +${g} Gold`,'goldt')}else{evHurt(.08,'Kaum ist er frei, beißt er dir in die Hand und rennt mit dem Beutel davon.')}next()}},
  {l:'Den Beutel nehmen',fn:()=>{const g=goldAmt(1);P.gold+=g;log(`Du nimmst ihm den Beutel ab. Er schreit dir Dinge hinterher, die du zum Glück nicht verstehst. +${g} Gold`,'goldt');P.gobGrudge=1;next()}},
- {l:'Weitergehen',fn:next}]));
-
+ {l:'Weitergehen',fn:next}]),'e20');
 /* Vergessene Krypta */
 addEv(inA(1),()=>room('Drei Särge in einer Nische. In den ersten ist ein Name geritzt. Der zweite ist offen und leer. Der dritte ist von innen zerkratzt.',()=>[
  {l:'Den mit dem Namen öffnen',fn:()=>{const it=genItem(2);it.src='einem Sarg mit Namen';S.queue.unshift({k:'loot',it});log('Darin liegt jemand, der ordentlich begraben wurde. Und seine Ausrüstung.','good');next()}},
  {l:'In den leeren greifen',fn:()=>{P.ess+=5;sys('Der Sarg ist leer, aber unter dem Polster ist es warm. +5 Seelensplitter');next()}},
- {l:'Den zerkratzten öffnen',sub:'Was drin ist, wollte raus',fn:()=>{log('Der Deckel fliegt dir entgegen.','bad');startCombat('elite',{name:'Der Lebendbegrabene',base:'Ghul',gm:4,ess:6})}}]));
+ {l:'Den zerkratzten öffnen',sub:'Was drin ist, wollte raus',fn:()=>{log('Der Deckel fliegt dir entgegen.','bad');startCombat('elite',{name:'Der Lebendbegrabene',base:'Ghul',gm:4,ess:6})}}]),'e21');
 addEv(inA(1),()=>room('Eine Totenglocke hängt über einem Schacht. Das Seil ist neu. Jemand hat es erst vor Kurzem hier festgebunden.',()=>[
  {l:'Läuten',sub:'Lockt etwas an',fn:()=>{log('Der Ton geht dir durch Mark und Bein. Von unten antwortet ein Heulen.','bad');startCombat('elite',{name:'Rudel der Glocke',base:'Knochenhund',gm:3.5,ess:5})}},
  {l:'Seil abschneiden und mitnehmen',fn:()=>{P.kindling++;log('Gutes Seil. Und es brennt gut. +1 Zunder','goldt');next()}},
- {l:'Weitergehen',fn:next}]));
-
+ {l:'Weitergehen',fn:next}]),'e22');
 /* Glutschlund */
 addEv(inA(2),()=>room('Ein Aschenkultist hämmert an einem Lavastrom auf eine Klinge. Er hört nicht auf, als du hereinkommst. „Leg deine Waffe in die Glut. Sie kommt stärker zurück. Oder gar nicht.“',()=>[
  {l:'Waffe in die Glut legen',sub:P.weapon?'Riskant':'Du hast keine Waffe',dis:!P.weapon,fn:()=>{if(R()<.7){P.bonus.atk+=3;sys('Die Klinge kommt dunkelrot und summend zurück: +3 Angriff.')}else{P.bonus.atk-=2;log('Sie kommt zurück, aber verzogen. −2 Angriff.','bad')}next()}},
  {l:'Ihn angreifen',fn:()=>startCombat('elite',{name:'Schmied der Glut',base:'Aschenkultist',gm:3,ess:5})},
- {l:'Weitergehen',fn:next}]));
+ {l:'Weitergehen',fn:next}]),'e23');
 addEv(inA(2),()=>room('Ein schmaler Steg aus erstarrter Lava führt über einen glühenden Spalt. Auf der anderen Seite liegt ein verbrannter Rucksack.',()=>[
  {l:'Rüberrennen',fn:()=>{if(R()<.65){const g=goldAmt(2.5);P.gold+=g;gainPot();log(`Du kommst rüber. Im Rucksack: ${g} Gold und ein Heiltrank.`,'goldt')}else{P.burn=3;log('Der Steg bricht unter deinem Fuß weg. Du ziehst dich hoch, aber du brennst.','bad')}next()}},
- {l:'Umkehren',fn:next}]));
-
+ {l:'Umkehren',fn:next}]),'e24');
 /* Frostgruft */
 addEv(inA(3),()=>room('Im Eis steckt eine Ankerträgerin, die Augen offen. In der Hand hält sie eine Laterne, die noch brennt.',()=>[
  {l:'Freihacken',sub:'Kostet Kraft',fn:()=>{evHurt(.1,'Die Kälte zieht dir in die Finger.');if(R()<.3){P.keys++;gainPot();log('Sie hustet. Sie lebt. „Danke. Nimm das, ich geh hoch.“ +1 Schlüssel und ein Heiltrank','good')}else{const it=genItem(2);it.src='einer Erfrorenen';S.queue.unshift({k:'loot',it});log('Zu spät. Aber ihre Ausrüstung ist noch gut.','dim')}next()}},
  {l:'Nur die Laterne nehmen',fn:()=>{P.kindling++;log('Die Flamme springt auf deinen Zunder über. +1 Zunder','goldt');next()}},
- {l:'Weitergehen',fn:next}]));
+ {l:'Weitergehen',fn:next}]),'e25');
 addEv(inA(3),()=>room('Ein zugefrorener See. In der Mitte glitzert etwas unter dem Eis.',()=>[
  {l:'Übers Eis gehen',fn:()=>{if(R()<.6){const g=goldAmt(3);P.gold+=g;log(`Ein eingefrorener Geldbeutel. Du hackst ihn frei. +${g} Gold`,'goldt')}else evHurt(.2,'Das Eis bricht. Das Wasser ist so kalt, dass es wehtut.');next()}},
- {l:'Weitergehen',fn:next}]));
-
+ {l:'Weitergehen',fn:next}]),'e26');
 /* Abgrund */
 addEv(inA(4),()=>room('Eine Stimme ohne Mund bietet dir einen Tausch an. „Ein Stück von dir gegen ein Stück Kraft.“',()=>[
  {l:'Annehmen',sub:'+4 Angriff, −15 % max. LP',fn:()=>{P.bonus.atk+=4;P.bonus.hpP=(P.bonus.hpP||0)-15;P.hp=Math.min(P.hp,maxHp());log('Etwas wird leiser in dir. Dafür sind deine Hände ruhig. +4 Angriff, −15 % max. LP','bad');next()}},
- {l:'Ablehnen',fn:()=>{log('Die Stimme lacht. Dann ist sie weg.','dim');next()}}]));
+ {l:'Ablehnen',fn:()=>{log('Die Stimme lacht. Dann ist sie weg.','dim');next()}}]),'e27');
 addEv(inA(4),()=>room('In einer schwarzen Pfütze siehst du dein Spiegelbild. Es bewegt sich nicht mit dir.',()=>[
  {l:'Hineingreifen',fn:()=>{log('Es greift zuerst.','bad');startCombat('elite',{name:'Dein Spiegelbild',base:'Gesichtsloser',gm:3.5,ess:7})}},
- {l:'Weitergehen',fn:next}]));
-
+ {l:'Weitergehen',fn:next}]),'e28');
 /* Rätseltür: zufälliges Rätsel, drei Hebel in der richtigen Reihenfolge */
 const RIDDLES=[
  {s:['Mond','Schlange','Hand'],t:'Zuerst, was frisst. Dann, was greift. Zuletzt, was wacht.',o:[1,2,0]},
@@ -1608,27 +1603,83 @@ const RIDDLES=[
 function riddleRoom(){const rd=pick(RIDDLES);let seq=[],fails=0;const show=()=>room(`Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: ${rd.s.join(', ')}. Darüber ist eingeritzt: <i>„${rd.t}“</i>${seq.length?`<br><span class="small">Gezogen: ${seq.map(i=>rd.s[i]).join(' → ')}</span>`:''}`,()=>[
  ...rd.s.map((n,i)=>({l:n,dis:seq.includes(i),fn:()=>{if(rd.o[seq.length]===i){seq.push(i);if(seq.length===3){log('Ein tiefes Klicken. Die Tür schwingt auf.','good');const it=genItem(3,R()<.3?3:2);it.src='einer Rätseltür';S.queue.unshift({k:'loot',it});const g=goldAmt(2);P.gold+=g;log(`Dahinter: ${g} Gold.`,'goldt');if(!P.tut){meta.riddles=(meta.riddles||0)+1;saveMeta()}next()}else show()}else{fails++;seq=[];evHurt(.08,'Falsch. Aus der Wand schnellt ein Pfeil.');if(fails>=3){log('Die Hebel klemmen jetzt. Die Tür bleibt zu.','dim');next()}else show()}}})),
  {l:'Aufgeben',fn:next}]);show()}
-addEv(()=>P.floor>=3,riddleRoom);
+addEv(()=>P.floor>=3,riddleRoom,'e29');
 
 /* Gespräche */
-function talk(text,qs,done){const asked=new Set();const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(q.l)&&(!q.c||q.c())).map(q=>({l:q.l,sub:q.sub,fn:()=>{asked.add(q.l);const r=q.fn?q.fn():null;if(r===false)return;show(q.a)}})),...done()]);show(text)}
+function talk(text,qs,done){const asked=new Set();const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(q.l)&&(!q.c||q.c())).map(q=>({l:q.l,sub:typeof q.sub==='function'?q.sub():q.sub,fn:()=>{asked.add(q.l);if(q.once)qs.forEach(x=>{if(x.grp&&x.grp===q.grp)asked.add(x.l)});const r=q.fn?q.fn():null;if(r===false)return;show(typeof q.a==='function'?q.a():q.a)}})),...done()]);show(text)}
+const moodW=m=>(m.mood||0)>=3?'mag dich':(m.mood||0)>=1?'kennt dich':(m.mood||0)<=-2?'ist sauer auf dich':'';
 /* Mott: bleibt unten */
-addEv(()=>P.floor>=6&&P.floor<=35,()=>{const m=npcM('mott');m.n++;saveMeta();const first=m.n===1;
- talk(first?'An einer Feuerstelle sitzt ein Mann mit grauem Bart und brät eine Ratte. Seine Narbe an der Hand ist fast schwarz. „Setz dich. Oder geh. Mir egal.“':`Mott sitzt wieder an einem Feuer, diesmal ${P.floor} Etagen tief. „Du schon wieder. Lebst ja noch.“`,[
+addEv(()=>P.floor>=6&&P.floor<=35&&!P.mottX,()=>{const m=npcM('mott');m.n++;saveMeta();P.mottX=1;const first=m.n===1;
+ if((m.mood||0)<=-2){const g=Math.floor(P.gold*.35);
+  return talk(`Die Feuerstelle ist noch warm, aber Mott ist nicht da. Als du dich umdrehst, hängt dein Beutel offen. ${g>0?`${g} Gold fehlen.`:'Zum Glück war nichts drin.'} An der Wand steht in Ruß: „Quitt?“`,[
+   {l:'„Quitt.“ (Gold liegen lassen)',fn:()=>{P.gold-=g;m.mood=-1;saveMeta();log(`−${g} Gold. Von irgendwo aus der Dunkelheit hörst du ein kurzes Lachen.`,'bad')},a:'Beim nächsten Mal sitzt er vielleicht wieder am Feuer.'},
+   {l:'Ihm hinterherjagen',fn:()=>{P.gold-=g;log(`−${g} Gold.`,'bad');log('Du rennst in die Dunkelheit. Mott kennt die Gänge besser.','bad');startCombat('elite',{name:'Mott, wütend',base:'Abgrundritter',gm:1,ess:2,mkF:e=>{e.hp=e.maxHp=Math.round(e.maxHp*.8)}});m.mood=-3;saveMeta();return false}}],
+   ()=>[{l:'Weitergehen',fn:()=>{P.gold-=g;log(`−${g} Gold.`,'bad');next()}}])}
+ talk(first?'An einer Feuerstelle sitzt ein Mann mit grauem Bart und brät eine Ratte. Seine Narbe an der Hand ist fast schwarz. „Setz dich. Oder geh. Mir egal.“':`Mott sitzt wieder an einem Feuer, diesmal auf Etage ${P.floor}. „Du schon wieder. Lebst ja noch.“${(m.mood||0)>=2?' Er rückt ein Stück, damit du Platz hast.':''}`,[
   {l:'„Wer bist du?“',a:'„Mott. War mal im Orden. Bin seit neun Jahren nicht mehr oben gewesen.“ Er dreht die Ratte. „Oben fragen sie zu viel.“'},
-  {l:'„Warum gehst du nicht hoch?“',a:'„Jedes Mal, wenn ich oben aufwache, ist der Stein größer. Irgendwann hab ich aufgehört, mir das anzusehen.“',fn:()=>{m.stein=1}},
+  {l:'„Warum gehst du nicht hoch?“',a:'„Jedes Mal, wenn ich oben aufwache, ist der Stein größer. Irgendwann hab ich aufgehört, mir das anzusehen.“'},
   {l:'„Was ist weiter unten?“',a:'„Kommt drauf an, wie tief. Bis zum Eis kann man’s aushalten. Danach hört man Sachen, die man nicht hören will.“'},
-  {l:'Ihm einen Heiltrank geben',sub:`Du hast ${P.potions}`,c:()=>P.potions>0&&!m.gift,fn:()=>{P.potions--;m.gift=(m.gift||0)+1;saveMeta();P.keys++;log('Er nimmt den Trank, ohne Danke zu sagen. Dann schiebt er dir einen Schlüssel rüber. +1 Schlüssel','goldt')},a:'„Hier. Den hab ich einem abgenommen, der ihn nicht mehr braucht.“'},
-  {l:'„Komm doch mit.“',c:()=>m.n>=3&&!P.comp,a:'Er sieht lange ins Feuer. „Ein Stück vielleicht.“',fn:()=>{const hp=Math.round(maxHp()*.5);P.comp={n:'Mott',hp,max:hp,atk:Math.max(2,Math.round(atk()*.4)),left:3};log('Mott kommt für drei Kämpfe mit.','good');next();return false}}],
- ()=>[{l:'Weitergehen',fn:()=>{log(first?'„Pass auf dich auf. Oder nicht.“':'Mott hebt nur die Hand.','dim');next()}}])});
+  {l:'Ihm einen Heiltrank geben',sub:()=>`Du hast ${P.potions}`,c:()=>P.potions>0,grp:'g',once:1,fn:()=>{P.potions--;m.mood=(m.mood||0)+1;saveMeta();if((m.gift||0)<1||R()<.5){P.keys++;log('Er nimmt den Trank, ohne Danke zu sagen. Dann schiebt er dir einen Schlüssel rüber. +1 Schlüssel','goldt')}else{const g=goldAmt(2);P.gold+=g;log(`Er nickt und wirft dir einen Beutel zu. +${g} Gold`,'goldt')}m.gift=(m.gift||0)+1;saveMeta()},a:'„Hier. Hab ich einem abgenommen, der’s nicht mehr braucht.“'},
+  {l:'Um ein Stück Ratte bitten',grp:'g',once:1,fn:()=>{const h=heal(Math.round(maxHp()*.15));log(`Schmeckt nach Rauch und nach Ratte. +${h} LP`,'good')},a:'Er reißt ein Bein ab und gibt es dir. „Wenn’s dich umbringt, warst du eh nicht fürs Unten gemacht.“'},
+  {l:'Sein Gepäck durchsuchen, während er brät',sub:'Er dreht dir den Rücken zu',grp:'g',once:1,fn:()=>{if(R()<.45){const g=goldAmt(2.5);P.gold+=g;gainPot();m.mood=(m.mood||0)-1;saveMeta();log(`Er merkt nichts. +${g} Gold und ein Heiltrank.`,'goldt')}else{m.mood=(m.mood||0)-3;saveMeta();evHurt(.15,'Er dreht sich um, bevor du fertig bist, und schlägt dir mit der Pfanne ins Gesicht.');log('„Raus.“ Mott wird sich das merken.','bad');next();return false}},a:'Er brät weiter. Hat er wirklich nichts gemerkt?'},
+  {l:'„Kennst du einen kürzeren Weg?“',c:()=>(m.mood||0)>=2&&(P.floor+1)%5!==0,fn:()=>{P.floor++;if(P.floor>meta.best){meta.best=P.floor;saveMeta()}log(`Mott zeigt dir einen Spalt hinter einem Felsen. Du sparst dir eine Etage und bist jetzt auf Etage ${P.floor}.`,'good');next();return false}},
+  {l:'„Komm doch mit.“',c:()=>(m.mood||0)>=3&&!P.comp,fn:()=>{const hp=Math.round(maxHp()*.5);P.comp={n:'Mott',hp,max:hp,atk:Math.max(2,Math.round(atk()*.4)),left:3};log('Er sieht lange ins Feuer. „Ein Stück vielleicht.“ Mott kommt für drei Kämpfe mit.','good');next();return false}}],
+ ()=>[{l:'Weitergehen',fn:()=>{log(first?'„Pass auf dich auf. Oder nicht.“':'Mott hebt nur die Hand.','dim');next()}}])},'e30');
 /* Die Sammlerin: zählt Namen */
-addEv(()=>P.floor>=21&&P.floor<=45,()=>{const m=npcM('sammlerin');m.n++;saveMeta();
- talk(m.n===1?'Eine Frau sitzt im Schneidersitz vor einer Wand voller Namen. Sie ritzt einen neuen dazu. „Nicht stören. Ich zähle.“':'Die Sammlerin ist ein Stück weitergezogen. Die Wand neben ihr ist schon halb voll. „Ah. Du. Noch nicht auf meiner Liste.“',[
+addEv(()=>P.floor>=21&&P.floor<=45&&!P.samX,()=>{const m=npcM('sammlerin');m.n++;saveMeta();P.samX=1;
+ if((m.mood||0)<=-2){return talk('Die Sammlerin sieht dich nicht an. Mitten in ihrer Wand steht dein Name, groß und tief eingeritzt, mit einem Strich darunter. Deine Narbe brennt.',[
+  {l:'„Streich ihn wieder durch.“',sub:'Kostet 15 Seelensplitter',c:()=>P.ess>=15,fn:()=>{P.ess-=15;m.mood=0;saveMeta();P.bonus.hpP=(P.bonus.hpP||0)+10;P.hp=Math.min(P.hp,maxHp());log('Sie nimmt die Splitter und kratzt den Strich weg. Das Brennen hört auf.','good')},a:'„Diesmal.“'},
+  {l:'Einen Namen bringen',sub:()=>`Du hast ${meta.buried||0} Tote begraben`,c:()=>(meta.buried||0)>0,fn:()=>{meta.buried--;m.mood=0;saveMeta();P.bonus.hpP=(P.bonus.hpP||0)+10;log('Du nennst ihr den Namen von einem, den du begraben hast. Sie ritzt ihn neben deinen. Dann kratzt sie den Strich unter deinem weg.','good')},a:'„Na gut. Einer für einen.“'}],
+  ()=>[{l:'Weitergehen',fn:()=>{if(!P.samCurse){P.samCurse=1;P.bonus.hpP=(P.bonus.hpP||0)-10;P.hp=Math.min(P.hp,maxHp());log('Solange dein Name da so steht, fühlst du dich schwächer: −10 % max. LP in diesem Abstieg.','bad')}next()}}])}
+ talk(m.n===1?'Eine Frau sitzt im Schneidersitz vor einer Wand voller Namen. Sie ritzt einen neuen dazu. „Nicht stören. Ich zähle.“':'Die Sammlerin ist ein Stück weitergezogen. Die Wand neben ihr ist schon halb voll. „Ah. Du.“',[
   {l:'„Was zählst du?“',a:'„Die, die nicht wiederkommen. Der Stein holt nicht jeden zurück. Das sagt euch oben nur keiner.“'},
   {l:'„Woher kennst du die Namen?“',a:'„Sie sagen sie mir. Nicht laut.“ Sie tippt sich an die Schläfe. „Hier unten ist nichts ganz tot.“'},
-  {l:'„Brenn zählt auch. Oben im Buch.“',c:()=>(meta.runs||0)>=10,a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Frag ihn mal, ob seine Zahl zu der Höhe vom Stein passt.“',fn:()=>{if(!m.hint){m.hint=1;saveMeta()}}},
-  {l:'Ihr deinen Namen nennen',sub:'Für ihre Liste',c:()=>!m.named,fn:()=>{m.named=1;saveMeta();P.ess+=8;sys('Sie ritzt ihn klein in eine Ecke, abseits der anderen. „Für später.“ Dir wird warm in der Narbe. +8 Seelensplitter')},a:'„So. Jetzt weiß ich, nach wem ich suchen muss.“'}],
- ()=>[{l:'Weitergehen',fn:()=>{log('Hinter dir hörst du sie wieder ritzen.','dim');next()}}])});
+  {l:'„Brenn zählt auch. Oben im Buch.“',c:()=>(meta.runs||0)>=10,a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Frag ihn mal, ob seine Zahl zu der Höhe vom Stein passt.“'},
+  {l:'Ihr deinen Namen nennen',sub:'Für ihre Liste',c:()=>!m.named,fn:()=>{m.named=1;m.mood=(m.mood||0)+1;saveMeta();P.ess+=8;sys('Sie ritzt ihn klein in eine Ecke, abseits der anderen. „Für später.“ Dir wird warm in der Narbe. +8 Seelensplitter')},a:'„So. Jetzt weiß ich, nach wem ich suchen muss.“'},
+  {l:'Ihr einen Namen bringen',sub:()=>`Von einem Toten, den du begraben hast (${meta.buried||0})`,c:()=>(meta.buried||0)>0,fn:()=>{meta.buried--;m.mood=(m.mood||0)+1;saveMeta();const it=genItem(Math.min(4,2+Math.floor(P.floor/15)),3);it.src='der Sammlerin';S.queue.unshift({k:'loot',it});log('Sie ritzt den Namen sorgfältig in die Wand. Dann gibt sie dir etwas, das sie lange aufbewahrt hat.','goldt')},a:'„Danke. Die meisten bringen mir nur Ausreden.“'},
+  {l:'„Weißt du, wo hier noch was liegt?“',c:()=>(m.mood||0)>=2&&!P.samT,fn:()=>{P.samT=1;const g=goldAmt(3);P.gold+=g;const it=genItem(Math.min(4,2+Math.floor(P.floor/15)),2);it.src='einem Versteck der Sammlerin';S.queue.unshift({k:'loot',it});log(`Sie zeigt auf eine Spalte. Darin liegt, was einer ihrer Namen zurückgelassen hat. +${g} Gold`,'goldt')},a:'„Er braucht’s nicht mehr. Du schon.“'},
+  {l:'„Die sind tot. Hör auf damit.“',fn:()=>{m.mood=(m.mood||0)-3;saveMeta();P.samCurse=1;P.bonus.hpP=(P.bonus.hpP||0)-10;P.hp=Math.min(P.hp,maxHp());log('Sie sieht dich lange an. Dann ritzt sie deinen Namen groß in die Mitte der Wand und zieht einen Strich darunter. Deine Narbe brennt: −10 % max. LP in diesem Abstieg.','bad');next();return false}}],
+ ()=>[{l:'Weitergehen',fn:()=>{log('Hinter dir hörst du sie wieder ritzen.','dim');next()}}])},'e31');
+/* Tiefe Gebiete: Gewebe */
+addEv(inA(5),()=>room('Um dein Handgelenk ist ein Faden gewickelt. Du weißt nicht, seit wann. Er führt nach unten in die Dunkelheit und spannt sich leicht, als würde jemand daran ziehen.',()=>[
+ {l:'Dem Faden folgen',fn:()=>{if(R()<.55){P.keys++;gainPot();log('Am Ende hängt ein Ankerträger im Netz, halb eingesponnen. Du schneidest ihn los. Er drückt dir einen Schlüssel und einen Trank in die Hand und rennt nach oben. +1 Schlüssel','good');next()}else{log('Am Ende wartet die, die ihn gesponnen hat.','bad');startCombat('elite',{name:'Rissweberin',base:'Rissweberin',gm:3,ess:7})}}},
+ {l:'Den Faden durchschneiden',fn:()=>{log('Er reißt. Irgendwo unter dir zuckt etwas zusammen. Dann ist es still.','dim');P.ess+=6;sys('+6 Seelensplitter');next()}}]),'e32');
+addEv(inA(5),()=>room('Ein Kokon hängt von der Decke, so groß wie ein Mensch. Von innen klopft es. Drei Mal, Pause, drei Mal.',()=>[
+ {l:'Aufschneiden',fn:()=>{if(R()<.5){P.ess+=10;log('Darin ist eine Frau aus dem Orden, kaum noch bei Bewusstsein. „Joren knotet immer noch“, flüstert sie. Dann geht sie, ohne sich umzudrehen. +10 Seelensplitter','good');next()}else{log('Das Klopfen war nur der Köder.','bad');startCombat('elite',{name:'Fadenläufer',base:'Fadenläufer',gm:3,ess:7})}}},
+ {l:'Hängen lassen',fn:()=>{log('Das Klopfen wird schneller, als du gehst. Dann hört es auf.','dim');next()}}]),'e33');
+/* Vergessenes Reich */
+addEv(inA(6),()=>room('Ein Marktstand voller Waren, niemand dahinter. Auf einem Schild steht: „Nimm, was du brauchst. Zahl, was du vergisst.“',()=>{const c=goldAmt(4);return[
+ {l:'Mit Gold bezahlen',sub:`${c} Gold`,dis:P.gold<c,fn:()=>{P.gold-=c;const it=genItem(4,3);it.src='einem Stand ohne Händler';S.queue.unshift({k:'loot',it});log('Du legst das Gold hin. Als du dich umdrehst, ist es weg.','goldt');next()}},
+ {l:'Nehmen, ohne zu zahlen',fn:()=>{const it=genItem(4,3);it.src='einem Stand ohne Händler';S.queue.unshift({k:'loot',it});const k=P.keys;P.keys=0;log(k?`Erst später merkst du, dass du nicht mehr weißt, wo deine Schlüssel sind. Alle ${k} sind weg.`:'Du nimmst es. Erst später merkst du, dass dir ein Name nicht mehr einfällt. Du weißt nicht mehr, wessen.','bad');next()}},
+ {l:'Weitergehen',fn:next}]}),'e34');
+addEv(inA(6),()=>room('Ein Haus ohne Tür. Durchs Fenster siehst du einen gedeckten Tisch für vier. Ein Stuhl ist zurückgeschoben, als wäre gerade jemand aufgestanden. Das Essen dampft noch.',()=>[
+ {l:'Durchs Fenster klettern und essen',fn:()=>{if(R()<.75){const h=heal(Math.round(maxHp()*.45));log(`Es schmeckt nach nichts, aber es macht satt. +${h} LP. Auf deinem Teller liegt ein Zettel mit deinem Namen.`,'good');next()}else{log('Der vierte Gast kommt zurück. Er hat kein Gesicht.','bad');startCombat('elite',{name:'Der vierte Gast',base:'Höfling ohne Gesicht',gm:3,ess:7})}}},
+ {l:'Weitergehen',fn:next}]),'e35');
+/* Sternenschacht */
+addEv(inA(7),()=>room('Ein Licht schwebt vor dir, auf Augenhöhe. Wenn du einen Schritt machst, macht es auch einen.',()=>[
+ {l:'In einer leeren Flasche fangen',sub:'Kostet einen Heiltrank',dis:P.potions<1,fn:()=>{P.potions--;P.bonus.crit+=8;sys('Es zappelt in der Flasche und wird dann ruhig. In seinem Licht siehst du Lücken, wo vorher keine waren: +8 % Krit in diesem Abstieg.');next()}},
+ {l:'Mit der Hand zudecken',fn:()=>{evHurt(.1,'Es ist kalt, nicht heiß. So kalt, dass es brennt.');P.ess+=8;sys('Als du die Hand wegnimmst, liegen Splitter darin. +8 Seelensplitter');next()}},
+ {l:'Weitergehen',fn:()=>{if(R()<.4){log('Es folgt dir. Und es hat Hunger.','bad');startCombat('elite',{name:'Lichtfresser',base:'Lichtfresser',gm:3,ess:7})}else next()}}]),'e36');
+addEv(inA(7),()=>room('Wachstropfen auf dem Boden, eine Spur bis in eine Nische. Darin steht eine erloschene Laterne. Am Griff hängt ein Stück Kutte.',()=>[
+ {l:'Anzünden',sub:P.kindling>0?'Kostet 1 Zunder':'Du hast keinen Zunder',dis:!(P.kindling>0),fn:()=>{P.kindling--;const h=heal(Math.round(maxHp()*.5));P.ess+=10;log(`Das Licht ist warm wie ein Feuer im Lager. +${h} LP, +10 Seelensplitter. Im Schein siehst du die Wand der Nische: Striche, Hunderte, in Fünfergruppen.`,'good');next()}},
+ {l:'Mitnehmen',fn:()=>{const g=goldAmt(3);P.gold+=g;log(`Altes Messing, schwer. Ein Händler wird dafür zahlen. +${g} Gold`,'goldt');next()}},
+ {l:'Stehen lassen',fn:next}]),'e37');
+/* Ankerkammer */
+addEv(inA(8),()=>room(`In der Wand steht dein Name. Darunter sind Striche, ${meta.runs||1} Stück. So viele Male bist du schon hinabgestiegen.`,()=>[
+ {l:'Einen Strich wegkratzen',sub:'+15 Seelensplitter, −10 % max. LP',fn:()=>{P.ess+=15;P.bonus.hpP=(P.bonus.hpP||0)-10;P.hp=Math.min(P.hp,maxHp());log('Der Stein gibt den Strich nicht gern her. Etwas von dir geht mit. +15 Seelensplitter, −10 % max. LP','bad');next()}},
+ {l:'Einen Strich dazuritzen',sub:'+3 Angriff',fn:()=>{P.bonus.atk+=3;log('Der Stein nimmt es als Versprechen. +3 Angriff','good');next()}},
+ {l:'Weitergehen',fn:next}]),'e38');
+addEv(inA(8),()=>room('Ein Stück schwarzer Stein ist aus der Wand gebrochen. Es ist faustgroß, warm und pulsiert leicht.',()=>[
+ {l:'Einstecken',sub:'Ein Wächterkern fürs Lager',fn:()=>{addMat('kern',1);log('Du steckst es ein. Es wird mit jedem Schritt etwas schwerer.','goldt');P.bonus.def=(P.bonus.def||0)-1;log('−1 Verteidigung in diesem Abstieg.','bad');next()}},
+ {l:'Zurück in die Wand drücken',fn:()=>{P.ess+=6;const h=heal(Math.round(maxHp()*.2));log(`Es passt genau, als hätte die Wand gewartet. +6 Seelensplitter, +${h} LP`,'good');next()}}]),'e39');
+/* Ursprung */
+addEv(inA(9),()=>room('Eine Stimme zählt. Bei jeder Zahl wird es kälter. Kurz vor deiner Zahl macht sie eine Pause, als würde sie auf dich warten.',()=>[
+ {l:'Mitzählen',fn:()=>{log('Du sagst deine Zahl laut. Die Stimme hat jetzt einen Körper.','bad');startCombat('elite',{name:'Der Zähler',base:'Strichmacher',gm:4,ess:9})}},
+ {l:'Schweigen',fn:()=>{evHurt(.15,'Die Kälte wird so schlimm, dass deine Zähne klappern. Dann zählt die Stimme weiter, an dir vorbei.');P.ess+=12;sys('+12 Seelensplitter');next()}}]),'e40');
+addEv(inA(9),()=>room('An der Wand sitzt ein Ankerträger, der genauso aussieht wie du. Er zählt an den Fingern und kommt immer wieder bei derselben Zahl an.',()=>[
+ {l:'„Was zählst du?“',fn:()=>{P.ess+=10;log(`„Wie oft du schon hier warst“, sagt er mit deiner Stimme. „${meta.runs||1}. Oder ich. Ist das nicht dasselbe?“ +10 Seelensplitter`,'dim');next()}},
+ {l:'Mit ihm die Waffe tauschen',sub:P.weapon?'Du gibst deine her':'Du hast keine Waffe',dis:!P.weapon,fn:()=>{const it=genItem(5,R()<.4?4:3,null,['armor','helm','gloves','jewel']);it.src='deinem Doppelgänger';if(it.slot==='weapon')P.weapon=null;S.queue.unshift({k:'loot',it});log('Er nimmt deine Waffe, als wäre sie immer seine gewesen. Seine fühlt sich auch so an.','goldt');next()}},
+ {l:'Weitergehen',fn:next}]),'e41');
 
 function rollPR(){const L=luckV()*.25,x=R()*100,t=P&&!P.tut?Math.min(1.3,Math.max(0,(P.floor-15)/50)):0;return x<1+7*t+L*.2?3:x<4.5+21*t+L*.6?2:x<18+52*t+L?1:0}
 function showPerks(title){const ch=[],sg=P.sgPerk;P.sgPerk=0;for(let i=0;i<3+ul('wahl');i++){let r=rollPR();if(sg)r=Math.max(1,r);const pool=PERKS.filter(p=>(!p.cls||p.cls===P.cls)&&(!p.max||pCount(p.id)<p.max)&&(!p.minR||p.minR<=r)&&(!p.tier||tierCur(p.id)<0||p.tier[Math.max(r,p.minR||0)]>p.tier[tierCur(p.id)])&&(!p.ok||p.ok(PR[Math.max(r,p.minR||0)].m))&&!ch.some(c=>c.id===p.id));if(!pool.length)break;
@@ -2086,7 +2137,7 @@ if(s==='gate'&&P.floor>20&&P.floor<=40&&P.floor!==30&&!ropeAt(P.floor)){const rk
 if(s==='gate'&&P.floor>40){const nk=P.gateK&&IMG['n'+P.gateK]?'n'+P.gateK:null;if(nk)return artImg(nk);if(P.gateK&&IMG[P.gateK])return artImg(P.gateK,{dead:true});return artImg(IMG.o9?'o9':'x11')}
 if(s==='gate'){const zk=P.gateK&&IMG['z'+P.gateK]?'z'+P.gateK:null;const k=zk||(P.gateEv?'x11':P.floor===30?'x10':P.floor===5?'x9':'x11');if(k&&IMG[k])return artImg(k)}
 if(s==='combat'&&E)return artImg(foeKey(E),{stun:E.stun>0&&E.hp>0,elite:E.type==='elite'||(E.ev&&!/^w\d/.test(foeKey(E))),boss:E.type==='boss',area:ai});
-if(s==='room'){if(S.roomKey==='haendler')return artImg(ai&&IMG['h'+(ai+1)]?'h'+(ai+1):'o9');if(S.roomKey==='rast')return artImg(ai&&IMG['r'+(ai+1)]?'r'+(ai+1):'o8');if(S.roomKey==='tresorTuer')return artImg('x3');if(S.roomKey==='wurm')return artImg(IMG.x12?'x12':'w1');if(S.roomKey==='pruefung')return artImg(IMG.x16?'x16':'w10');if(S.roomKey==='grab')return artImg(IMG.x14?'x14':'w3');if(S.roomKey==='koenig')return artImg(IMG.x15?'x15':'b2');if(S.roomKey==='anker')return artImg(IMG.x20?'x20':'nt5');if(S.roomKey==='schemen')return artImg(IMG.x19?'x19':IMG.w14?'w14':IMG.h5?'h5':'o9',{elite:true});if(S.roomKey==='bleiche')return artImg(IMG.x18?'x18':IMG.w13?'w13':'w1',{elite:true});if(S.roomKey==='wurmnest')return artImg(IMG.x13?'x13':'w1',{elite:true});if(S.roomKey==='schrein')return artImg(IMG.x6?'x6':'o3');if(S.roomKey==='tresorDone'&&IMG.x7)return artImg('x7');if(S.roomKey==='x'&&IMG.x8)return artImg('x8');if(S.roomKey==='schatz')return artImg(IMG.x5?'x5':'e7');if(S.roomKey==='vquest'){const q='q'+(meta.vq||1);return artImg(IMG[q]?q:'o'+(2+ai),{area:!IMG[q]})}if(S.roomKey==='bquest')return artImg(IMG.q3?'q3':'o'+(2+ai),{area:!IMG.q3});const EVI={ev0:'e1',ev1:'e7',ev2:'e3',ev3:'e2',ev4:'e8',ev5:'e6',ev6:'e4',ev11:'e5',ev7:'e9',ev8:'e10',ev9:'e11',ev10:'e12',ev12:'e13',ev13:'e13',ev14:'e14',ev15:'e15',ev16:'e16',ev17:'e17',ev18:'e18'}[S.roomKey];if(EVI&&IMG[EVI])return artImg(EVI)}
+if(s==='room'){if(S.roomKey==='haendler')return artImg(ai&&IMG['h'+(ai+1)]?'h'+(ai+1):'o9');if(S.roomKey==='rast')return artImg(ai&&IMG['r'+(ai+1)]?'r'+(ai+1):'o8');if(S.roomKey==='tresorTuer')return artImg('x3');if(S.roomKey==='wurm')return artImg(IMG.x12?'x12':'w1');if(S.roomKey==='pruefung')return artImg(IMG.x16?'x16':'w10');if(S.roomKey==='grab')return artImg(IMG.x14?'x14':'w3');if(S.roomKey==='koenig')return artImg(IMG.x15?'x15':'b2');if(S.roomKey==='anker')return artImg(IMG.x20?'x20':'nt5');if(S.roomKey==='schemen')return artImg(IMG.x19?'x19':IMG.w14?'w14':IMG.h5?'h5':'o9',{elite:true});if(S.roomKey==='bleiche')return artImg(IMG.x18?'x18':IMG.w13?'w13':'w1',{elite:true});if(S.roomKey==='wurmnest')return artImg(IMG.x13?'x13':'w1',{elite:true});if(S.roomKey==='schrein')return artImg(IMG.x6?'x6':'o3');if(S.roomKey==='tresorDone'&&IMG.x7)return artImg('x7');if(S.roomKey==='x'&&IMG.x8)return artImg('x8');if(S.roomKey==='schatz')return artImg(IMG.x5?'x5':'e7');if(S.roomKey==='vquest'){const q='q'+(meta.vq||1);return artImg(IMG[q]?q:'o'+(2+ai),{area:!IMG[q]})}if(S.roomKey==='bquest')return artImg(IMG.q3?'q3':'o'+(2+ai),{area:!IMG.q3});const EVI={ev0:'e1',ev1:'e7',ev2:'e3',ev3:'e2',ev4:'e8',ev5:'e6',ev6:'e4',ev11:'e5',ev7:'e9',ev8:'e10',ev9:'e11',ev10:'e12',ev12:'e13',ev13:'e13',ev14:'e14',ev15:'e15',ev16:'e16',ev17:'e17',ev18:'e18'}[S.roomKey];if(EVI&&IMG[EVI])return artImg(EVI);const EV2=typeof EVIMG!=='undefined'&&EVIMG[S.roomKey];if(EV2)return artImg(IMG[EV2]?EV2:aKey(P.floor),{area:!IMG[EV2]})}
 return''}
 
 
