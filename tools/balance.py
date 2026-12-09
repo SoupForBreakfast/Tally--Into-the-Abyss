@@ -6,7 +6,8 @@ Der Bericht zeigt, wo sie sterben und wie oft jeder Boss besiegt wird.
 Bosse außerhalb der Zielwerte bekommen einen Vorschlag für BALT (Leben/Angriff),
 der direkt mit neuen Läufen gegengeprüft wird. Nichts wird automatisch übernommen.
 
-Aufruf: python3 tools/balance.py [läufe_pro_klasse_und_typ] [tune]
+Aufruf: python3 tools/balance.py [läufe_pro_klasse_und_typ] [tune] [human=pfad/zu/runs.json]
+  human=…: echte Laufberichte (JSON-Liste mit Feld 'report', z. B. aus Supabase public.runs) neben die Bot-Quoten stellen.
 """
 import asyncio, os, sys, json, re, time
 from playwright.async_api import async_playwright
@@ -16,6 +17,7 @@ ROOT = os.environ.get('TALLY_ROOT', os.path.dirname(HERE))
 GAME = os.environ.get('TALLY_GAME', 'riss.html' if os.path.exists(os.path.join(ROOT, 'riss.html')) else 'index.html')
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
 TUNE = 'tune' in sys.argv
+HUMAN = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('human=')), None)
 TARGETS = json.load(open(os.path.join(HERE, 'targets.json')))
 
 SIM = open(os.path.join(HERE, 'sim.py'), encoding='utf-8').read()
@@ -52,6 +54,9 @@ POLICY_JS = r"""
     const err = persona === 'mittel' ? .25 : .05;   // wie oft der Spieler die Mechanik nicht durchschaut
     if (R() < err) return null;
     const lo = P.hp < maxHp() * .4, s = E.sig, t = E.turn + 1;
+    { const ex = find(/^Hinrichten/); if (ex) return ex }
+    if (E.turn === 0 && (E.type === 'boss' || E.type === 'elite') && persona !== 'neuling') { const lu = find(/^Lauern/); if (lu) return lu }
+    if (E.type !== 'boss' && lo && P.potions === 0 && P.hp < maxHp() * .2) { const fl = find(/^Fliehen/); if (fl) return fl }
     if (E.kam === 2 && E.offer && P.gold >= E.offer) { const pay = find(/^Bezahlen/); if (pay) return pay }
     if (E.kam === 1) { if (E.open) return atkB(); if (E.wpn && E.wpn.k === 'hammer') return defB() }
     if (E.kam === 3) { if ((E.souls || 0) >= 4) return defB(); if (E.souls) return skB() }
@@ -61,6 +66,7 @@ POLICY_JS = r"""
       case 15: if (E.praying) return skB(); break;
       case 20: if (E.throne) return lo ? potB() || defB() : defB(); break;
       case 25: if (E.core) return skB() || atkB(); if (t % 3 === 2) return defB(); break;
+      case 30: if (P.cls === 'magier') return (E.heat || 0) >= 6 ? defB() : atkB(); if ((E.heat || 0) >= 5) return skB() || atkB(); return atkB();
       case 35: if ((P.cold || 0) >= 3) return skB(); break;
       case 40: if (E.mantle > 0) return skB(); break;
       case 45: if (E.reap) return P.hp < maxHp() * .3 ? (potB() || defB()) : null; break;
@@ -121,6 +127,36 @@ def boss_stats(res):
             d['n'] += 1
             d['w'] += f['w']
     return st
+
+
+def human_stats(path):
+    """Echte Laufberichte (JSON-Liste mit 'report') je Wächter: Siege, Tode, Median-LP-Verlust in %."""
+    import re
+    try:
+        rows = json.load(open(path))
+    except Exception as e:
+        return None, f'Echte Berichte nicht lesbar: {e}'
+    st = {}
+    for r in rows:
+        t = r.get('report') or ''
+        cur = None
+        for l in t.split('\n'):
+            m = re.match(r'\s*>> Kampf \((\w+)\) gegen ([^:]+):.*deine LP (\d+)/(\d+)', l)
+            if m:
+                cur = (m.group(1), re.sub(r' · Prüfer|\s*\(Wiederkehr\)', '', m.group(2)).strip(), int(m.group(3)), int(m.group(4))) if m.group(1) == 'boss' else None
+                continue
+            if cur and l.strip().startswith('<< Sieg'):
+                m2 = re.search(r'deine LP (\d+)/(\d+)', l)
+                d = st.setdefault(cur[1], {'w': 0, 'l': 0, 'loss': []})
+                d['w'] += 1
+                if m2:
+                    d['loss'].append(round((cur[2] - int(m2.group(1))) / max(1, int(m2.group(2))) * 100))
+                cur = None
+        if cur and re.search(r'=== Ende: gestorben', t):
+            d = st.setdefault(cur[1], {'w': 0, 'l': 0, 'loss': []})
+            d['l'] += 1
+            d['loss'].append(100)
+    return st, f'{len(rows)} echte Berichte'
 
 
 def median(xs):
@@ -187,17 +223,27 @@ async def main():
         lo, hi = TARGETS['boss_winrate']
         say(f'\n## Bosse ({TARGETS["personas"][ref]["label"]}, Ziel {int(lo*100)}–{int(hi*100)} % Siege)')
         prop = {}
+        hs, hnote = human_stats(HUMAN) if HUMAN else (None, None)
+        if HUMAN:
+            say(f'(Menschen: {hnote})')
         for n, d in sorted(st.items(), key=lambda x: x[1]['f']):
             wr = d['w'] / d['n']
             flag = ''
-            if d['n'] >= TARGETS['min_encounters']:
+            hu = (hs or {}).get(n)
+            htxt = ''
+            if hu and hu['w'] + hu['l'] > 0:
+                hwr = hu['w'] / (hu['w'] + hu['l'])
+                htxt = f' · Menschen {hu["w"]}/{hu["w"]+hu["l"]} ({hwr*100:.0f} %), LP-Verlust Median {median(hu["loss"])} %'
+                if abs(hwr - wr) > .25 and hu['w'] + hu['l'] >= 3:
+                    htxt += ' ⚠ Bot und Menschen liegen weit auseinander, nicht nach Bot-Zahlen tunen'
+            if d['n'] >= TARGETS['min_encounters'] and '⚠' not in htxt:
                 if wr < lo:
                     flag = ' ← zu schwer'
                     prop[n] = {'hp': round(max(.7, 1 - (lo - wr) * .6), 2), 'at': round(max(.8, 1 - (lo - wr) * .4), 2)}
                 elif wr > hi and d['f'] % 10 == 0:
                     flag = ' ← zu leicht'
                     prop[n] = {'hp': round(min(1.3, 1 + (wr - hi) * .8), 2), 'at': round(min(1.2, 1 + (wr - hi) * .5), 2)}
-            say(f'- Etage {d["f"]} {n}: {d["w"]}/{d["n"]} ({wr*100:.0f} %){flag}')
+            say(f'- Etage {d["f"]} {n}: {d["w"]}/{d["n"]} ({wr*100:.0f} %){flag}{htxt}')
         unseen = [n for n in TARGETS.get('watch', []) if n not in st]
         if unseen:
             say(f'- Nicht erreicht (zu tief für die Bots): {", ".join(unseen[:12])}{" …" if len(unseen) > 12 else ""}')
