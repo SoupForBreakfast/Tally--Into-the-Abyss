@@ -129,6 +129,29 @@ def boss_stats(res):
     return st
 
 
+def assemble(rows):
+    """Setzt geteilte Berichte ([[BERICHT id=… teil=i/n]]) zusammen, entfernt Doppelte und Nachlieferungen (Kurzfassungen)."""
+    import re
+    parts, out, seen = {}, [], set()
+    for r in sorted(rows, key=lambda x: str(x.get('created_at', ''))):
+        t = r.get('report') or ''
+        m = re.match(r'\[\[BERICHT id=(\S+) teil=(\d+)/(\d+)\]\]\n', t)
+        if not m:
+            out.append(r)
+            continue
+        rid, i, n = m.group(1), int(m.group(2)), int(m.group(3))
+        if rid.endswith('-h'):
+            continue
+        parts.setdefault(rid, {'n': n, 'p': {}, 'row': r})['p'][i] = t[m.end():]
+    for rid, d in parts.items():
+        if rid in seen:
+            continue
+        seen.add(rid)
+        txt = ''.join(d['p'].get(i, '\n[Teil fehlt]\n') for i in range(1, d['n'] + 1))
+        out.append(dict(d['row'], report=txt))
+    return out
+
+
 def human_stats(path):
     """Echte Laufberichte (JSON-Liste mit 'report') je Wächter: Siege, Tode, Median-LP-Verlust in %."""
     import re
@@ -136,6 +159,7 @@ def human_stats(path):
         rows = json.load(open(path))
     except Exception as e:
         return None, f'Echte Berichte nicht lesbar: {e}'
+    rows = assemble(rows)
     st = {}
     for r in rows:
         t = r.get('report') or ''
