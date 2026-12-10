@@ -378,7 +378,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
-const GAMEV='2.401',GAMED='10.12.2026 22:36';
+const GAMEV='2.402',GAMED='10.12.2026 22:40';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
 document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
@@ -1460,7 +1460,7 @@ const MAPG=['Kein Laut dahinter','Kalte Luft','Fackelschein','Kratzen im Stein',
 const MAPS={schacht:['Ein Luftzug von unten'],geheim:['Eingeritzte Zeichen','Drei Hebel im Fels'],hinterhalt:['Leises Schnarchen','Glut eines fremden Feuers'],schatz:['Ein Funkeln im Staub'],amb:['Zu still'],ereignis:['Eine Stimme, ganz leise']};
 const MAPL={kampf:['Kampf'],rast:['Lagerfeuer','ausruhen oder üben'],haendler:['Händler','kaufen und verkaufen'],tresorTuer:['Versiegelte Tür','braucht einen Schlüssel'],versteck:['Das Kreuz','aus deiner Schatzkarte'],kammern:['Drei Kammern','braucht einen großen Schlüssel'],anker:['Ankerstein','einen Anker setzen']};
 document.addEventListener('click',ev=>{const n=ev.target&&ev.target.closest&&ev.target.closest('.gmn.go');if(!n||!P||S.screen!=='doors'||!P.map)return;if(lock)return;const r=+n.dataset.r,i=+n.dataset.i;try{auInit()}catch(e){}lock=true;setTimeout(()=>{lock=false;try{mapPick(r,i)}catch(e){console.error(e)}render()},260)});
-function mapOn(nf){return!!P&&!P.tut&&!P.daily&&!(P.side>0)&&nf>=1&&nf%5!==0}
+function mapOn(nf){return!!P&&!P.tut&&!(P.side>0)&&nf>=1&&nf%5!==0}
 function mapSec(nf){return nf-((nf-1)%5)}
 function mapGen(s){const rows=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);let hd=0,rs=0,ts=0;
  const npc=s===6&&!P.mottD&&!P.mottX?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?ri(0,3):-1;
@@ -2688,7 +2688,7 @@ doors(){if(resetArm)resetArm=false;
 const nf=P.floor+1,boss=P.tut?nf===3:nf%5===0;
 scene(`<p>${P.floor===0?'Der Gang liegt dunkel vor dir.':`Etage ${P.floor} liegt hinter dir.`}${boss?' '+gateText(nf):''}</p>${boss&&P.trial&&RANG[P.trial]&&RANG[P.trial].f===nf?'<p class="small" style="color:#c98f5c">Heute prüft dich der Orden. Der Wächter ist stärker als sonst.</p>':''}${boss&&awkOpen(nf)?'<p class="small" style="color:#c98f5c">Neben dem Tor ist ein zweites Siegel in den Fels geschlagen. Es ist gesprungen, und dahinter atmet etwas.</p>':''}<p class="dim small">Als Nächstes: Etage ${nf} · ${areaOf(nf).name}</p>`);
 let g=group('');if(boss&&!P.tut&&P.vrH!==nf&&P.hp<maxHp()){const vh=Math.round(maxHp()*.25);btn(g,'Wunden verbinden',()=>{P.vrH=nf;const x=heal(vh);log(`Im Vorraum ist es still. Du verbindest deine Wunden. +${x} LP`,'good')},{sub:`+${vh} LP · einmal vor jedem Wächter`,delay:300})}
-const MP=!boss&&mapOn(nf);if(MP){const M=mapGet(nf),r0=nf-M.s,reach=mapReach(M,r0);$('#scene').insertAdjacentHTML('beforeend',mapHTML(M,nf));const el=$('#scene').querySelector('.gmap');const dr=()=>mapDraw(el.querySelector('.gmb'),M,nf);dr();if(!el.clientWidth)requestAnimationFrame(dr);
+const MP=!boss&&mapOn(nf);if(!boss&&!MP&&P.rl&&P.mapWhy!==nf){P.mapWhy=nf;try{P.rl.push(`Karte aus auf Etage ${nf}: tut=${!!P.tut} side=${P.side||0} daily=${!!P.daily}`)}catch(e){}}if(MP){const M=mapGet(nf),r0=nf-M.s,reach=mapReach(M,r0);$('#scene').insertAdjacentHTML('beforeend',mapHTML(M,nf));const el=$('#scene').querySelector('.gmap');const dr=()=>mapDraw(el.querySelector('.gmb'),M,nf);dr();if(!el.clientWidth)requestAnimationFrame(dr);
  el.querySelectorAll('.gmn.go').forEach(n=>{const r=+n.dataset.r,i=+n.dataset.i,fn=()=>mapPick(r,i);try{if(window.__B)window.__B.push({label:'Karte '+mapLbl(M.rows[r][i]).join(' '),fn,dis:false,sub:''})}catch(e){}});
  {const ar=Math.floor((nf-1)/10);if(!P.pfadO||P.pfadO.f!==nf)P.pfadO={f:nf,on:nf===M.s&&nf>=11&&!(P.pfadA||[]).includes(ar)&&R()<.3};if(P.pfadO.on){g=group('');btn(g,'⤵ Ein schmaler Seitengang',()=>{P.pfadA=(P.pfadA||[]).concat(ar);P.pfadO.on=false;P.map.pos=null;sfx('step');enterDoor({t:'pfad'})},{delay:600,cls:'big rar2',sub:'Abseits der Karte · zwei starke Gegner, danach ein Schatz und eine Etage gespart'})}}}
 if(P.side>0&&!boss){g=group('');btn(g,'⤵ Weiter im Seitengang',()=>{sfx('step');enterDoor({t:'pfadk'})},{delay:600,cls:'big danger',sub:'Kein Zurück · ein starker Gegner'})}
