@@ -74,6 +74,7 @@ BOT_JS = r"""
         if (P.hp < maxHp() * .55 && P.kindling > 0 && P.fireF !== P.floor) { if (!S.fireOpen) pick = find(/Lagerfeuer anzünden/); else pick = find(/^Ausruhen/) }
         if (!pick && S.fireOpen) pick = find(/^Doch nicht/);
         if (!pick) pick = find(/Zum Torwächter|^Weitergehen/);
+        if (!pick && P.fork) { const fk = B.filter(b => /^[⚔❖◆⚖☠▣⇣⌘☾] /.test(b.label) && !b.dis && !(/Versiegelte/.test(b.label) && !(P.keys > 0))); pick = fk.length ? fk[Math.floor(Math.random() * fk.length)] : null }
       } else if (sc === 'room') {
         const opts = B.filter(b => !/Hochklettern|Förderkorb|herausfordern|wecken/.test(b.label));
         const pa = find(/Prüfung annehmen/); if (pa && P.hp > maxHp() * .7) pick = pa; else
