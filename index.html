@@ -378,7 +378,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
-const GAMEV='2.398',GAMED='10.12.2026 20:58';
+const GAMEV='2.399',GAMED='10.12.2026 21:01';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
 document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
@@ -1460,7 +1460,7 @@ const MAPG=['Kein Laut dahinter','Kalte Luft','Fackelschein','Kratzen im Stein',
 const MAPS={schacht:['Ein Luftzug von unten'],geheim:['Eingeritzte Zeichen','Drei Hebel im Fels'],hinterhalt:['Leises Schnarchen','Glut eines fremden Feuers'],schatz:['Ein Funkeln im Staub'],amb:['Zu still'],ereignis:['Eine Stimme, ganz leise']};
 const MAPL={kampf:['Kampf'],rast:['Lagerfeuer','ausruhen oder üben'],haendler:['Händler','kaufen und verkaufen'],tresorTuer:['Versiegelte Tür','braucht einen Schlüssel'],versteck:['Das Kreuz','aus deiner Schatzkarte'],kammern:['Drei Kammern','braucht einen großen Schlüssel']};
 document.addEventListener('click',ev=>{const n=ev.target&&ev.target.closest&&ev.target.closest('.gmn.go');if(!n||!P||S.screen!=='doors'||!P.map)return;if(lock)return;const r=+n.dataset.r,i=+n.dataset.i;try{auInit()}catch(e){}lock=true;setTimeout(()=>{lock=false;try{mapPick(r,i)}catch(e){console.error(e)}render()},260)});
-function mapOn(nf){return!!P&&!P.tut&&!P.daily&&!P.probe&&!(P.side>0)&&nf>=1&&nf<40&&nf%5!==0}
+function mapOn(nf){return!!P&&!P.tut&&!P.daily&&!(P.side>0)&&nf>=1&&nf<40&&nf%5!==0}
 function mapSec(nf){return nf-((nf-1)%5)}
 function mapGen(s){const rows=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);let hd=0,rs=0,ts=0;
  const npc=s===6&&!P.mottD&&!P.mottX?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?ri(0,3):-1;
