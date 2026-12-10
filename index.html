@@ -382,7 +382,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
-const GAMEV='2.404',GAMED='11.12.2026 00:31';
+const GAMEV='2.405',GAMED='11.12.2026 00:33';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
 document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
@@ -1847,6 +1847,7 @@ addEv(()=>P.floor>=3,riddleRoom,'e29');
 /* Gespräche */
 function talk(text,qs,done){const asked=new Set();const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(q.l)&&(!q.c||q.c())).map(q=>({l:q.l,sub:typeof q.sub==='function'?q.sub():q.sub,fn:()=>{asked.add(q.l);if(q.once)qs.forEach(x=>{if(x.grp&&x.grp===q.grp)asked.add(x.l)});const r=q.fn?q.fn():null;if(r===false)return;show(typeof q.a==='function'?q.a():q.a)}})),...done()]);show(text)}
 const moodW=m=>(m.mood||0)>=3?'mag dich':(m.mood||0)>=1?'kennt dich':(m.mood||0)<=-2?'ist sauer auf dich':'';
+function npcQ(m,L){const A=m.ask||[];return L.filter(q=>(m.n||0)>=(q.n||1)&&!A.includes(q.id)&&(!q.c||q.c())).map((q,i)=>[q,i]).sort((x,y)=>(y[0].n||1)-(x[0].n||1)||x[1]-y[1]).map(x=>x[0]).slice(0,3).map(q=>({l:q.l,a:q.a,c:()=>!(m.ask||[]).includes(q.id),fn:()=>{(m.ask=m.ask||[]).push(q.id);if(q.mood)m.mood=(m.mood||0)+q.mood;saveMeta()}})).concat(L.every(q=>A.includes(q.id)||(m.n||0)<(q.n||1))&&(m.n||0)>=5?[{l:'Einfach still am Feuer sitzen',once:1,a:'Eine Weile sagt keiner etwas. Es ist das Ehrlichste, was ihr euch bisher gesagt habt.'}]:[])}
 /* Mott: bleibt unten */
 const EV_MOTT=EVENTS.length;addEv(()=>P.floor>=6&&P.floor<=35&&!P.mottX,()=>{const m=npcM('mott');m.n++;saveMeta();P.mottX=1;const first=m.n===1;
  if((m.mood||0)<=-2){const g=Math.floor(P.gold*.35);
@@ -1855,9 +1856,18 @@ const EV_MOTT=EVENTS.length;addEv(()=>P.floor>=6&&P.floor<=35&&!P.mottX,()=>{con
    {l:'Ihm hinterherjagen',fn:()=>{P.gold-=g;log(`−${g} Gold.`,'bad');log('Du rennst in die Dunkelheit. Mott kennt die Gänge besser.','bad');startCombat('elite',{name:'Mott, wütend',base:'Gebundener Ankerträger',gm:1,ess:2,mkF:e=>{e.hp=e.maxHp=Math.round(e.maxHp*.8)}});m.mood=-3;saveMeta();return false}}],
    ()=>[{l:'Weitergehen',fn:()=>{P.gold-=g;log(`−${g} Gold.`,'bad');next()}}])}
  talk(first?'An einer Feuerstelle sitzt ein Mann mit grauem Bart und brät eine Ratte. Seine Narbe an der Hand ist fast schwarz. „Setz dich. Oder geh. Mir egal.“':`Mott sitzt wieder an einem Feuer, diesmal auf Etage ${P.floor}. „Du schon wieder. Lebst ja noch.“${(m.mood||0)>=2?' Er rückt ein Stück, damit du Platz hast.':''}`,[
-  {l:'„Wer bist du?“',a:'„Mott. War mal im Orden. Bin seit neun Jahren nicht mehr oben gewesen.“ Er dreht die Ratte. „Oben fragen sie zu viel.“'},
-  {l:'„Warum gehst du nicht hoch?“',a:'„Jedes Mal, wenn ich oben aufwache, ist der Stein größer. Irgendwann hab ich aufgehört, mir das anzusehen.“'},
-  {l:'„Was ist weiter unten?“',a:'„Kommt drauf an, wie tief. Bis zum Eis kann man’s aushalten. Danach hört man Sachen, die man nicht hören will.“'},
+  ...npcQ(m,[
+   {id:'wer',l:'„Wer bist du?“',a:'„Mott. War mal im Orden. Bin seit neun Jahren nicht mehr oben gewesen.“ Er dreht die Ratte. „Oben fragen sie zu viel.“'},
+   {id:'hoch',l:'„Warum gehst du nicht hoch?“',a:'„Jedes Mal, wenn ich oben aufwache, ist der Stein größer. Irgendwann hab ich aufgehört, mir das anzusehen.“'},
+   {id:'unten',l:'„Was ist weiter unten?“',a:'„Kommt drauf an, wie tief. Bis zum Eis kann man’s aushalten. Danach hört man Sachen, die man nicht hören will.“'},
+   {id:'orden',n:2,l:'„Was hast du im Orden gemacht?“',a:'„Karten gezeichnet. Die ersten vierzig Etagen.“ Er spuckt ins Feuer. „Stimmt keine mehr. Der Riss räumt um, wenn keiner hinsieht.“'},
+   {id:'narbe',n:2,l:'„Warum ist deine Narbe so schwarz?“',a:'„Schwarz heißt, er hat mich fast. Noch zweimal oben aufwachen, dann wach ich nicht mehr oben auf. Darum bleib ich hier.“'},
+   {id:'ratten',n:2,l:'„Woher kommen hier unten die Ratten?“',a:'„Von oben. Fallen durch die Spalten.“ Er sieht dich an. „Wie du.“'},
+   {id:'varga',n:3,l:'„Kennst du Varga?“',a:'Er lacht kurz und ohne Freude. „Sag ihr, die Karte von Etage neun hat sie mir nie zurückgegeben.“'},
+   {id:'pell',n:3,l:'„Hast du hier unten jemanden verloren?“',mood:1,a:'Er dreht die Ratte viel zu lange. „Einen Jungen. Pell. Er hat mir den Trank gegeben, den ich ihm hätte geben sollen.“'},
+   {id:'eis',n:3,l:'„Was hört man unter dem Eis?“',a:'„Einen, der zählt. Ganz langsam. Wenn er bei dir ankommt, bist du dran.“'},
+   {id:'tot',n:5,l:'„Warum lebst du eigentlich noch?“',a:'„Weil ich nicht kämpfe. Wer nicht kämpft, ist dem Riss zu langweilig.“'},
+   {id:'sonne',n:5,l:'„Willst du nie wieder die Sonne sehen?“',mood:1,a:'Er sieht nach oben, in die Dunkelheit. „Erzähl mir, wie sie aussieht. Aber kurz.“'}]),
   {l:'Ihm einen Heiltrank geben',sub:()=>`Du hast ${P.potions}`,c:()=>P.potions>0,grp:'g',once:1,fn:()=>{P.potions--;m.mood=(m.mood||0)+1;saveMeta();if((m.gift||0)<1||R()<.5){P.keys++;log('Er nimmt den Trank, ohne Danke zu sagen. Dann schiebt er dir einen Schlüssel rüber. +1 Schlüssel','goldt')}else{const g=goldAmt(2);P.gold+=g;log(`Er nickt und wirft dir einen Beutel zu. +${g} Gold`,'goldt')}m.gift=(m.gift||0)+1;saveMeta()},a:'„Hier. Hab ich einem abgenommen, der’s nicht mehr braucht.“'},
   {l:'Um ein Stück Ratte bitten',grp:'g',once:1,fn:()=>{const h=heal(Math.round(maxHp()*.15));log(`Schmeckt nach Rauch und nach Ratte. +${h} LP`,'good')},a:'Er reißt ein Bein ab und gibt es dir. „Wenn’s dich umbringt, warst du eh nicht fürs Unten gemacht.“'},
   {l:'Sein Gepäck durchsuchen, während er brät',sub:'Er dreht dir den Rücken zu',grp:'g',once:1,fn:()=>{if(R()<.45){const g=goldAmt(2.5);P.gold+=g;gainPot();m.mood=(m.mood||0)-1;saveMeta();log(`Er merkt nichts. +${g} Gold und ein Heiltrank.`,'goldt')}else{m.mood=(m.mood||0)-3;saveMeta();evHurt(.15,'Er dreht sich um, bevor du fertig bist, und schlägt dir mit der Pfanne ins Gesicht.');log('„Raus.“ Mott wird sich das merken.','bad');next();return false}},a:'Er brät weiter. Hat er wirklich nichts gemerkt?'},
@@ -1871,9 +1881,15 @@ const EV_SAM=EVENTS.length;addEv(()=>P.floor>=21&&P.floor<=45&&!P.samX,()=>{cons
   {l:'Einen Namen bringen',sub:()=>`Du hast ${meta.buried||0} Tote begraben`,c:()=>(meta.buried||0)>0,fn:()=>{meta.buried--;m.mood=0;saveMeta();P.bonus.hpP=(P.bonus.hpP||0)+10;log('Du nennst ihr den Namen von einem, den du begraben hast. Sie ritzt ihn neben deinen. Dann kratzt sie den Strich unter deinem weg.','good')},a:'„Na gut. Einer für einen.“'}],
   ()=>[{l:'Weitergehen',fn:()=>{if(!P.samCurse){P.samCurse=1;P.bonus.hpP=(P.bonus.hpP||0)-10;P.hp=Math.min(P.hp,maxHp());log('Solange dein Name da so steht, fühlst du dich schwächer: −10 % max. LP in diesem Abstieg.','bad')}next()}}])}
  talk(m.n===1?'Eine Frau sitzt im Schneidersitz vor einer Wand voller Namen. Sie ritzt einen neuen dazu. „Nicht stören. Ich zähle.“':'Die Sammlerin ist ein Stück weitergezogen. Die Wand neben ihr ist schon halb voll. „Ah. Du.“',[
-  {l:'„Was zählst du?“',a:'„Die, die nicht wiederkommen. Der Stein holt nicht jeden zurück. Das sagt euch oben nur keiner.“'},
-  {l:'„Woher kennst du die Namen?“',a:'„Sie sagen sie mir. Nicht laut.“ Sie tippt sich an die Schläfe. „Hier unten ist nichts ganz tot.“'},
-  {l:'„Brenn zählt auch. Oben im Buch.“',c:()=>(meta.runs||0)>=10,a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Frag ihn mal, ob seine Zahl zu der Höhe vom Stein passt.“'},
+  ...npcQ(m,[
+   {id:'was',l:'„Was zählst du?“',a:'„Die, die nicht wiederkommen. Der Stein holt nicht jeden zurück. Das sagt euch oben nur keiner.“'},
+   {id:'woher',l:'„Woher kennst du die Namen?“',a:'„Sie sagen sie mir. Nicht laut.“ Sie tippt sich an die Schläfe. „Hier unten ist nichts ganz tot.“'},
+   {id:'brenn',c:()=>(meta.runs||0)>=10,l:'„Brenn zählt auch. Oben im Buch.“',a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Frag ihn mal, ob seine Zahl zu der Höhe vom Stein passt.“'},
+   {id:'meiner',n:2,l:'„Steht mein Name schon da?“',a:'Sie fährt mit dem Finger die Wand entlang und hält an einer leeren Stelle. „Noch nicht. Ich lass dir Platz.“'},
+   {id:'viele',n:2,l:'„Wie viele sind es?“',a:'„Mehr, als oben im Lager leben. Weniger, als noch kommen.“'},
+   {id:'erste',n:3,l:'„Wer war der erste Name?“',a:'„Ein Mädchen. Ilse.“ Sie zeigt ganz nach oben, wo der Stein schwarz ist. „Weil ich ihren nicht vergessen konnte, hab ich mit dem Rest angefangen.“'},
+   {id:'tw',n:3,l:'„Zählst du auch die Torwächter?“',a:'„Die zählen sich selbst. Sie wissen nur nicht mehr, wie man aufhört.“'},
+   {id:'voll',n:5,l:'„Was machst du, wenn die Wand voll ist?“',a:'„Dann such ich mir eine neue. Wände hat der Riss genug.“'}]),
   {l:'Ihr deinen Namen nennen',sub:'Für ihre Liste',c:()=>!m.named,fn:()=>{m.named=1;m.mood=(m.mood||0)+1;saveMeta();P.ess+=8;sys('Sie ritzt ihn klein in eine Ecke, abseits der anderen. „Für später.“ Dir wird warm in der Narbe. +8 Seelensplitter')},a:'„So. Jetzt weiß ich, nach wem ich suchen muss.“'},
   {l:'Ihr einen Namen bringen',sub:()=>`Von einem Toten, den du begraben hast (${meta.buried||0})`,c:()=>(meta.buried||0)>0,fn:()=>{meta.buried--;m.mood=(m.mood||0)+1;saveMeta();const it=genItem(Math.min(4,2+Math.floor(P.floor/15)),3);it.src='der Sammlerin';S.queue.unshift({k:'loot',it});log('Sie ritzt den Namen sorgfältig in die Wand. Dann gibt sie dir etwas, das sie lange aufbewahrt hat.','goldt')},a:'„Danke. Die meisten bringen mir nur Ausreden.“'},
   {l:'„Weißt du, wo hier noch was liegt?“',c:()=>(m.mood||0)>=2&&!P.samT,fn:()=>{P.samT=1;const g=goldAmt(3);P.gold+=g;const it=genItem(Math.min(4,2+Math.floor(P.floor/15)),2);it.src='einem Versteck der Sammlerin';S.queue.unshift({k:'loot',it});log(`Sie zeigt auf eine Spalte. Darin liegt, was einer ihrer Namen zurückgelassen hat. +${g} Gold`,'goldt')},a:'„Er braucht’s nicht mehr. Du schon.“'},
