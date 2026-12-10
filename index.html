@@ -378,7 +378,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
-const GAMEV='2.396',GAMED='10.12.2026 19:25';
+const GAMEV='2.397',GAMED='10.12.2026 19:28';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
 document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
@@ -482,7 +482,7 @@ case 90:if(!e.arm&&e.hp<e.maxHp*.5){e.arm=1;e.double=false;e.atk=Math.round(e.at
 case 95:e.tally=(e.tally||0)+1;if(e.tally>=(e.need||5)){e.tally=0;e.need=Math.max(3,(e.need||5)-1);const d=mechHit(maxHp()*.4*(P.defending?.2:1)*(1-drP()/100));log(`Der Querstrich. Es streicht dich durch. −${d} LP`,'bad');return true}log(`Das Ungezählte macht einen Strich. ${'|'.repeat(e.tally)}`,'dim');return false;
 case 'vbrakk':if(t%3===0){let s2=0;for(let k=0;k<3;k++)s2+=mechHit(e.atk*.45*sigDm());log(`Brakk peitscht dreimal mit den Ketten. −${s2} LP`,'bad');return true}return false;
 case 'vurm':if(!e.molt&&e.hp<e.maxHp*.5){e.molt=1;const h=Math.round(e.maxHp*.2);e.hp+=h;e.def+=4;log(`Vurm windet sich und streift seine Haut ab. Darunter ist sie neu und hart. +${h} LP`,'warn')}return false;
-case 'grinna':if(t%3===0){const r=pick(['heal','gift','wut']);if(r==='heal'){const h=Math.round(e.maxHp*.12);e.hp=Math.min(e.maxHp,e.hp+h);log(`Grinna trinkt aus dem Kessel. +${h} LP`,'bad')}else if(r==='gift'){P.poison=3;log('Grinna schleudert dir eine Kelle Gebräu ins Gesicht. Du bist vergiftet.','bad')}else{e.atk=Math.round(e.atk*1.2);log('Grinna kippt sich den Kessel über den Kopf und kreischt. +20 % Angriff.','bad')}return true}return false;
+case 'grinna':if(t%3===0){const r=pick(['heal','gift','wut']);if(r==='heal'){const h=Math.round(e.maxHp*.12);e.hp=Math.min(e.maxHp,e.hp+h);log(`Grinna trinkt aus dem Kessel. +${h} LP`,'bad')}else if(r==='gift'){P.poison=3;log('Grinna schleudert dir eine Kelle Gebräu ins Gesicht. Du bist vergiftet.','bad')}else{e.atk=Math.round(e.atk*1.2);log('Grinna kippt sich den Kessel über den Kopf und kreischt. +20 % Angriff.','bad');try{smp('gob2',.95,1.35);smp('wail2',.45,1.7,.05)}catch(x){}}return true}return false;
 case 'ossakar':if(P.burn>0){const h=Math.round(e.maxHp*.03);e.hp=Math.min(e.maxHp,e.hp+h);log(`Ossa-Kar atmet dein Feuer ein. +${h} LP`,'dim')}return false;
 case 'zwillinge':if(t%2===1){e.twin=e.twin==='skadi'?'svala':'skadi';e.evade=e.twin==='svala'?.35:0;log(e.twin==='skadi'?'Skadi tritt nach vorn, Svala zurück.':'Svala tritt nach vorn, Skadi zurück.','warn')}if(e.twin==='svala'){const h=Math.round(e.maxHp*.03);e.hp=Math.min(e.maxHp,e.hp+h)}return false;
 case 'orden12':{const m=Math.max(1,Math.ceil(12*e.hp/e.maxHp));if(m<e.mem){log(e.mem-m>1?`${e.mem-m} der Zwölf fallen und zerspringen zu Eis. Noch ${m}.`:`Einer der Zwölf fällt und zerspringt zu Eis. Noch ${m}.`,'good');e.mem=m}e.atk=Math.round(e.atk0*(.5+e.mem/24));return false}
