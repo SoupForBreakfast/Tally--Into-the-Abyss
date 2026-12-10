@@ -54,9 +54,9 @@ h1{font-weight:normal;letter-spacing:.45em;font-size:1rem;margin:0;color:var(--d
 .intent.stun{color:#ffd54a;font-style:normal;font-weight:600}
 .stunl{color:#ffd54a;font-weight:600}
 .warnbtn{border-color:var(--red)!important;box-shadow:0 0 8px rgba(220,70,70,.35)}
-.art.img.stun .base{filter:saturate(.45) brightness(.8);animation:stunwob 1.4s ease-in-out infinite;transform-origin:50% 80%}
+.art.img.stun .base{filter:saturate(.45) brightness(.8)}
 @keyframes stunwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.3deg)}75%{transform:rotate(1.3deg)}}
-.stunov{position:absolute;top:9%;left:50%;transform:translateX(-50%);color:#ffd54a;font-weight:700;letter-spacing:.18em;font-size:1.05rem;white-space:nowrap;text-shadow:0 0 6px #000,0 0 14px rgba(255,213,74,.55);animation:stunp 1.2s ease-in-out infinite;z-index:6;pointer-events:none}
+.stunov{display:none;position:absolute;top:9%;left:50%;transform:translateX(-50%);color:#ffd54a;font-weight:700;letter-spacing:.18em;font-size:1.05rem;white-space:nowrap;text-shadow:0 0 6px #000,0 0 14px rgba(255,213,74,.55);animation:stunp 1.2s ease-in-out infinite;z-index:6;pointer-events:none}
 @keyframes stunp{50%{opacity:.55;transform:translateX(-50%) scale(1.07)}}
 .enemy.stun{border-color:#ffd54a;box-shadow:0 0 10px rgba(255,213,74,.25)}
 .grp{margin:0 0 16px}.dmgup{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.dmgup span{font-size:.82rem;color:#ffd27a;background:rgba(229,160,60,.12);border:1px solid rgba(229,160,60,.45);border-radius:4px;padding:2px 8px;animation:dmgp 1.6s ease-in-out infinite alternate}@keyframes dmgp{from{box-shadow:0 0 0 rgba(255,190,80,0)}to{box-shadow:0 0 10px rgba(255,190,80,.35)}}.grp .row.frg{grid-template-columns:1fr!important;display:grid;gap:8px}.gnum{color:#e3c46b;font-weight:600}
@@ -378,7 +378,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
-const GAMEV='2.395',GAMED='10.12.2026 19:17';
+const GAMEV='2.396',GAMED='10.12.2026 19:25';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
 document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
