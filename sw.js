@@ -1,4 +1,4 @@
-const V='riss-1796923057';
+const V='riss-1796923337';
 const A='tally-assets';
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
