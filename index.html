@@ -366,7 +366,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
 let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
-const GAMEV='2.385',GAMED='10.12.2026 08:11';
+const GAMEV='2.386',GAMED='10.12.2026 18:00';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};
 const SHARE_TXT='Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.';
 document.addEventListener('visibilitychange',()=>{try{if(!AU.ctx)return;if(document.hidden){AU.bgPause=1;AU.ctx.suspend()}else if(AU.bgPause){AU.bgPause=0;if(AU.on)AU.ctx.resume()}}catch(e){}});
@@ -1600,7 +1600,7 @@ const ai=Math.min(4,AREAS.indexOf(areaOf(P.floor))),G=goldAmt(14),Es=Math.round(
 room('Drei Nischen, jede mit einem eigenen Siegel. Der Schlüssel bricht, sobald du die erste öffnest. Für eine reicht er.',()=>[
  {l:'Die Goldtruhe',sub:`${G} Gold · 1 Heiltrank · 1 Zunder`,fn:()=>{P.gold+=G;gainPot();P.kindling++;log(`Die Truhe ist bis zum Rand voll. +${G} Gold, ein Heiltrank und ein Bündel Zunder.`,'goldt');next()}},
  {l:'Das Splitterregal',sub:`${Es} Seelensplitter · ${Mn}× Material für Hild`,fn:()=>{P.ess+=Es;addMat('m'+ai,Mn);if(R()<.35)addMat('kern',1);log(`Auf dem Regal liegen Splitter in Reih und Glied, daneben Rohstoff, sauber verschnürt. +${Es} ✧ · ${Mn}× Material`,'goldt');next()}},
- {l:'Der Waffenständer',sub:'Ein einziges Stück, aber ein legendäres',fn:()=>{const it=genItem(3,3);it.src='einem versiegelten Waffenständer';S.queue.unshift({k:'loot',it});log(`Auf dem Ständer liegt ${it.name}. Kein Staub darauf.`,'goldt');next()}}],'tresorDone')}
+ {l:'Der Waffenständer',sub:'Eine einzige Waffe, aber eine legendäre',fn:()=>{const it=genItem(3,3,null,['a','h','g','j']);it.src='einem versiegelten Waffenständer';S.queue.unshift({k:'loot',it});log(`Auf dem Ständer liegt ${it.name}. Kein Staub darauf.`,'goldt');next()}}],'tresorDone')}
 function addMat(k,n){if(!n||!P||P.tut)return;if(k==='m3'&&(meta.wk||{}).zwill)n*=2;P.mats=P.mats||{};P.mats[k]=(P.mats[k]||0)+n;log(`+${n} ${MATS[k].n}${MATS[k].soul?' (seelengebunden)':''}`,'mat')}
 function matsToMeta(onlySoul){const out=[];for(const k in (P.mats||{})){if(onlySoul&&!MATS[k].soul)continue;meta.mats[k]=(meta.mats[k]||0)+P.mats[k];out.push(P.mats[k]+'× '+MATS[k].n);delete P.mats[k]}saveMeta();return out}
 function room(text,opts,key){S.screen='room';S.room={text,opts};S.roomKey=key||null}
