@@ -373,7 +373,7 @@ function rptPid(){if(!meta.pid){let r='';try{r=crypto.randomUUID()}catch(e){r='p
 const RQK='tally_rq',RQMAX=20,RQCH=150000;
 function rqLoad(){try{return JSON.parse(localStorage.getItem(RQK)||'[]')}catch(e){return[]}}
 function rqSave(q){for(let k=0;k<30;k++){try{localStorage.setItem(RQK,JSON.stringify(q));return true}catch(e){if(q.length<=1){try{q[0].rep=q[0].rep.slice(0,8000)+'\n…gekürzt (Gerätespeicher voll)…\n'+q[0].rep.slice(-60000)}catch(x){return false}}else q.shift()}}return false}
-function rqAdd(t,rep,kind){try{if(meta.share!==1)return;const q=rqLoad();if(q.some(x=>x.t===t&&x.k===(kind||'r')))return;q.push({t,k:kind||'r',rep:String(rep),done:[]});while(q.length>RQMAX)q.shift();rqSave(q)}catch(e){}}
+function rqAdd(t,rep,kind){try{if(meta.share!==1)return;const q=rqLoad();if(q.some(x=>x.t===t&&x.k===(kind||'r')))return;q.push({t,k:kind||'r',u:Math.random().toString(36).slice(2,7),rep:String(rep),done:[]});while(q.length>RQMAX)q.shift();rqSave(q)}catch(e){}}
 function rqErr(e){try{meta.rqE=(meta.rqE||[]).concat([`${new Date().toISOString().slice(0,16)} ${String(e).slice(0,80)}`]).slice(-15);saveMeta()}catch(x){}}
 let rqBusy=0;
 async function rqFlush(){if(rqBusy||!RPT.url||meta.share!==1)return;rqBusy=1;try{
@@ -382,7 +382,7 @@ async function rqFlush(){if(rqBusy||!RPT.url||meta.share!==1)return;rqBusy=1;try
  if(!meta.histSent&&(meta.runHist||[]).length){const old=(meta.runHist||[]).filter(x=>x.t>=Date.UTC(2026,11,7,16,0));if(old.length)rqAdd(1,'=== Nachlieferung: Kurzfassungen der letzten Läufe (volle Berichte gingen verloren) ===\n'+JSON.stringify(old),'h');meta.histSent=1}
  saveMeta();
  const q=rqLoad();
- while(q.length){const it=q[0],id=`${rptPid().slice(0,12)}-${it.t}-${it.k}`,parts=[];for(let o=0;o<it.rep.length||o===0;o+=RQCH)parts.push(it.rep.slice(o,o+RQCH));
+ while(q.length){const it=q[0],id=`${rptPid().slice(0,12)}-${it.t}${it.u?'.'+it.u:''}-${it.k}`,parts=[];for(let o=0;o<it.rep.length||o===0;o+=RQCH)parts.push(it.rep.slice(o,o+RQCH));
   for(let n=0;n<parts.length;n++){if(it.done.includes(n))continue;
    let head=`[[BERICHT id=${id} teil=${n+1}/${parts.length}]]\n`;if(n===0&&(meta.rqE||[]).length)head+=`=== Versandprobleme vor diesem Bericht ===\n${meta.rqE.join('\n')}\n\n`;
    let r;try{r=await fetch(RPT.url,{method:'POST',headers:{'Content-Type':'application/json',apikey:RPT.key,Prefer:'return=minimal'},body:JSON.stringify({pid:rptPid(),ver:RPT.v,report:head+parts[n]})})}catch(e){rqErr('Netz: '+e);rqSave(q);return}
