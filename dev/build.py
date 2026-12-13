@@ -23,11 +23,11 @@ PWA_TAGS = '''<title>TALLY – Into the Abyss</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="TALLY">
-<meta name="description" content="Ein Stein. Ein Riss. Wie tief kommst du? Textbasiertes Roguelike im Browser.">
+<meta name="description" content="Ein Stein. Ein Abgrund. Wie tief kommst du? Textbasiertes Roguelike im Browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TALLY – Into the Abyss">
 <meta property="og:title" content="TALLY – Into the Abyss">
-<meta property="og:description" content="Ein Stein. Ein Riss. Wie tief kommst du?">
+<meta property="og:description" content="Ein Stein. Ein Abgrund. Wie tief kommst du?">
 <meta property="og:url" content="https://soupforbreakfast.github.io/Tally--Into-the-Abyss/">
 <meta property="og:image" content="https://soupforbreakfast.github.io/Tally--Into-the-Abyss/icons/og.jpg">
 <meta property="og:image:width" content="1200">
