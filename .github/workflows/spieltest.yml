@@ -1,0 +1,59 @@
+# Lädt das Spiel bei jedem Push headless in Chromium und lässt tools/sim.py laufen:
+# Inhaltstest (alle Ereignisse, Räume, Bosse, Fähigkeiten, Unikate ...) plus kurze Bot-Simulation.
+# Schlägt fehl bei JS-Fehlern, NaN/Infinity in Werten oder "NaN"/"undefined"/"[object Object]" im Text.
+name: Spieltest
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: 'Abstiege pro Klasse'
+        default: '10'
+
+concurrency:
+  group: spieltest-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Playwright und Chromium installieren
+        run: |
+          pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+
+      - name: Quelltext dev/riss.html (Inhaltstest + Bot-Simulation)
+        env:
+          TALLY_GAME: dev/riss.html
+        run: |
+          set -o pipefail
+          python tools/sim.py "${{ github.event.inputs.runs || '10' }}" mid | tee sim-riss.txt
+
+      - name: Ausgeliefertes index.html (kurze Bot-Simulation)
+        if: always()
+        env:
+          TALLY_GAME: index.html
+        run: |
+          set -o pipefail
+          python tools/sim.py 3 mid nocontent | tee sim-index.txt
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          for f in sim-riss.txt sim-index.txt; do
+            [ -f "$f" ] || continue
+            { echo "### $f"; echo '```'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
