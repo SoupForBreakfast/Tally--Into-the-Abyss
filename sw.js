@@ -5,6 +5,8 @@ const CORE=['./','index.html','manifest.webmanifest','offline.json','icons/icon-
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==A).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+ /* itch.io-ZIP (rund 80 MB) nie zwischenspeichern */
+ if(u.pathname.endsWith('.zip'))return;
  const html=r.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/')||u.pathname.endsWith('/offline.json');
  if(html){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
  /* Range-Anfragen und Downloads von „Alles offline laden“ (speichert die Seite selbst) gehen direkt ins Netz */

@@ -25,6 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: index.html und sw.js bauen
         run: python3 dev/build.py _site
+      - name: itch.io-ZIP bauen (Download unter …/tally-itch.zip)
+        run: python3 dev/build.py --itch _itch && cp _itch.zip _site/tally-itch.zip
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
