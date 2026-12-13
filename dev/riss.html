@@ -1017,7 +1017,7 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  const F=(sz,b)=>c.font=`${b?'bold ':''}${sz}px Georgia,'Times New Roman',serif`;c.textAlign='center';c.textBaseline='alphabetic';
  const T=(t,y,sz,col,b,mw)=>{F(sz,b);let s=t;if(mw&&c.measureText(s).width>mw){while(s.length>4&&c.measureText(s+'…').width>mw)s=s.slice(0,-1);s=s.trimEnd()+'…'}c.fillStyle=col;c.fillText(s,W/2,y)};
  c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=12;
- if(c.letterSpacing!==undefined)c.letterSpacing='14px';T('TALLY',92,64,'#d9d6cf',1);if(c.letterSpacing!==undefined)c.letterSpacing='6px';T('DER ABSTIEG',134,26,'#77746d');if(c.letterSpacing!==undefined)c.letterSpacing='0px';
+ if(c.letterSpacing!==undefined)c.letterSpacing='14px';T('TALLY',92,64,'#d9d6cf',1);if(c.letterSpacing!==undefined)c.letterSpacing='6px';T('INTO THE ABYSS',134,26,'#77746d');if(c.letterSpacing!==undefined)c.letterSpacing='0px';
  const hc=sh.won||sh.esc?'#d9b45a':x.retreat?'#80c784':'#d65a5a';
  T(sh.esc?'Dem Riss entkommen':sh.won?'Das Namenlose ist gefallen':x.retreat?'Lebend wieder oben':'Unten geblieben',640,46,hc);
  T(`Etage ${x.floor}`,775,140,'#d9d6cf',1);c.shadowBlur=0;
