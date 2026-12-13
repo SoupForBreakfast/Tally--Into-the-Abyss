@@ -33,6 +33,7 @@ sw=open(R+'sw.js').read()
 sw=re.sub(r"const V='riss-[^']*';","const V='riss-%d';"%int(time.time()),sw)
 
 open(R+'sw.js','w').write(sw)
+subprocess.run(['python3',R+'dev/offline.py',R],check=True)
 PY
 cd $R
 git add -A

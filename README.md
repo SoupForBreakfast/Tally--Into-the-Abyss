@@ -4,7 +4,9 @@ Ein textbasiertes Dungeon-Roguelike. Steig in den Riss hinab, werde stärker, ko
 
 **Spielen:** https://soupforbreakfast.github.io/Tally--Into-the-Abyss/
 
-Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren. Danach läuft das Spiel auch offline.
+Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren.
+
+**Offline spielen:** Nach dem ersten Start lädt das Spiel im Hintergrund ein Startpaket (rund 25 MB: die ersten beiden Gebiete, das Lager und alle Geräusche). Alles Weitere wird gespeichert, sobald es einmal geladen wurde. Wer das ganze Spiel offline haben will, tippt in den Einstellungen auf „Alles offline laden“ (rund 82 MB, am besten im WLAN).
 
 ## Credits
 
