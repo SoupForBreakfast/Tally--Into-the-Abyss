@@ -22,7 +22,18 @@ PWA_TAGS = '''<title>TALLY – Into the Abyss</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="TALLY">'''
+<meta name="apple-mobile-web-app-title" content="TALLY">
+<meta name="description" content="Ein Stein. Ein Abgrund. Wie tief kommst du? Textbasiertes Roguelike im Browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TALLY – Into the Abyss">
+<meta property="og:title" content="TALLY – Into the Abyss">
+<meta property="og:description" content="Ein Stein. Ein Abgrund. Wie tief kommst du?">
+<meta property="og:url" content="https://soupforbreakfast.github.io/Tally--Into-the-Abyss/">
+<meta property="og:image" content="https://soupforbreakfast.github.io/Tally--Into-the-Abyss/icons/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">'''
 SW_REGISTER = ('<script>if("serviceWorker" in navigator&&location.protocol==="https:")'
                'window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));'
                '</script>\n</body>')
