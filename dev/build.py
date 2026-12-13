@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
 """Baut die spielbare Seite aus dev/riss.html.
 
-Aufruf: python3 dev/build.py [Zielordner]   (Standard: _site)
+Aufruf: python3 dev/build.py [Zielordner]          (Standard: _site)
+        python3 dev/build.py --itch [Zielordner]   (Standard: _itch, dazu tally-itch.zip)
 
 - index.html: Versionsnummer 2.<Commits> und Datum, PWA-Tags, Service-Worker-Anmeldung
 - sw.js: neue Cache-Version, damit Handys die neue Fassung laden
 - kopiert alles, was das Spiel braucht (manifest, icons, img, mus, sfx)
 Bricht ab, wenn eine Ersetzung nicht greift.
+
+--itch baut die Fassung für itch.io: dort läuft das Spiel in einem iframe auf einer
+Domain, die sich alle itch-Spiele teilen. Deshalb ohne Service Worker, ohne
+„Offline spielen“ (PLAT='itch' im Spiel) und ohne sw.js/offline.json; dazu eine ZIP
+mit index.html im Wurzelordner. Grenzen laut https://itch.io/docs/creators/html5:
+höchstens 1000 Dateien, 500 MB entpackt, 200 MB je Datei.
 """
-import os, re, shutil, subprocess, sys, time
+import os, re, shutil, subprocess, sys, time, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, '_site'))
-ASSETS = ['manifest.webmanifest', 'icons', 'img', 'mus', 'sfx', '.nojekyll']
+ITCH = '--itch' in sys.argv
+ARGS = [a for a in sys.argv[1:] if a != '--itch']
+OUT = os.path.abspath(ARGS[0] if ARGS else os.path.join(ROOT, '_itch' if ITCH else '_site'))
+ASSETS = ['icons', 'img', 'mus', 'sfx'] if ITCH else ['manifest.webmanifest', 'icons', 'img', 'mus', 'sfx', '.nojekyll']
 
 PWA_TAGS = '''<title>TALLY – Into the Abyss</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -60,7 +69,10 @@ def main():
     stamp = time.strftime('%d.%m.%Y %H:%M')
 
     s = open(os.path.join(ROOT, 'dev', 'riss.html'), encoding='utf-8').read()
-    s = replace_once(s, "const GAMEV='dev',GAMED='';", "const GAMEV='%s',GAMED='%s';" % (version, stamp), 'Versionszeile')
+    s = replace_once(s, "const GAMEV='dev',GAMED='',PLAT='web';",
+                     "const GAMEV='%s',GAMED='%s',PLAT='%s';" % (version, stamp, 'itch' if ITCH else 'web'), 'Versionszeile')
+    if ITCH:
+        return build_itch(s, version, stamp)
     s = replace_once(s, '<title>TALLY – Into the Abyss</title>', PWA_TAGS, 'Titel für PWA-Tags')
     s = replace_once(s, '</body>', SW_REGISTER, '</body> für Service Worker')
 
@@ -87,6 +99,31 @@ def main():
     # offline.json: Liste aller ausgelieferten Bilder/Musik/Geräusche + Startpaket (für „Alles offline laden“)
     subprocess.run([sys.executable, os.path.join(ROOT, 'dev', 'offline.py'), OUT], check=True)
     print(f'Gebaut: Version {version} ({stamp}) nach {OUT}')
+
+
+def build_itch(s, version, stamp):
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    with open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(s)
+    for a in ASSETS:
+        shutil.copytree(os.path.join(ROOT, a), os.path.join(OUT, a))
+    files = []
+    for d, _, fs in os.walk(OUT):
+        for n in fs:
+            files.append(os.path.relpath(os.path.join(d, n), OUT))
+    total = sum(os.path.getsize(os.path.join(OUT, f)) for f in files)
+    big = max(os.path.getsize(os.path.join(OUT, f)) for f in files)
+    if len(files) > 1000 or total > 500e6 or big > 200e6 or max(map(len, files)) > 240:
+        sys.exit(f'Build abgebrochen: itch.io-Grenze überschritten ({len(files)} Dateien, {total/1e6:.0f} MB)')
+    zp = OUT.rstrip('/') + '.zip'
+    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(files):
+            # Bilder und mp3 sind schon gepackt: nur speichern, nicht noch einmal komprimieren
+            ct = zipfile.ZIP_STORED if f.endswith(('.webp', '.mp3', '.png', '.jpg')) else zipfile.ZIP_DEFLATED
+            z.write(os.path.join(OUT, f), f, compress_type=ct)
+    print(f'itch.io: Version {version} ({stamp}), {len(files)} Dateien, {total/1e6:.0f} MB → {zp}')
 
 
 if __name__ == '__main__':
