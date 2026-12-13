@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """RISS-Prüfstand: Bot-Simulation, Fehlerwächter und Inhaltstest.
-Aufruf: python3 tools/sim.py [runs_pro_klasse] [lager_stufe]
+Aufruf: python3 tools/sim.py [runs_pro_klasse] [lager_stufe] [nocontent] [frost] [report]
+Rückgabewert: 0 = sauber, 1 = Inhaltstest oder Fehlerwächter hat etwas gefunden
+(mit "strict" zählen auch festhängende Bots als Fehler).
+Umgebungsvariablen (optional):
+  TALLY_ROOT       Ordner mit img/, sfx/, mus/ (Standard: Ordner über tools/)
+  TALLY_GAME       Spieldatei relativ zu TALLY_ROOT (Standard: riss.html, sonst dev/riss.html, sonst index.html)
+  CHROMIUM_PATH    eigener Chromium, falls der von Playwright fehlt
 """
-import asyncio, os, sys, json
+import asyncio, os, sys, json, tempfile
 from playwright.async_api import async_playwright
 
-ROOT = '/home/claude'
-RUNS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
-PROF = sys.argv[2] if len(sys.argv) > 2 else 'mid'
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get('TALLY_ROOT', os.path.dirname(HERE))
+GAME = os.environ.get('TALLY_GAME') or next((g for g in ('riss.html', 'dev/riss.html', 'index.html') if os.path.exists(os.path.join(ROOT, g))), 'riss.html')
+RUNS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 30
+PROF = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ('early', 'mid', 'late', 'heiko') else 'mid'
+STRICT = 'strict' in sys.argv
 CONTENT = 'nocontent' not in sys.argv
 
 BOT_JS = r"""
@@ -146,19 +155,20 @@ async def main():
     for d in ['img', 'sfx', 'mus']:
         files += [f'{d}/{f}' for f in os.listdir(os.path.join(ROOT, d))]
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(**({'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
         pg = await b.new_page(viewport={'width': 420, 'height': 900})
         perr = []
         pg.on('pageerror', lambda e: perr.append(str(e)[:300]))
         async def h(route):
-            u = route.request.url.replace('https://riss.test/', '')
-            f = os.path.join(ROOT, u or 'riss.html')
-            if os.path.exists(f) and not u.endswith(('.mp3',)):
+            u = route.request.url.replace('https://riss.test/', '').split('?')[0]
+            f = os.path.join(ROOT, GAME) if u in ('', '__game.html') else os.path.join(ROOT, u)
+            if os.path.isfile(f):
                 await route.fulfill(path=f)
             else:
                 await route.fulfill(status=404 if not os.path.exists(f) else 204, body='')
         await pg.route('https://riss.test/**', h)
-        await pg.goto('https://riss.test/riss.html')
+        print(f'Spiel: {os.path.join(ROOT, GAME)}')
+        await pg.goto('https://riss.test/__game.html')
         await pg.wait_for_timeout(800)
         await pg.evaluate(f'window.__files={json.dumps(files)}')
         if 'frost' in sys.argv: await pg.evaluate('window.__frost=1')
@@ -204,7 +214,11 @@ async def main():
         for i in uniq[:60]:
             print(' -', i)
         print(f'  {len(uniq)} Auffälligkeiten' if uniq else '  keine Fehler, keine kaputten Werte')
-        json.dump(allres, open('/tmp/sim_last.json', 'w'))
+        json.dump(allres, open(os.path.join(tempfile.gettempdir(), 'sim_last.json'), 'w'))
         await b.close()
+        nstuck = sum(1 for rs in allres.values() for r in rs if r['stuck'])
+        fail = len(res) + len(uniq) + (nstuck if STRICT else 0)
+        print(f'\n=== ERGEBNIS: {"FEHLER" if fail else "OK"} · Inhaltstest {len(res)} · Fehlerwächter {len(uniq)} · festhängende Bots {nstuck}{"" if STRICT else " (nur Hinweis)"} ===')
+        return 1 if fail else 0
 
-asyncio.run(main())
+sys.exit(asyncio.run(main()))
