@@ -6,8 +6,9 @@ Der Bericht zeigt, wo sie sterben und wie oft jeder Boss besiegt wird.
 Bosse außerhalb der Zielwerte bekommen einen Vorschlag für BALT (Leben/Angriff),
 der direkt mit neuen Läufen gegengeprüft wird. Nichts wird automatisch übernommen.
 
-Aufruf: python3 tools/balance.py [läufe_pro_klasse_und_typ] [tune] [human=pfad/zu/runs.json]
+Aufruf: python3 tools/balance.py [läufe_pro_klasse_und_typ] [tune] [human=pfad/zu/runs.json] [ver=2.392]
   human=…: echte Laufberichte (JSON-Liste mit Feld 'report', z. B. aus Supabase public.runs) neben die Bot-Quoten stellen.
+  ver=…:   nur echte Berichte ab dieser Spielversion (Feld 'ver') zählen, damit alte Balance-Stände nicht mitzählen.
 """
 import asyncio, os, sys, json, re, time
 from playwright.async_api import async_playwright
@@ -18,6 +19,7 @@ GAME = os.environ.get('TALLY_GAME', 'riss.html' if os.path.exists(os.path.join(R
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
 TUNE = 'tune' in sys.argv
 HUMAN = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('human=')), None)
+MINVER = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('ver=')), None)
 TARGETS = json.load(open(os.path.join(HERE, 'targets.json')))
 
 SIM = open(os.path.join(HERE, 'sim.py'), encoding='utf-8').read()
@@ -132,7 +134,7 @@ def boss_stats(res):
 def assemble(rows):
     """Setzt geteilte Berichte ([[BERICHT id=… teil=i/n]]) zusammen, entfernt Doppelte und Nachlieferungen (Kurzfassungen)."""
     import re
-    parts, out, seen = {}, [], set()
+    parts, out = {}, []
     for r in sorted(rows, key=lambda x: str(x.get('created_at', ''))):
         t = r.get('report') or ''
         m = re.match(r'\[\[BERICHT id=(\S+) teil=(\d+)/(\d+)\]\]\n', t)
@@ -142,11 +144,13 @@ def assemble(rows):
         rid, i, n = m.group(1), int(m.group(2)), int(m.group(3))
         if rid.endswith('-h'):
             continue
-        parts.setdefault(rid, {'n': n, 'p': {}, 'row': r})['p'][i] = t[m.end():]
-    for rid, d in parts.items():
-        if rid in seen:
-            continue
-        seen.add(rid)
+        # Ältere Versionen vergaben IDs ohne Zufallsteil, zwei Läufe können also dieselbe ID tragen.
+        # Ist der Teil unter dieser ID schon belegt, beginnt ein neuer Bericht statt den alten zu überschreiben.
+        k = 0
+        while i in parts.get((rid, k), {'p': {}})['p']:
+            k += 1
+        parts.setdefault((rid, k), {'n': n, 'p': {}, 'row': r})['p'][i] = t[m.end():]
+    for d in parts.values():
         txt = ''.join(d['p'].get(i, '\n[Teil fehlt]\n') for i in range(1, d['n'] + 1))
         out.append(dict(d['row'], report=txt))
     return out
@@ -159,6 +163,11 @@ def human_stats(path):
         rows = json.load(open(path))
     except Exception as e:
         return None, f'Echte Berichte nicht lesbar: {e}'
+    skipped = 0
+    if MINVER:
+        keep = [r for r in rows if vkey(r.get('ver')) >= vkey(MINVER)]
+        skipped = len(rows) - len(keep)
+        rows = keep
     rows = assemble(rows)
     st = {}
     for r in rows:
@@ -180,7 +189,18 @@ def human_stats(path):
             d = st.setdefault(cur[1], {'w': 0, 'l': 0, 'loss': []})
             d['l'] += 1
             d['loss'].append(100)
-    return st, f'{len(rows)} echte Berichte'
+    note = f'{len(rows)} echte Berichte'
+    if MINVER:
+        note += f' ab Version {MINVER} ({skipped} ältere Zeilen ausgelassen)'
+    return st, note
+
+
+def vkey(v):
+    """Spielversion als vergleichbares Tupel: '2.392' → (2, 392), '1' → (1,). Unlesbares zählt als ältest."""
+    try:
+        return tuple(int(x) for x in str(v).split('.'))
+    except ValueError:
+        return (0,)
 
 
 def median(xs):
