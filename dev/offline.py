@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Schreibt offline.json: Liste aller Bilder, Musik- und Geräuschdateien mit Größe,
 dazu das Startpaket (erste zwei Gebiete + Lager), das nach dem ersten Start
-im Hintergrund geladen wird. Aufruf: python3 dev/offline.py [repo-ordner]
+im Hintergrund geladen wird. Aufruf: python3 dev/offline.py [ordner]  (dev/build.py ruft es für _site auf)
 
 Die Bildliste des Startpakets stammt aus einem Bot-Lauf (Bilder, die in
 Gebiet 1 und 2 angezeigt wurden) plus die Lagerbilder. Neue Bilder für die

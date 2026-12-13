@@ -1,4 +1,4 @@
-const V='riss-1797153072';
+const V='riss-dev';
 const A='tally-assets';
 const AGE=7*864e5;
 const CORE=['./','index.html','manifest.webmanifest','offline.json','icons/icon-192.png','icons/icon-512.png'];
