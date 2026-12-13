@@ -2166,6 +2166,39 @@ const CFG=(()=>{const c={mus:70,fx:80,anim:1,size:1,vib:1};try{Object.assign(c,J
 function cfgSave(){try{localStorage.setItem('riss_cfg',JSON.stringify(CFG))}catch(e){}cfgApply()}
 function cfgApply(){try{const fs=[14,16,18.5][CFG.size]+'px';document.documentElement.style.fontSize=fs;document.body.style.fontSize=fs;document.body.classList.toggle('noanim',!CFG.anim)}catch(e){}
  try{if(AU.ctx&&AU.mus){const t=AU.ctx.currentTime;AU.mus.gain.setTargetAtTime(Math.pow(CFG.mus/100,1.5)*1.2,t,.05);AU.fx.gain.setTargetAtTime(Math.pow(CFG.fx/100,1.5)*1.2,t,.05)}}catch(e){}}
+/* ---------- Offline-Paket ---------- */
+const OFFL={busy:false,kind:'',after:'',done:0,total:0,got:0,bytes:0,err:0,have:null,man:null,need:0,miss:0};
+const OFFC='tally-assets';
+function offOk(){return 'caches' in window&&(location.protocol==='https:'||location.hostname==='localhost')}
+const offMB=b=>(b/1e6).toFixed(b<1e7?1:0).replace('.',',');
+async function offMan(){if(OFFL.man)return OFFL.man;const r=await fetch('offline.json',{cache:'no-cache'});if(!r.ok)throw 0;return OFFL.man=await r.json()}
+async function offScan(){const m=await offMan(),c=await caches.open(OFFC),ks=await c.keys(),base=new URL('./',location.href).href,known=new Set(m.files.map(x=>x[0]));
+ const have=new Set();for(const k of ks){const p=k.url.startsWith(base)?k.url.slice(base.length):k.url;if(/^(img|mus|sfx)\//.test(p)&&!known.has(p))c.delete(k);else have.add(p)}
+ OFFL.have=have;OFFL.need=0;OFFL.miss=0;for(const [f,s] of m.files)if(!have.has(f)){OFFL.need+=s;OFFL.miss++}return have}
+function offSub(){if(!offOk())return 'Geht nur in der installierten App bzw. über https';
+ if(OFFL.busy)return `${OFFL.kind==='start'?'Startpaket':'Wird geladen'}: ${OFFL.done} von ${OFFL.total} Dateien · ${offMB(OFFL.got)} von ${offMB(OFFL.bytes)} MB${OFFL.after?' · danach der Rest':''}`;
+ if(!OFFL.have)return 'Prüfe, was schon auf dem Gerät liegt …';
+ if(!OFFL.miss)return 'Alle Bilder, Musik und Geräusche liegen auf dem Gerät';
+ return `Noch ${offMB(OFFL.need)} MB (${OFFL.miss} Dateien) · am besten im WLAN${OFFL.err?` · ${OFFL.err} Dateien fehlgeschlagen, bitte erneut versuchen`:''}`}
+function offPaint(){const e=document.getElementById('offst');if(e)e.textContent=offSub()}
+async function offGet(list,par,kind){if(OFFL.busy)return;OFFL.busy=true;OFFL.kind=kind;OFFL.err=0;
+ try{if(!OFFL.have)await offScan();const c=await caches.open(OFFC),todo=list.filter(([f])=>!OFFL.have.has(f));
+  OFFL.total=todo.length;OFFL.done=0;OFFL.got=0;OFFL.bytes=todo.reduce((a,x)=>a+x[1],0);offPaint();let i=0;
+  const work=async()=>{while(i<todo.length&&OFFL.busy){const [f,s]=todo[i++];try{const r=await fetch(f,{headers:{'x-pre':'1'}});if(!r.ok)throw 0;await c.put(f,r);OFFL.have.add(f)}catch(e){OFFL.err++}OFFL.done++;OFFL.got+=s;offPaint()}};
+  await Promise.all(Array.from({length:par},work))}catch(e){}
+ OFFL.busy=false;try{await offScan()}catch(e){}
+ if(OFFL.after==='all'){OFFL.after='';return offAll()}
+ if(S.screen==='settings')render()}
+async function offAll(){if(!offOk())return;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+ try{const m=await offMan();await offGet(m.files,4,'all')}catch(e){OFFL.busy=false;if(S.screen==='settings')render()}}
+function offBtn(g){const all=OFFL.busy&&OFFL.kind==='all';
+ btn(g,!offOk()?'Offline-Speicher nicht verfügbar':all?'Download anhalten':OFFL.have&&!OFFL.miss&&!OFFL.busy?'✓ Alles offline verfügbar':OFFL.after?'Alles offline laden (vorgemerkt)':'Alles offline laden',()=>{
+  if(all){OFFL.busy=false;return}if(OFFL.busy){OFFL.after='all';return}offAll()},{sub:`<span id="offst">${offSub()}</span>`,dis:!offOk()||(!!OFFL.have&&!OFFL.miss&&!OFFL.busy),delay:100});
+ if(offOk()&&!OFFL.have&&!OFFL.busy)offScan().then(()=>{if(S.screen==='settings')render()}).catch(()=>{})}
+/* Startpaket (erste zwei Gebiete, Lager, Geräusche) still im Hintergrund, wenn der Browser keinen Datensparmodus meldet */
+function offAuto(){if(!offOk())return;try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
+ offMan().then(m=>{const st=new Set(m.start);return offGet(m.files.filter(x=>st.has(x[0])),2,'start')}).catch(()=>{})}
+window.addEventListener('load',()=>setTimeout(offAuto,15000));
 function openCfg(){if(S.screen!=='settings'&&S.screen!=='save'){S.prevScreen=S.screen;S.screen='settings'}else S.screen=S.prevScreen||'hub';render()}
 function saveCode(){return 'RISS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(meta))))}
 function loadCode(t){t=String(t||'').trim();if(t.startsWith('{'))return JSON.parse(t);return JSON.parse(decodeURIComponent(escape(atob(t.replace(/^RISS1:/,'').replace(/\s+/g,'')))))}
@@ -2608,6 +2641,7 @@ g=group('Textgröße');['Klein','Normal','Groß'].forEach((n,i)=>btn(g,(CFG.size
 g=group('Darstellung');btn(g,CFG.anim?'Animationen: an':'Animationen: aus',()=>{CFG.anim=CFG.anim?0:1;cfgSave()},{sub:'Flackern, Zoom, Partikel und Wackeln',delay:100});btn(g,CFG.vib?'Vibration: an':'Vibration: aus',()=>{CFG.vib=CFG.vib?0:1;cfgSave();try{if(CFG.vib)navigator.vibrate(40)}catch(e){}},{sub:'Bei Treffern, nur auf Android',delay:100});
 g=group('Beute');btn(g,CFG.lf===2?'Schwächere Funde: sofort verkaufen':CFG.lf!==0?'Schwächere Funde: still einpacken':'Schwächere Funde: immer zeigen',()=>{CFG.lf=CFG.lf===2?0:CFG.lf===0?1:2;cfgSave()},{sub:CFG.lf===2?'Gewöhnliche, seltene und epische Teile, die laut Vergleich schwächer sind als dein angelegtes, werden sofort zu Gold. Legendäres, Sets und Besonderes siehst du immer.':CFG.lf!==0?'Gewöhnliche und seltene Teile, die in jedem Wert schwächer sind als deins, kommen ohne Nachfrage in den Rucksack':'Jeder Fund wird dir gezeigt',delay:100});
 btn(g,CFG.durch===0?'Durchschlagen: aus':'Durchschlagen: an',()=>{CFG.durch=CFG.durch===0?1:0;cfgSave()},{sub:'Bei klar unterlegenen normalen Gegnern erscheint ein Knopf, der den Kampf sofort abrechnet',delay:100});g=group('Laufberichte');btn(g,meta.share===1?'Laufberichte teilen: an':'Laufberichte teilen: aus',()=>{meta.share=meta.share===1?0:1;meta.shareAt=new Date().toISOString();meta.shareV=RPT.v;if(meta.share)meta.shareTxt=SHARE_TXT;saveMeta()},{sub:meta.share===1?`Zugestimmt am ${new Date(meta.shareAt||Date.now()).toLocaleDateString('de-DE')} · anonym, ohne Name und E-Mail${(()=>{const n=rqLoad().length;return n?` · ${n} ${n===1?'wartet':'warten'} auf Versand`:''})()}`:'Hilft, das Spiel besser zu machen · anonym',delay:100});
+offBtn(group('Offline spielen'));
 g=group('Spielstand');btn(g,'Spielstand sichern & laden',()=>{S.screen='save';S.saveMsg='';S.loadArm=false},{sub:'Als Code oder Datei, z. B. für ein neues Handy'});btn(group('Über das Spiel'),'Mitwirkende und Lizenzen',()=>{S.screen='credits'},{sub:'Musik, Geräusche, Bilder',delay:100});
 if(!P){g=group('Spiel');btn(g,'Einführung',()=>storyPages('replay'),{sub:'Die Geschichte noch mal ansehen'});if(meta.tut)btn(g,'Mit Varga üben',startTutorial,{sub:'Tutorial wiederholen'});
 btn(g,resetArm?'Wirklich alles löschen?':'Spielstand löschen',()=>{if(!resetArm){resetArm=true;return}resetArm=false;meta=defMeta();saveMeta();clearRun();P=null;E=null;logs=[];S={screen:'hub',queue:[]};storyPages('prolog')},{cls:'danger',sub:resetArm?'Das kann man nicht rückgängig machen':''})}

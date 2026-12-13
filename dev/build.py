@@ -73,6 +73,8 @@ def main():
             shutil.copy2(src, os.path.join(OUT, a))
         else:
             sys.exit(f'Build abgebrochen: {a} fehlt')
+    # offline.json: Liste aller ausgelieferten Bilder/Musik/Geräusche + Startpaket (für „Alles offline laden“)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'dev', 'offline.py'), OUT], check=True)
     print(f'Gebaut: Version {version} ({stamp}) nach {OUT}')
 
 
