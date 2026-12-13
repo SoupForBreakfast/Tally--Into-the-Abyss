@@ -44,11 +44,11 @@ jobs:
 
       - name: Ausgeliefertes index.html (kurze Bot-Simulation)
         if: always()
-        env:
-          TALLY_GAME: index.html
+        # index.html liegt seit dem Deploy per Action nicht mehr im Repo: wie beim Deploy nach _site bauen und das testen
         run: |
           set -o pipefail
-          python tools/sim.py 3 mid nocontent | tee sim-index.txt
+          TALLY_BUILD=0 python dev/build.py _site
+          TALLY_ROOT=_site TALLY_GAME=index.html python tools/sim.py 3 mid nocontent | tee sim-index.txt
 
       - name: Zusammenfassung
         if: always()
