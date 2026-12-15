@@ -49,3 +49,10 @@ Beim ersten Start fragt das Spiel, ob nach jedem Abstieg ein Laufbericht geteilt
 - Zeitpunkt und Version der Zustimmung werden im Spielstand des Geräts gespeichert (meta.shareAt, meta.shareV).
 - Speicherort: eine Supabase-Datenbank in Frankfurt (EU). Das Spiel darf dort nur Berichte einliefern, nicht lesen.
 - Die Datenbank-Tabelle speichert keine IP-Adressen. Wie bei jedem Webserver kann der Anbieter beim Empfang aber technisch bedingt die IP-Adresse in seinen Server-Protokollen erfassen, die er nach einer gewissen Zeit wieder löscht. Diese Protokolle werden nicht mit den Laufberichten verknüpft.
+
+## Datenschutz: Koop („Gemeinsam hinab“)
+
+- Koop läuft über Supabase Realtime (Broadcast) desselben Supabase-Projekts. Die beiden Geräte tauschen über einen Kanal mit dem 4-stelligen Gruppencode Spielstand-Nachrichten aus: den selbst gewählten Namen, Klasse, LP, Etage, Kartenwahl und Gegner-LP.
+- Diese Nachrichten werden nicht in der Datenbank gespeichert (Broadcast ohne `persist`).
+- Wer den Code kennt, kann mithören. Der Code gilt nur für eine Gruppe; für den Namen reicht ein Spitzname.
+- Koop gibt es nur im normalen Spielstand, nicht im Hardcore-Modus.
