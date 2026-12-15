@@ -3066,13 +3066,14 @@ const K={on:false,st:'off',code:'',role:'',me:Math.random().toString(36).slice(2
 function koopLive(){return!!(K.on&&P&&P.koop&&!P.tut&&!P.daily&&!P.probe&&!HC)}
 function koopAlone(){return!K.p||!K.p.run||Date.now()-(K.p.t||0)>30000}
 function koopPN(){return K.p&&K.p.nm?esc(K.p.nm):'Dein Partner'}
-function koopSend(m){m.from=K.me;try{if(K.bc){K.bc.postMessage(m);return}if(K.ws&&K.ws.readyState===1)K.ws.send(JSON.stringify({topic:'realtime:tally-koop-'+K.code,event:'broadcast',payload:{type:'broadcast',event:'k',payload:m},ref:String(K.ref++),join_ref:'1'}))}catch(e){}}
+function koopSend(m){m.from=K.me;try{if(K.bc){K.bc.postMessage(m);return}if(K.ws&&K.ws.readyState===1)K.ws.send(JSON.stringify({topic:'realtime:tally-koop-'+K.code,event:'broadcast',payload:{type:'broadcast',event:'k',payload:m},ref:String(K.ref++),join_ref:K.jr}))}catch(e){}}
 function koopConnect(code,role){koopClose(true);K.on=true;K.code=code;K.role=role;K.st='wait';K.p=null;K.maps={};try{localStorage.setItem('tally_koop',JSON.stringify({c:code,r:role,n:K.name}))}catch(e){}
  const u=RPT.url.replace('https://','wss://').replace('/rest/v1/runs','/realtime/v1/websocket')+'?apikey='+encodeURIComponent(RPT.key)+'&vsn=1.0.0';
- const open=()=>{if(!K.on)return;let w;try{w=new WebSocket(u)}catch(e){return setTimeout(open,4000)}K.ws=w;
-  w.onopen=()=>{w.send(JSON.stringify({topic:'realtime:tally-koop-'+K.code,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}},ref:'1',join_ref:'1'}));clearInterval(K.hb);K.hb=setInterval(()=>{try{w.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(K.ref++)}))}catch(e){}},25000);setTimeout(koopHello,300)};
-  w.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event==='broadcast'&&m.payload&&m.payload.payload)koopRecv(m.payload.payload);else if(m.event==='phx_reply'&&m.payload&&m.payload.status==='error'){K.err=String((m.payload.response||{}).reason||'Fehler');render()}}catch(e){}};
-  w.onclose=()=>{clearInterval(K.hb);if(K.on&&K.ws===w)setTimeout(open,2500)};w.onerror=()=>{}};
+ const open=()=>{if(!K.on)return;let w;try{w=new WebSocket(u)}catch(e){return setTimeout(open,4000)}K.ws=w;K.joined=false;const jr=String(K.ref++);K.jr=jr;
+  w.onopen=()=>{w.send(JSON.stringify({topic:'realtime:tally-koop-'+K.code,event:'phx_join',payload:{config:{broadcast:{ack:false,self:false},presence:{enabled:false},private:false}},ref:jr,join_ref:jr}));clearInterval(K.hb);K.hb=setInterval(()=>{try{w.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(K.ref++)}))}catch(e){}},20000)};
+  w.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event==='broadcast'&&m.payload&&m.payload.payload)koopRecv(m.payload.payload);else if(m.event==='phx_reply'&&m.ref===jr){if(m.payload&&m.payload.status==='ok'){K.joined=true;K.err='';koopHello();koopSoft()}else{K.err='Server lehnt ab: '+String(((m.payload||{}).response||{}).reason||'unbekannt');koopSoft()}}else if((m.event==='phx_close'||m.event==='phx_error')&&m.topic!=='phoenix'){try{w.close()}catch(e){}}}catch(e){}};
+  w.onclose=()=>{clearInterval(K.hb);K.joined=false;if(K.on&&K.ws===w)setTimeout(open,2000)};w.onerror=()=>{}};
+ K.reopen=()=>{if(K.on&&(!K.ws||K.ws.readyState>1))open()};
  open()}
 function koopClose(keep){K.on=false;K.st='off';try{if(K.ws)K.ws.close()}catch(e){}try{if(K.bc)K.bc.close()}catch(e){}K.ws=null;K.bc=null;clearInterval(K.hb);if(!keep)try{localStorage.removeItem('tally_koop')}catch(e){}}
 function koopHello(){koopSend({t:'hi',nm:K.name,role:K.role});koopStatus(true)}
@@ -3113,6 +3114,8 @@ function koopTick(){if(!koopLive())return;const same=K.p&&!koopAlone()&&K.p.node
  if(Date.now()-K.lastSt>5000)koopStatus(true)}
 setInterval(()=>{try{koopTick()}catch(e){}},250);
 setInterval(()=>{try{if(K.on&&!koopLive()&&Date.now()-K.lastSt>5000)koopStatus(true)}catch(e){}},1000);
+setInterval(()=>{try{if(K.on&&K.st==='wait'&&(K.joined||K.bc))koopHello()}catch(e){}},3000);
+document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&K.on){if(K.reopen)K.reopen();koopHello()}}catch(e){}});
 /* Fallen und Aufheben */
 function koopFall(){if(!koopLive())return false;if(koopAlone()||(K.p&&K.p.down)){koopSend({t:'wipe'});return false}
  K.down=true;K.downNode=K.node;P.hp=0;koopSend({t:'down',nk:K.node});log('Alles wird schwarz. Du liegst am Boden, aber der Stein holt dich noch nicht.','bad');S.screen='kdown';koopStatus(true);setTimeout(()=>{if(!lock)render()},0);return true}
@@ -3126,7 +3129,7 @@ SCR.kgate=function(){const p=K.p||{};scene(`<p>Du wartest vor dem Tor. Dahinter 
  const g=group('');if(p.down&&!koopAlone())koopRevBtn(g,false);if(K.pGate===K.myGate&&!p.down)btn(g,'♛ Zusammen zum Torwächter',koopGateGo,{cls:'big danger',delay:500});
  btn(g,'Nicht warten, allein hinein',()=>{K.gate=K.myGate;K.node='b'+K.myGate;K.joint=false;_kAdv()},{delay:500,sub:'Der Wächter ist dann nur für dich'})};
 SCR.koop=function(){const cn=K.st==='ok';
- scene(`<h2 style="font-weight:normal">Gemeinsam hinab</h2><p class="dim small">Zwei Ankerträger, ein Abstieg. Jeder geht seinen eigenen Weg über die Karte. Wählt ihr denselben Punkt, kämpft ihr zusammen. Am Torwächter trefft ihr euch. Wer fällt, kann aufgehoben werden. Splitter, Beute und Freischaltungen bleiben bei jedem selbst.</p><p class="dim small">Die Verbindung läuft über einen Server in Frankfurt. Gesendet werden nur Name, Klasse, LP, Etage und Kartenwahl, gespeichert wird nichts.</p>${K.on&&K.st==='wait'&&K.role==='h'?`<p class="dim small">Dein Code</p><div class="kcode">${K.code}</div><p class="dim small" style="text-align:center">Gib ihn weiter. Warte auf die zweite Person …</p>`:''}${K.on&&K.st==='wait'&&K.role==='g'?'<p>Verbinde …</p>':''}${cn?`<p>Verbunden mit <b>${koopPN()}</b>. Wählt eure Klassen und steigt hinab.</p>`:''}${K.err?`<p class="bad small">${esc(K.err)}</p>`:''}`);
+ scene(`<h2 style="font-weight:normal">Gemeinsam hinab</h2><p class="dim small">Zwei Ankerträger, ein Abstieg. Jeder geht seinen eigenen Weg über die Karte. Wählt ihr denselben Punkt, kämpft ihr zusammen. Am Torwächter trefft ihr euch. Wer fällt, kann aufgehoben werden. Splitter, Beute und Freischaltungen bleiben bei jedem selbst.</p><p class="dim small">Die Verbindung läuft über einen Server in Frankfurt. Gesendet werden nur Name, Klasse, LP, Etage und Kartenwahl, gespeichert wird nichts.</p>${K.on&&K.st==='wait'&&K.role==='h'?`<p class="dim small">Dein Code</p><div class="kcode">${K.code}</div><p class="dim small" style="text-align:center">Gib ihn weiter. Warte auf die zweite Person …</p>`:''}${K.on&&K.st==='wait'&&K.role==='g'?`<p>Code <b>${K.code}</b> · ${K.joined?'Server erreicht, warte auf die Gruppe …':'Verbinde mit dem Server …'}</p><p class="dim small">Die Person mit der Gruppe muss das Spiel dafür offen haben.</p>`:''}${K.on&&K.st==='wait'&&K.role==='h'?`<p class="dim small" style="text-align:center">${K.joined?'Server erreicht.':'Verbinde mit dem Server …'}</p>`:''}${cn?`<p>Verbunden mit <b>${koopPN()}</b>. Wählt eure Klassen und steigt hinab.</p>`:''}${K.err?`<p class="bad small">${esc(K.err)}</p>`:''}`);
  const g=group('');
  if(!K.on){scene($('#scene').innerHTML+`<input id="kname" class="kin" maxlength="14" placeholder="Dein Name" value="${esc(K.name||meta.kname||'')}"><input id="kcode" class="kin" maxlength="4" placeholder="Code" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.3em">`);
   const nm=()=>{const v=(($('#kname')||{}).value||'').trim().slice(0,14)||'Ankerträger';K.name=v;meta.kname=v;saveMeta()};
