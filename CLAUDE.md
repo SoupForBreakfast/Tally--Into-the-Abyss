@@ -1,0 +1,27 @@
+# TALLY – Into the Abyss: Aufbau des Quelltexts
+
+Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (die baut die Action).
+
+- `dev/riss.html`: nur das HTML-Gerüst plus die Liste der Teildateien. Reihenfolge der `<script>`-Zeilen = Ladereihenfolge.
+- `dev/css/spiel.css`: alle Stile.
+- `dev/js/NN-name.js`: das Spiel, in der alten Reihenfolge zerlegt. Alle Dateien teilen sich einen globalen Namensraum.
+  - 01-grund: Hilfen, Meta-Fortschritt (Speicherstand `meta`), Klassen (CLS)
+  - 02-welt: Gebiete (AREAS), QSTORY, Bosse, Laufberichte/Supabase
+  - 03-geschichte: Erzähltexte (LORE, BOUNTIES, INTRO, FUNDE, SAGA, STORIES …)
+  - 04-spieler: Zustand `S`, Spieler `P`, Fähigkeiten
+  - 05-gegenstaende-gegner (auch EVB), 06-kampf, 07-ablauf (Etagen, Karte mapGen)
+  - 08-pruefung: Prüfungsfragen (QPOOL), Ereignisse (EVENTS), KAM
+  - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
+  - 10-reiter-ziele (auch PROLOG), 11-einstellungen-offline, 12-klang, 13-bilder (IMG)
+  - 14-koop-netz und 18-koop: Koop-Modus
+  - 15-anzeige-bausteine, 16-bildschirme (SCR, alle Bildschirme), 17-render
+  - 19-start: Start beim Laden
+- Wo etwas steht: `grep -n "NAME" dev/js/*.js`, dann nur diese Datei lesen.
+
+## Regeln
+- Eine Funktion, die beim Laden (oben in einer Datei, nicht in einer Funktion) aufgerufen wird, muss in derselben oder einer früheren Datei stehen. Aufrufe innerhalb von Funktionen dürfen überallhin zeigen.
+- Neue Datei: in `dev/js/` anlegen und in `dev/riss.html` eintragen, sonst bricht `dev/build.py` ab.
+- Syntax prüfen: `for f in dev/js/*.js; do node --check "$f" || break; done`
+- Bauen: `python3 dev/build.py` (Pages, nach `_site`) oder `--itch`. Setzt CSS und JS wieder zu einer `index.html` zusammen.
+- Testen: `TALLY_GAME=dev/riss.html python3 tools/sim.py 3 mid` (lokal `pip install playwright`, `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
+- Lokal im Browser: im Repo-Ordner `python3 -m http.server` und `http://localhost:8000/dev/riss.html` öffnen (Pfade beginnen mit `/dev/`).

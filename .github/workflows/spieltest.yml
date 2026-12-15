@@ -35,6 +35,9 @@ jobs:
           pip install playwright==1.66.0
           python -m playwright install --with-deps chromium
 
+      - name: Syntax der Teildateien prüfen
+        run: for f in dev/js/*.js; do node --check "$f"; done
+
       - name: Quelltext dev/riss.html (Inhaltstest + Bot-Simulation)
         env:
           TALLY_GAME: dev/riss.html

@@ -4,8 +4,8 @@
 set -e
 R=/home/claude/riss---der-abstieg
 mkdir -p /home/claude/img /home/claude/mus /home/claude/sfx /home/claude/tools /home/claude/copy
-cp $R/dev/riss.html $R/dev/deploy.sh /home/claude/ && chmod +x /home/claude/deploy.sh
+cp -r $R/dev/riss.html $R/dev/css $R/dev/js $R/dev/deploy.sh /home/claude/ && chmod +x /home/claude/deploy.sh
 cp $R/dev/prompts.html /home/claude/copy/index.html
 cp $R/img/*.webp /home/claude/img/; cp $R/mus/*.mp3 /home/claude/mus/; cp $R/sfx/*.mp3 /home/claude/sfx/
 cp $R/tools/* /home/claude/tools/
-echo "Bereit: /home/claude/riss.html bearbeiten, dann ./deploy.sh \"Nachricht\""
+echo "Bereit: /home/claude/js/*.js, css/spiel.css oder riss.html bearbeiten, dann ./deploy.sh \"Nachricht\""

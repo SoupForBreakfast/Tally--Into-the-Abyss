@@ -1,7 +1,7 @@
 #!/bin/bash
-# Sync riss.html + assets into the GitHub repo and push; the GitHub Action builds and deploys the page. Usage: deploy.sh "commit message"
+# Sync riss.html, css/, js/ + assets into the GitHub repo and push; the GitHub Action builds and deploys the page. Usage: deploy.sh "commit message"
 set -e
-mkdir -p /home/claude/riss---der-abstieg/dev && cp /home/claude/riss.html /home/claude/deploy.sh /home/claude/riss---der-abstieg/dev/ && cp /home/claude/copy/index.html /home/claude/riss---der-abstieg/dev/prompts.html 2>/dev/null || true
+mkdir -p /home/claude/riss---der-abstieg/dev && cp -r /home/claude/riss.html /home/claude/css /home/claude/js /home/claude/deploy.sh /home/claude/riss---der-abstieg/dev/ && cp /home/claude/copy/index.html /home/claude/riss---der-abstieg/dev/prompts.html 2>/dev/null || true
 R=/home/claude/riss---der-abstieg
 cp /home/claude/img/*.webp $R/img/
 mkdir -p $R/mus $R/sfx && cp /home/claude/mus/*.mp3 $R/mus/ && cp /home/claude/sfx/*.mp3 $R/sfx/
