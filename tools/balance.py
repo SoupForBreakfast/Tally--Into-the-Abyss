@@ -15,7 +15,7 @@ from playwright.async_api import async_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get('TALLY_ROOT', os.path.dirname(HERE))
-GAME = os.environ.get('TALLY_GAME', 'riss.html' if os.path.exists(os.path.join(ROOT, 'riss.html')) else 'index.html')
+GAME = os.environ.get('TALLY_GAME') or next((g for g in ('riss.html', 'dev/riss.html', 'index.html') if os.path.exists(os.path.join(ROOT, g))), 'riss.html')
 RUNS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 6
 TUNE = 'tune' in sys.argv
 HUMAN = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('human=')), None)

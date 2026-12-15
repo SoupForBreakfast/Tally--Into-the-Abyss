@@ -42,7 +42,7 @@ BOT_JS = r"""
     const PR_ = {early: {camp: 0, up: {}}, mid: {camp: 2, up: {str: 8, def: 5, crit: 4, vit: 8, trank: 1}}, late: {camp: 4, up: {str: 18, def: 13, crit: 9, vit: 18, trank: 3, wahl: 1}}}[camp] || {camp: 2, up: {}};
     meta.camp = PR_.camp; meta.up = PR_.up; if (window.__frost) meta.frost = 1;
     if (camp === 'heiko') { meta.camp = 3; meta.up = {vit: 13, str: 14, def: 10, crit: 7, trank: 2, gier: 5}; meta.frost = 1; meta.best = 50; meta.rank = 5;
-      meta.beast = {}; AREAS.forEach((a, i) => { meta.beast[a.boss] = 3; meta.beast[TW[i].n] = 3 });
+      meta.beast = {}; AREAS.forEach((a, i) => { meta.beast[a.boss] = 3; if (TW[i]) meta.beast[TW[i].n] = 3 });
       const W = {krieger: 'wurmkiefer', klinge: 'vurmzahn', magier: 'brutstab', blut: 'schlundsense'}[cls];
       const mk = (id) => { const it = makeUnique(id, 30); it.r = 4; it.soul = 1; it.aid = 's_' + id; return it };
       const kap = {slot: 'h', type: Object.keys(XT.h)[0], r: 3, name: 'Kapuze +3', aid: 'h1', tier: 3, ref: 3}; Object.assign(kap, buildItem('h', kap.type, 3, 38, RAR[3].m), {aid: 'h1', name: 'Kapuze +3'});
