@@ -1,0 +1,66 @@
+(function(){function fz(){try{var d=document.documentElement;d.style.zoom='';var sw=screen.width,iw=innerWidth;if(matchMedia('(pointer:coarse)').matches&&sw>0&&iw>sw*1.15){d.style.zoom=(iw/sw).toFixed(3)}}catch(e){}}fz();addEventListener('resize',fz);addEventListener('orientationchange',function(){setTimeout(fz,300)})})();
+const $=s=>document.querySelector(s);
+let _rng=Math.random;const R=()=>_rng(), ri=(a,b)=>Math.floor(R()*(b-a+1))+a, pick=a=>a[Math.floor(R()*a.length)];
+const BAL={xpB:16,xpE:1.4,lh:3,laEvery:1,ia:.55,id:.25,ih:1.6,eh:1.042,ea:1.031,ed:.4,bb:3.6,bs:2.8};
+const HC=(()=>{try{return localStorage.getItem('tally_slot')==='hc'}catch(e){return false}})(),SAVE=HC?'riss_meta_hc':'riss_meta_v1',RUNSAVE=HC?'riss_run_hc':'riss_run_v1',HCL=3;
+function slotSet(hc){try{if(hc)localStorage.setItem('tally_slot','hc');else localStorage.removeItem('tally_slot')}catch(e){}location.reload()}
+
+/* ---------- Meta-Fortschritt ---------- */
+function defMeta(){return {essence:0,up:{},classes:['krieger'],best:0,runs:0,kills:0,bosses:0,intro:false,tut:false,lore:[],elites:0,vaults:0,maxLvl:0,legend:0,bounty:[],quests:[],gold:0,pack:{},cbest:{},uniq:[],vq:0,vqPend:null,weekDone:null,mats:{},troph:{},armory:[],take:[],uqLvl:{},beast:{},deaths:0,scars:[],scarOffer:null,_ts:0}}
+function metaMig(m){try{const b=m.beast||{};if(b['Joren, der Seilmann']!=null){b['Orm, der Knüpfer']=(b['Orm, der Knüpfer']||0)+b['Joren, der Seilmann'];delete b['Joren, der Seilmann']}}catch(e){}return m}
+function loadMeta(){try{const s=localStorage.getItem(SAVE);if(s)return metaMig(Object.assign(defMeta(),JSON.parse(s)))}catch(e){}return defMeta()}
+function saveMeta(){meta._ts=Date.now();try{localStorage.setItem(SAVE,JSON.stringify(meta))}catch(e){}cloudSave()}
+let meta=loadMeta();
+const ul=id=>meta.up[id]||0;
+
+const UPG=[
+{id:'vit',name:'Vitalität',desc:'+6 max. LP und +3 % max. LP · alle 5 Stufen zusätzlich +5 % · die Prozente wachsen mit allen späteren LP mit',cost:l=>Math.round(15*Math.pow(1.22,l)),max:20},
+{id:'str',name:'Stärke',desc:'+1 Angriff und +4 % Angriff · alle 5 Stufen zusätzlich +5 % · die Prozente wachsen mit Waffe und Stufen mit',cost:l=>Math.round(18*Math.pow(1.24,l)),max:20},
+{id:'def',name:'Zähigkeit',desc:'+1 Verteidigung und −1,5 % erlittener Schaden',cost:l=>Math.round(20*Math.pow(1.27,l)),max:15},
+{id:'crit',name:'Präzision',desc:'+2 % Krit-Chance (über 75 %: mehr Krit-Schaden)',cost:l=>Math.round(35*Math.pow(1.35,l)),max:10},
+{id:'trank',name:'Alchemie',desc:'+1 Heiltrank zum Start',cost:l=>Math.round(40*Math.pow(2.2,l)),max:3},
+{id:'gier',name:'Gier',desc:'+15 % Gold',cost:l=>Math.round(15*Math.pow(1.25,l)),max:10},
+{id:'seele',name:'Seelenband',desc:'+10 % Seelensplitter',cost:l=>Math.round(35*Math.pow(1.3,l)),max:10},
+{id:'glueck',name:'Glück',desc:l=>`Beute ${22+(l+1)*2} % · Selten+ ${Math.round(20+(l+1)*1.8)} %`,cost:l=>Math.round(25*Math.pow(1.28,l)),max:10},
+{id:'wahl',name:'Weitblick',desc:'+1 Auswahl beim Aufstieg',cost:l=>250,max:1},
+];
+const CLS={
+krieger:{name:'Krieger',hp:70,atk:5,def:3,crit:3,cost:0,desc:'Robust und standhaft',fav:['hammer','schwert'],pass:{n:'Bollwerk',d:'Abwehren blockt 70 %, der nächste Angriff danach macht +40 % · Eiserne Wucht: jeder Punkt Verteidigung gibt +1 % Schaden (bis +60 %)'},skill:{name:'Schildschlag',cd:3,desc:'125 % Schaden, betäubt 1 Runde (Bosse: 70 %)'}},
+klinge:{name:'Klingentänzer',hp:52,atk:7,def:0,crit:25,cost:60,desc:'Schnell, tödliche Krits',fav:['dolch','saebel'],pass:{n:'Rhythmus',d:'Jeder Treffer in Folge +6 % Krit (bis 5×), ein Treffer gegen dich bricht die Serie · 10 % Ausweichen'},skill:{name:'Wirbelklinge',cd:4,desc:'3 Hiebe à 80 %, jeder mit +15 % Krit-Chance'}},
+magier:{name:'Runenmagier',hp:50,atk:5,def:0,crit:5,cost:150,desc:'Zerbrechlich, aber verheerend',fav:['stab','speer'],pass:{n:'Runenschild',d:'Jeder Kampf beginnt mit einem Schild aus 25 % deiner LP · normale Angriffe laden die Fähigkeit schneller · Überladung: greifst du an, obwohl Runenfeuer bereit ist, wird es um 20 % stärker (bis 3×)'},skill:{name:'Runenfeuer',cd:3,desc:'210 %, ignoriert Rüstung, verbrennt'}},
+blut:{name:'Blutritter',hp:60,atk:6,def:1,crit:8,cost:300,desc:'Lebt vom Blut seiner Feinde',fav:['sense','axt'],pass:{n:'Blutdurst',d:'5 % Lebensraub · unter 50 % LP +25 % Schaden · Heiltränke wirken nur zu 70 % · Blutreserve: Heilung über die volle LP hinaus wird gespeichert (bis 25 % LP) und beim nächsten Treffer als Zusatzschaden entladen'},skill:{name:'Blutpakt',cd:4,desc:'200 % Schaden, heilt um 50 % davon'}},
+};
+const RANKS=[[45,'Grundläufer'],[30,'Ankermeister'],[20,'Tiefengänger'],[12,'Pfadgänger'],[5,'Geselle'],[0,'Novize']];
+const RANG=[
+{n:'Novize',s:'◇',c:'#9a968c'},
+{n:'Geselle',s:'◈',c:'#c98f5c',f:5,un:'Ordensaufträge: Varga gibt dir vor jedem Abstieg einen Auftrag. Erfüllst du ihn, gibt es Seelensplitter.',
+ t:'Brakk liegt im Dreck. Oben am Stein wartet Varga schon. Sie packt deine Hand und presst sie auf den Ankerstein. Es zischt. Als sie loslässt, ist ein Zeichen in deine Narbe gebrannt.',v:'„Geselle. Ab jetzt arbeitest du für mich. Vor jedem Abstieg sag ich dir, was ich von unten brauche.“',o:'Was ich unten finde, bringe ich dem Orden.',l:'Die ersten Gesellen waren Bergleute aus Aschwald. Nach dem Abgrund gesucht hat keiner. Er ging eines Morgens einfach unter ihrer Grube auf.'},
+{n:'Pfadgänger',s:'◆',c:'#d4dde6',f:10,un:'Hilds Meisterarbeit: Hild schmiedet dir jetzt auch legendäre Ausrüstung.',
+ t:'Hild kommt aus der Schmiede, die Hände noch schwarz. Sie legt dir einen Eisenring ums Handgelenk, noch warm vom Amboss.',v:'„An Krag sind schon Bessere gescheitert“, sagt Varga. Hild tippt auf den Ring: „Bring mir Wächterkerne. Dann schmiede ich dir was, von dem sie unten noch lange reden.“',o:'Ich markiere den Weg für die, die nach mir kommen.',l:'Pfadgänger haben früher Seile gespannt und Zeichen in den Fels geritzt. Viele sind noch da. Manche zeigen mit Absicht in die falsche Richtung.'},
+{n:'Tiefengänger',s:'✦',c:'#6fb3ff',f:20,un:'Ordensschreine: Ab Etage 12 stößt du manchmal auf einen alten Schrein, der dich für den Rest des Abstiegs segnet.',
+ t:'Diesmal wartet Varga allein am Stein. Sie hängt dir einen Anhänger aus Grabsilber um.',v:'„Der Knochenkönig trug dasselbe Zeichen wie wir. Er ist zu lange unten geblieben.“ Sie sieht zum Abgrund. „Weiter unten stehen Schreine aus der Zeit, als wir mehr waren. Sie kennen das Zeichen auf deiner Hand.“',o:'Ich gehe tiefer als die anderen und bleibe nicht unten.',l:'Die Schreine stammen aus der zweiten Expedition. Jeder gehört einem Gefallenen. Wer dort betet, hört manchmal einen Namen.'},
+{n:'Ankermeister',s:'✶',c:'#b98bff',f:30,un:'Ankersprung: Du kannst direkt auf Etage 11 einsteigen, mit Stufe 7 und Ausrüstung aus der Tiefe.',
+ t:'Als du zurückkommst, steht das halbe Lager um den Stein. An deiner Rüstung klebt noch Ignaroths Asche. Varga sagt nichts. Varga zieht ihr Messer und ritzt deinen Namen in den Stein, direkt unter die der ersten Expedition.',v:'„Ankermeister. Du darfst springen, an den Seilen vorbei bis in die Krypta. Viele überleben den ersten Sprung nicht.“',o:'Wer neben mir fällt, den hole ich wieder hoch.',l:'Früher durften nur Ankermeister Verschollene zurückholen. Es heißt, der Stein hört auf sie.'},
+{n:'Grundläufer',s:'✷',c:'#ff9d4d',f:50,un:'Vargas Klinge: Varga gibt dir ihr eigenes Schwert. Es liegt in der Waffenkammer.',
+ t:'Im Lager ist es still. Varga sitzt am Feuer, auf den Knien etwas Langes in altem Leder.',v:'„Vor dreißig Jahren war ich auf der zwölften Etage. Mit Kaelen und den anderen. Hochgekommen bin nur ich. Das Schwert hab ich seitdem nicht mehr angefasst.“ Sie hält es dir hin. „Jetzt gehört es dir.“',o:'Ich habe den Grund gesehen und den Rückweg gefunden.',l:'Vor dir hat keiner diesen Rang getragen. Wer es bis zum Grund schaffte, kam nicht zurück. Varga sagt, der Stein hat sie behalten.'}];
+const TRIALB=['Brakk, der Grubenoger','Goblinhäuptling Krag','Der Knochenkönig','Ignaroth, Herr der Glut','Das Namenlose'];
+const rankOf=b=>{let n=RANG[0].n;for(const x of RANG)if(x.f&&b>=x.f)n=x.n;return n};
+const myRank=()=>RANG[meta.rank||0];
+const rankBadge=(i=meta.rank||0)=>`<b class="rbadge" style="color:${RANG[i].c}">${RANG[i].s} ${RANG[i].n}</b>`;
+function rankInit(){if(meta.rank==null){const o=[[45,5],[30,4],[20,3],[12,2],[5,1],[0,0]].find(x=>(meta.best||0)>=x[0]);meta.rank=o[1];saveMeta()}}
+const WHISP=['Wenn du die Hand auf den Stein legst, flüstert er. Heute ist es ein Name, den du nicht kennst.','Der Stein flüstert in der Nacht. Brenn hat sich Wachs in die Ohren gestopft.','Die Adern im Stein pulsieren langsamer als früher. Als würde er nachdenken.','Am Feuer erzählt jemand, der Stein habe deinen Namen gesagt. Zweimal.'];
+const VRANK=['','„Na, Geselle. Hast du deinen Auftrag gelesen?“','„Hild redet nur noch von dir. Bring ihr endlich Kerne, sonst hört sie nicht auf.“','„Wenn du einen Schrein findest, sag einen Namen. Egal welchen.“','„Die Neuen gucken dich an, als wärst du schon tot. Nimm es als Kompliment.“','„Grundläufer. Ich hätte nicht gedacht, dass ich das noch mal zu jemandem sage.“'];
+const CON={
+tief:{t:n=>`Erreiche Etage ${n}`,n:()=>Math.max(4,Math.round(meta.best*.75)),r:n=>10+n*2,ok:c=>P.floor>=c.n},
+kills:{t:n=>`Besiege ${n} Gegner`,n:()=>10+Math.round(meta.best/2),r:n=>8+n,ok:c=>P.kills>=c.n},
+elite:{t:n=>`Besiege ${n} Elites`,n:()=>2+Math.floor(meta.best/15),r:n=>14*n,ok:c=>(P.eliteK||0)>=c.n},
+still:{t:n=>`Erreiche Etage ${n}, ohne am Feuer zu rasten`,n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>12+n*2,ok:c=>P.floor>=c.n&&!P.rests},
+gold:{t:n=>`Trag ${n} Gold auf einmal bei dir`,n:()=>60+meta.best*6,r:n=>15+Math.round(n/12),ok:c=>P.gold>=c.n}};
+function contractTick(){const c=P&&P.contract;if(!c||c.done||P.tut)return;if(CON[c.id].ok(c)){c.done=true;meta.essence+=c.r;saveMeta();sys(`Ordensauftrag erfüllt: ${CON[c.id].t(c.n)}. +${c.r} ✧`)}}
+function roomBquest(){room('Eine Wand, von oben bis unten voller Striche, immer fünf und einer quer durch. Neben jeder Reihe ist ein Name in den Stein gekratzt. Ein paar davon hast du in Brenns Buch gelesen.',()=>[{l:'Die Namen abschreiben',fn:()=>{P.bqFound=true;log('Ganz unten steht noch ein Name, und zwar deiner. Daneben noch kein Strich.','sys');next()}}],'bquest')}
+function roomAltar(){P.altN=(P.altN||0)+1;const noG=!['weapon','armor','helm','gloves','jewel'].some(k=>P[k]&&!P[k].uq&&(P[k].r||0)<3);if((meta.rank||0)>=3&&!P.shrine&&R()<.35){P.shrine=1;return roomSchrein()}const i=noG?0:pick(ALTEV);EVENTS[i]();if(S.screen==='room')S.roomKey='ev'+i}
+function roomSchrein(){try{smp('hum',.4)}catch(e){}room('Ein Schrein aus schwarzem Stein, halb unter Geröll begraben. Auf dem Sockel das Zeichen des Ordens. Als du näher kommst, glimmt das Zeichen auf deiner Hand.',()=>[
+{l:'Segen der Klinge',sub:`+${trainV()*3} Angriff für diesen Abstieg`,fn:()=>{P.bonus.atk+=trainV()*3;log('Der Stein wird warm unter deiner Hand. Deine Waffe fühlt sich plötzlich leichter an.','good');next()}},
+{l:'Segen des Ankers',sub:'Volle LP und +2 Heiltränke',fn:()=>{heal(maxHp());gainPot(2);log('Du atmest durch. Zum ersten Mal seit Stunden tut nichts mehr weh.','good');next()}},
+{l:'Segen der Gefallenen',sub:'+1 Schlüssel und ein Beutel Gold',fn:()=>{P.keys++;const g=goldAmt(4);P.gold+=g;log(`Unter dem Sockel liegt ein Beutel, den jemand hier versteckt hat. +${g} Gold, +1 Schlüssel`,'goldt');next()}}],'schrein')}
+

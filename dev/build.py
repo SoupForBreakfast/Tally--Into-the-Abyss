@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Baut die spielbare Seite aus dev/riss.html.
+"""Baut die spielbare Seite aus dev/riss.html und den Teildateien in dev/css/ und dev/js/.
 
 Aufruf: python3 dev/build.py [Zielordner]          (Standard: _site)
         python3 dev/build.py --itch [Zielordner]   (Standard: _itch, dazu tally-itch.zip)
 
-- index.html: Versionsnummer 2.<Commits> und Datum, PWA-Tags, Service-Worker-Anmeldung
+- index.html: CSS und alle Skripte werden in der Reihenfolge aus dev/riss.html
+  eingesetzt (eine Datei wie früher), dazu Versionsnummer 2.<Commits> und Datum, PWA-Tags, Service-Worker-Anmeldung
 - sw.js: neue Cache-Version, damit Handys die neue Fassung laden
 - kopiert alles, was das Spiel braucht (manifest, icons, img, mus, sfx)
 Bricht ab, wenn eine Ersetzung nicht greift.
@@ -54,6 +55,26 @@ def replace_once(text, old, new, what):
     return text.replace(old, new, 1)
 
 
+def assemble():
+    """dev/riss.html mit eingesetztem CSS und JS als ein Text, so wie das Spiel früher in einer Datei stand."""
+    dev = os.path.join(ROOT, 'dev')
+    s = open(os.path.join(dev, 'riss.html'), encoding='utf-8').read()
+    read = lambda rel: open(os.path.join(ROOT, rel.lstrip('/')), encoding='utf-8').read()
+    s, n = re.subn(r'<link rel="stylesheet" href="(/dev/css/[^"]+)">',
+                   lambda m: '<style>\n' + read(m.group(1)) + '</style>', s)
+    if n < 1:
+        sys.exit('Build abgebrochen: kein CSS-Verweis in dev/riss.html')
+    tags = re.findall(r'<script src="(/dev/js/[^"]+)"></script>', s)
+    block = '\n'.join('<script src="%s"></script>' % t for t in tags)
+    if not tags or block not in s:
+        sys.exit('Build abgebrochen: Skript-Verweise in dev/riss.html fehlen oder stehen nicht direkt untereinander')
+    have = sorted('/dev/js/' + f for f in os.listdir(os.path.join(dev, 'js')) if f.endswith('.js'))
+    if sorted(tags) != have:
+        sys.exit('Build abgebrochen: dev/js/ und die Skript-Liste in dev/riss.html passen nicht zusammen: %s'
+                 % ', '.join(sorted(set(tags) ^ set(have))))
+    return s.replace(block, '<script>\n' + ''.join(read(t) for t in tags) + '</script>', 1)
+
+
 def commit_count():
     if os.environ.get('TALLY_BUILD'):
         return int(os.environ['TALLY_BUILD'])
@@ -68,7 +89,7 @@ def main():
     version = '2.%d' % commit_count()
     stamp = time.strftime('%d.%m.%Y %H:%M')
 
-    s = open(os.path.join(ROOT, 'dev', 'riss.html'), encoding='utf-8').read()
+    s = assemble()
     s = replace_once(s, "const GAMEV='dev',GAMED='',PLAT='web';",
                      "const GAMEV='%s',GAMED='%s',PLAT='%s';" % (version, stamp, 'itch' if ITCH else 'web'), 'Versionszeile')
     if ITCH:
