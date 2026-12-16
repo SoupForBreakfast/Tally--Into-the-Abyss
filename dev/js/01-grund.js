@@ -55,8 +55,12 @@ tief:{t:n=>`Erreiche Etage ${n}`,n:()=>Math.max(4,Math.round(meta.best*.75)),r:n
 kills:{t:n=>`Besiege ${n} Gegner`,n:()=>10+Math.round(meta.best/2),r:n=>8+n,ok:c=>P.kills>=c.n},
 elite:{t:n=>`Besiege ${n} Elites`,n:()=>2+Math.floor(meta.best/15),r:n=>14*n,ok:c=>(P.eliteK||0)>=c.n},
 still:{t:n=>`Erreiche Etage ${n}, ohne am Feuer zu rasten`,n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>12+n*2,ok:c=>P.floor>=c.n&&!P.rests},
-gold:{t:n=>`Trag ${n} Gold auf einmal bei dir`,n:()=>60+meta.best*6,r:n=>15+Math.round(n/12),ok:c=>P.gold>=c.n}};
-function contractTick(){const c=P&&P.contract;if(!c||c.done||P.tut)return;if(CON[c.id].ok(c)){c.done=true;meta.essence+=c.r;saveMeta();sys(`Ordensauftrag erfüllt: ${CON[c.id].t(c.n)}. +${c.r} ✧`)}}
+gold:{t:n=>`Trag ${n} Gold auf einmal bei dir`,n:()=>60+meta.best*6,r:n=>15+Math.round(n/12),ok:c=>P.gold>=c.n},
+durst:{w:1,t:n=>`Erreiche Etage ${n}, ohne einen Heiltrank zu trinken`,n:()=>Math.max(4,Math.round(meta.best*.4)),r:n=>24+n*4,ok:c=>P.floor>=c.n&&!P.potU},
+fremd:{w:1,t:n=>`Erreiche Etage ${n} mit einem anderen Kampfstil als beim letzten Mal`,n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>24+n*4,ok:c=>P.floor>=c.n&&!!c.lc&&P.cls!==c.lc}};
+const CONFL=['tief','still','durst','fremd'];
+function conNew(w){const ks=Object.keys(CON).filter(k=>w?CON[k].w&&(k!=='fremd'||(meta.conCls&&(meta.classes||[]).length>=2)):!CON[k].w),id=pick(ks),n=CON[id].n();return {id,n,r:CON[id].r(n),w:w?1:0}}
+function contractTick(){const c=P&&P.contract;if(!c||c.done||P.tut)return;if(CON[c.id].ok(c)){c.done=true;meta.essence+=c.r;saveMeta();const f=P.inFight;P.inFight=0;sys(`${c.w?'Vargas Wette gewonnen':'Ordensauftrag erfüllt'}: ${CON[c.id].t(c.n)}. +${c.r} ✧`);P.inFight=f;try{P.winB=(P.winB||[]).concat([[`✦ ${c.w?'Vargas Wette gewonnen':'Ordensauftrag erfüllt'}. +${c.r} ✧`,'good']]).slice(-4)}catch(e){}}}
 function roomBquest(){room('Eine Wand, von oben bis unten voller Striche, immer fünf und einer quer durch. Neben jeder Reihe ist ein Name in den Stein gekratzt. Ein paar davon hast du in Brenns Buch gelesen.',()=>[{l:'Die Namen abschreiben',fn:()=>{P.bqFound=true;log('Ganz unten steht noch ein Name, und zwar deiner. Daneben noch kein Strich.','sys');next()}}],'bquest')}
 function roomAltar(){P.altN=(P.altN||0)+1;const noG=!['weapon','armor','helm','gloves','jewel'].some(k=>P[k]&&!P[k].uq&&(P[k].r||0)<3);if((meta.rank||0)>=3&&!P.shrine&&R()<.35){P.shrine=1;return roomSchrein()}const i=noG?0:pick(ALTEV);EVENTS[i]();if(S.screen==='room')S.roomKey='ev'+i}
 function roomSchrein(){try{smp('hum',.4)}catch(e){}room('Ein Schrein aus schwarzem Stein, halb unter Geröll begraben. Auf dem Sockel das Zeichen des Ordens. Als du näher kommst, glimmt das Zeichen auf deiner Hand.',()=>[
