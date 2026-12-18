@@ -255,7 +255,7 @@ const RB={5:['Brenn','Brakk hat dich also auch erwischt. Er hat den Schacht gegr
 15:['Varga','Morvane hat mich früher zusammengeflickt. Jetzt flickt sie dich auseinander.\nSie hält länger durch als du. Nimm Tränke mit, und spar sie dir für sie auf.'],
 20:['Hild','Der Knochenkönig? Gegen den brauchst du Eisen, nicht Leder. Komm in die Schmiede, bevor du wieder runtergehst.'],
 25:['Nell','Du riechst noch nach Asche. Gegen Feuer helfen meine Kräuter nicht. Aber ein voller Bauch und volle LP schon.'],
-30:['Hild','Ignar war mein Meister. Wenn er dich geschlagen hat, dann mit Griffen, die er mir beigebracht hat.\nEr schlägt hart, aber er schlägt langsam. Halt durch, bis er ausholt, und dann weich aus.'],
+30:['Hild','Das da unten ist mein Vater.\nEr schlägt hart, aber er schlägt langsam. Halt durch, bis er ausholt, und dann weich aus.'],
 35:['Varga','Skadi war schneller als wir alle. Sie wird nicht müde, du schon. Mach es kurz.'],
 40:['Brenn','Hrimfang.\nIch will morgen keinen Strich neben dir finden.'],
 45:['Varga','Der Hüter lässt niemanden auf den Grund. So weit bin ich nie gekommen. Du schon. Das ist der Unterschied zwischen uns.'],
@@ -265,7 +265,7 @@ const RB={5:['Brenn','Brakk hat dich also auch erwischt. Er hat den Schacht gegr
 65:['Hild','Ein König ohne Namen? Dann schlag ihm die Krone runter. Ohne die weiß er gar nichts mehr.'],
 70:['Varga','Ysolde hat dich also auf ihrer Karte. Glaub nicht, was sie zeichnet. Sie zeichnet nur, was sie will.'],
 75:['Nell','Licht, das trinkt. Nimm Tränke mit, mehr als du denkst.'],
-80:['Brenn','Aldo hat immer gesagt, im Dunkeln sieht man nur, was man mitbringt.\nBring mehr mit.'],
+80:['Torvik','Aldo hat immer gesagt, im Dunkeln sieht man nur, was man mitbringt.\nBring mehr mit.'],
 85:['Varga','Der Erste Anker. Er hat uns alle gebunden. Du bist so nah dran wie keiner vor dir.'],
 90:['Varga','Du hast mich gesehen, da unten. Ich weiß es. Ich hab es gespürt, in dem Arm, den ich nicht mehr hab.\nSchlag fester zu als ich. Ich war nie besonders gut im Verlieren.']};
 const RAMB=[['Hild','Mein Vater hat immer gesagt, gutes Eisen findet heim. Bewiesen hat er es nie.'],['Varga','Woher das Licht kommt? Von jemandem, der älter ist als ich. Mehr sag ich nicht.'],['Varga','Der Stein hat dich zurückgeholt. Er holt jeden zurück, irgendwann nicht mehr.\nDiesmal schon.'],['Brenn','Haken, kein Strich. Mehr will ich gar nicht.'],['Nell','Setz dich ans Feuer. Wer zittert, steigt nicht gut.'],['Hild','Zeig her, was du anhattest. Hm. Da geht mehr.'],['Varga','Jeder Abstieg bringt dir was bei, auch der schlechte. Vor allem der.'],['Brenn','Ich hab dir einen Platz am Feuer freigehalten. Der von gestern ist leer geblieben.']];

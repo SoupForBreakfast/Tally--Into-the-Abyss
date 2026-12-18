@@ -1,4 +1,5 @@
 /* ---------- Start ---------- */
+(function(){try{if(meta.gbInit==null){meta.gbPend=(meta.gwin||[]).filter(f=>GB[f]);meta.gbInit=1;saveMeta()}}catch(e){}})();
 (function(){try{if(!meta.memGot){meta.memGot=(meta.gwin||[]).slice();saveMeta()}}catch(e){}})();
 (function(){try{const fx=it=>{if(it&&it.name&&it.name.includes('Hrimfangs Schuppe'))it.name=it.name.replace('Hrimfangs Schuppe','Hrimfangs Eismantel');if(it&&it.memento&&(it.r||0)<3){it.r=3;for(const k of ['atk','def','hp'])if(it[k])it[k]=Math.round(it[k]*1.3)}};(meta.armory||[]).forEach(fx);if(P){(P.bag||[]).forEach(fx);Object.values(SK).forEach(k=>fx(P[k]))}}catch(e){}
 try{meta.mastX=meta.mastX||{};const mv=it=>{if(!it||!it.memento)return it;const f=memF(it);if(f&&it.mx)meta.mastX[f]=Math.max(meta.mastX[f]||0,it.mx);const M=GLORE[f]&&GLORE[f].m;if(!M||(it.slot===M.slot&&(!M.type||it.type===M.type)))return it;const n=memento(f);for(let i=0;i<Math.min(10,it.mg||0);i++)for(const k of ['atk','def','hp','crit'])if(n[k])n[k]=Math.round(n[k]*1.06+(k==='crit'?0:1));for(const k of ['mg','mx','aid','lock','src'])if(it[k]!=null)n[k]=it[k];return n};
