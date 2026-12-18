@@ -7,7 +7,7 @@ const inA=(...a)=>()=>a.includes(aIdx());
 const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
 
 /* Tropfende Höhlen */
-addEv(inA(0),()=>room('Unter einer Felsspalte steht ein Eimer, randvoll mit Tropfwasser. Daneben klemmt ein Zettel: „Nicht trinken! Brenn.“',()=>[
+addEv(inA(0),()=>room('Unter einer Felsspalte steht ein Eimer, randvoll mit Tropfwasser. Daneben klemmt ein Zettel: „Nicht trinken!“',()=>[
  {l:'Trotzdem trinken',fn:()=>{if(R()<.4){P.bonus.hp+=8;P.hp+=8;sys('Das Wasser schmeckt nach Eisen und Stein. Danach fühlst du dich zäher: +8 max. LP.')}else{P.poison=3;log('Es schmeckt nach Eisen. Dann krampft dein Magen. Du bist vergiftet.','bad')}next()}},
  {l:'Eimer auskippen',fn:()=>{if(R()<.5){P.keys++;log('Am Boden des Eimers liegt ein Schlüssel. Jemand wollte ihn verstecken. +1 Schlüssel','goldt')}else log('Nur Schlamm. Und der Zettel ist jetzt nass.','dim');next()}},
  {l:'Weitergehen',fn:next}]),'e19');
@@ -84,11 +84,11 @@ const EV_MOTT=EVENTS.length;addEv(()=>P.floor>=6&&P.floor<=35&&!P.mottX&&!npcM('
    {id:'hoch',l:'„Warum gehst du nicht hoch?“',a:'„Jedes Mal, wenn ich oben aufwache, ist der Stein größer. Irgendwann hab ich aufgehört, mir das anzusehen.“'},
    {id:'unten',l:'„Was ist weiter unten?“',a:'„Kommt drauf an, wie tief. Bis zum Eis kann man’s aushalten. Danach hört man Sachen, die man nicht hören will.“'},
    {id:'orden',n:2,l:'„Was hast du im Orden gemacht?“',a:'„Karten gezeichnet. Die ersten vierzig Etagen.“ Er spuckt ins Feuer. „Stimmt keine mehr. Der Abgrund räumt um, wenn keiner hinsieht.“'},
-   {id:'narbe',n:2,l:'„Warum ist deine Narbe so schwarz?“',a:'„Schwarz heißt, er hat mich fast. Noch zweimal oben aufwachen, dann wach ich nicht mehr oben auf. Darum bleib ich hier.“'},
+   {id:'narbe',n:2,l:'„Warum ist deine Narbe so schwarz?“',a:'„Schwarz heißt, er hat mich fast. Noch zweimal oben aufwachen, dann wach ich nicht mehr auf. Darum bleib ich hier.“'},
    {id:'ratten',n:2,l:'„Woher kommen hier unten die Ratten?“',a:'„Von oben. Fallen durch die Spalten.“ Er sieht dich an. „Wie du.“'},
    {id:'varga',n:3,l:'„Kennst du Varga?“',a:'Er lacht kurz und ohne Freude. „Sag ihr, die Karte von Etage neun hat sie mir nie zurückgegeben.“'},
-   {id:'pell',n:3,l:'„Hast du hier unten jemanden verloren?“',mood:1,a:'Er dreht die Ratte viel zu lange. „Einen Jungen. Pell. Er hat mir den Trank gegeben, den ich ihm hätte geben sollen.“'},
-   {id:'eis',n:3,l:'„Was hört man unter dem Eis?“',a:'„Einen, der zählt. Ganz langsam. Wenn er bei dir ankommt, bist du dran.“'},
+   {id:'pell',n:3,l:'„Hast du hier unten jemanden verloren?“',mood:1,a:'Er dreht die Ratte viel zu lange. „Einen Jungen. Pell. Er hat mir den Trank gegeben, den er gebraucht hätte.“'},
+   {id:'eis',n:3,l:'„Was hört man unter dem Eis?“',a:'„Einen, der zählt. Ganz langsam. Wenn er bei dir ankommt, ist es vorbei.“'},
    {id:'tot',n:5,l:'„Warum lebst du eigentlich noch?“',a:'„Weil ich nicht kämpfe. Wer nicht kämpft, ist dem Abgrund zu langweilig.“'},
    {id:'sonne',n:5,l:'„Willst du nie wieder die Sonne sehen?“',mood:1,a:'Er sieht nach oben, in die Dunkelheit. „Erzähl mir, wie sie aussieht. Aber kurz.“'}]),
   {l:'„Was suchst du hier unten eigentlich?“',c:()=>m.n>=3&&(m.mood||0)>=1&&!m.ask,fn:()=>{m.ask='badge';saveMeta()},a:'Er schweigt lange. „Mein Abzeichen. Hab’s einem gelassen, der stärker war als ich. Irgendwo zwischen Etage 21 und 35 trägt er es jetzt am Gürtel.“ Er stochert im Feuer. „Bring’s mir. Dann reden wir.“'},
@@ -112,10 +112,10 @@ const EV_SAM=EVENTS.length;addEv(()=>P.floor>=21&&P.floor<=45&&!P.samX,()=>{cons
   ...npcQ(m,[
    {id:'was',l:'„Was zählst du?“',a:'„Die, die nicht wiederkommen. Der Stein holt nicht jeden zurück. Das sagt euch oben nur keiner.“'},
    {id:'woher',l:'„Woher kennst du die Namen?“',a:'„Sie sagen sie mir. Nicht laut.“ Sie tippt sich an die Schläfe. „Hier unten ist nichts ganz tot.“'},
-   {id:'brenn',c:()=>(meta.runs||0)>=10,l:'„Brenn zählt auch. Oben im Buch.“',a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Frag ihn mal, ob seine Zahl zu der Höhe vom Stein passt.“'},
-   {id:'meiner',n:2,l:'„Steht mein Name schon da?“',a:'Sie fährt mit dem Finger die Wand entlang und hält an einer leeren Stelle. „Noch nicht. Ich lass dir Platz.“'},
+   {id:'brenn',c:()=>(meta.runs||0)>=10,l:'„Brenn zählt auch. Oben im Buch.“',a:'Sie hält inne. „Brenn zählt Striche. Ich zähle Namen. Und unten zählt einer, der beides verwechselt.“'},
+   {id:'meiner',n:2,l:'„Steht mein Name schon da?“',a:'Sie hält an einer leeren Stelle. „Noch nicht. Ich lass dir Platz.“'},
    {id:'viele',n:2,l:'„Wie viele sind es?“',a:'„Mehr, als oben im Lager leben. Weniger, als noch kommen.“'},
-   {id:'erste',n:3,l:'„Wer war der erste Name?“',a:'„Ein Mädchen. Ilse.“ Sie zeigt ganz nach oben, wo der Stein schwarz ist. „Weil ich ihren nicht vergessen konnte, hab ich mit dem Rest angefangen.“'},
+   {id:'erste',n:3,l:'„Wer war der erste Name?“',a:'„Ein Mädchen. Ilse.“ Sie zeigt ganz nach oben. „Weil ich ihren nicht vergessen konnte, hab ich mit dem Rest angefangen.“'},
    {id:'tw',n:3,l:'„Zählst du auch die Torwächter?“',a:'„Die zählen sich selbst. Sie wissen nur nicht mehr, wie man aufhört.“'},
    {id:'voll',n:5,l:'„Was machst du, wenn die Wand voll ist?“',a:'„Dann such ich mir eine neue. Wände hat der Abgrund genug.“'}]),
   {l:'Ihr deinen Namen nennen',sub:'Für ihre Liste',c:()=>!m.named,fn:()=>{m.named=1;m.mood=(m.mood||0)+1;saveMeta();P.ess+=8;sys('Sie ritzt ihn klein in eine Ecke, abseits der anderen. „Für später.“ Dir wird warm in der Narbe. +8 Seelensplitter')},a:'„So. Jetzt weiß ich, nach wem ich suchen muss.“'},
@@ -258,7 +258,7 @@ const RB={5:['Brenn','Brakk hat dich also auch erwischt. Er hat den Schacht gegr
 30:['Hild','Das da unten ist mein Vater.\nEr schlägt hart, aber er schlägt langsam. Halt durch, bis er ausholt, und dann weich aus.'],
 35:['Varga','Skadi war schneller als wir alle. Sie wird nicht müde, du schon. Mach es kurz.'],
 40:['Brenn','Hrimfang.\nIch will morgen keinen Strich neben dir finden.'],
-45:['Varga','Der Hüter lässt niemanden auf den Grund. So weit bin ich nie gekommen. Du schon. Das ist der Unterschied zwischen uns.'],
+45:['Varga','Weiter als bis zum Hüter bin ich nie gekommen. Du schon.'],
 50:['Varga','Du warst beim Namenlosen. Ich seh es an deinen Augen.\nRuh dich aus. Morgen nochmal.'],
 55:['Nell','Die Weberin hebt alles auf, was fällt. Dich auch. Lass dich nicht einspinnen, schneid dich frei, sobald es zieht.'],
 60:['Brenn','Orm. Ich hab seinen Namen nie durchgestrichen.\nSeine Knoten halten fest, aber sie halten nicht ewig. Gib nicht auf, solange er knotet.'],
@@ -267,7 +267,7 @@ const RB={5:['Brenn','Brakk hat dich also auch erwischt. Er hat den Schacht gegr
 75:['Nell','Licht, das trinkt. Nimm Tränke mit, mehr als du denkst.'],
 80:['Torvik','Aldo hat immer gesagt, im Dunkeln sieht man nur, was man mitbringt.\nBring mehr mit.'],
 85:['Varga','Der Erste Anker. Er hat uns alle gebunden. Du bist so nah dran wie keiner vor dir.'],
-90:['Varga','Du hast mich gesehen, da unten. Ich weiß es. Ich hab es gespürt, in dem Arm, den ich nicht mehr hab.\nSchlag fester zu als ich. Ich war nie besonders gut im Verlieren.']};
+90:['Varga','Du hast mich gesehen, da unten. Ich hab es gespürt, in dem Arm, den ich nicht mehr hab.\nSchlag fester zu als ich. Ich war nie besonders gut im Verlieren.']};
 const RAMB=[['Hild','Mein Vater hat immer gesagt, gutes Eisen findet heim. Bewiesen hat er es nie.'],['Varga','Woher das Licht kommt? Von jemandem, der älter ist als ich. Mehr sag ich nicht.'],['Varga','Der Stein hat dich zurückgeholt. Er holt jeden zurück, irgendwann nicht mehr.\nDiesmal schon.'],['Brenn','Haken, kein Strich. Mehr will ich gar nicht.'],['Nell','Setz dich ans Feuer. Wer zittert, steigt nicht gut.'],['Hild','Zeig her, was du anhattest. Hm. Da geht mehr.'],['Varga','Jeder Abstieg bringt dir was bei, auch der schlechte. Vor allem der.'],['Brenn','Ich hab dir einen Platz am Feuer freigehalten. Der von gestern ist leer geblieben.']];
 function campReact(retreat,gh){if(!P||P.tut)return;const sd=meta.said=meta.said||[],once=k=>sd.includes(k)?false:(sd.push(k),true),f=P.floor,st=P.startBest||0;let r=null;
  if(P.esc||P.b50)r=null;
