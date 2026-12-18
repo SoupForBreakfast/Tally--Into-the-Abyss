@@ -121,7 +121,7 @@ body.fsst .top,body.fsst #stats,body.fsst .loghead,body.fsst #mini,body.fsst #lo
 .art.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .art.img .vcrack{mix-blend-mode:screen;transform-origin:50% 45%;pointer-events:none;filter:brightness(2.4) saturate(1.8) drop-shadow(0 0 5px #9a66ff);animation:kb 30s ease-in-out infinite alternate,vcr 2.4s ease-in-out infinite alternate}
 .art.img .vcrack.vb{filter:blur(6px) brightness(3) saturate(2);opacity:.7}
-@keyframes vcr{from{opacity:.6}to{opacity:1}}
+@keyframes vcr{from{opacity:calc(var(--vc,1)*.6)}to{opacity:var(--vc,1)}}
 .art.img .base{animation:kb 30s ease-in-out infinite alternate;transform-origin:50% 45%}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
 .art.img .hl{mix-blend-mode:screen;transform-origin:50% 45%;pointer-events:none}
