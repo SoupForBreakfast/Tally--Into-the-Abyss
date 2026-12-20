@@ -49,12 +49,12 @@ addEv(inA(4),()=>room('In einer schwarzen Pfütze siehst du dein Spiegelbild. Es
  {l:'Weitergehen',fn:next}]),'e28');
 /* Rätseltür: zufälliges Rätsel, drei Hebel in der richtigen Reihenfolge */
 const RIDDLES=[
- {s:['Sonne','Mond','Berge'],t:'Zuerst, wer gibt. Dann, wer nur weitergibt. Zuletzt, wer nichts gibt und nichts nimmt.',o:[0,1,2]},
- {s:['Sonne','Mond','Berge'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer gar keins hat, endet.',o:[1,0,2]},
- {s:['Sonne','Mond','Berge'],t:'Zuerst, was über dir liegt, seit du abgestiegen bist. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
- {s:['Sonne','Mond','Berge'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
- {s:['Sonne','Mond','Berge'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer sich vor keinem der beiden verneigt.',o:[0,2,1]},
- {s:['Sonne','Mond','Berge'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer nie stirbt, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
+ {s:['Sonne','Mond','Baum'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nimmt und daraus wächst.',o:[0,1,2]},
+ {s:['Sonne','Mond','Baum'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer gar keins hat, endet.',o:[1,0,2]},
+ {s:['Sonne','Mond','Baum'],t:'Zuerst, was zugleich nach oben und nach unten wächst. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
+ {s:['Sonne','Mond','Baum'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
+ {s:['Sonne','Mond','Baum'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenwächst.',o:[0,2,1]},
+ {s:['Sonne','Mond','Baum'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter kahl wird und doch stehen bleibt, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
  /* Gebietsrätsel: a = Gebiet (0 Höhlen … 4 Leere), Zeichen bewusst nicht in Lösungsreihenfolge */
  {a:0,s:['Kreide','Beutel','Seil'],t:'Zuerst, was dich hält. Dann, was dich zählt. Zuletzt, was du unten zurücklässt.',o:[2,0,1]},
  {a:1,s:['Sarg','Glocke','Kerze'],t:'Erst, was den Toten ruft. Dann, was bei ihm wacht. Zuletzt, was ihn behält.',o:[1,2,0]},
