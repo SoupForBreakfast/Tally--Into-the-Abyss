@@ -10,7 +10,7 @@ function winImp(t,c){if(!['goldt','good','mat','','dim'].includes(c||''))return 
 function cbImp(t,c){if(c==='warn')return !/verankert sich/.test(t);if(c==='bad')return !/trifft dich|gewaltigen Schlag|Du bist vergiftet|Du fängst Feuer|Rudel beißt|leidet unter|^Gift: −|^Du brennst: −|^Blutzoll: −|Flucht misslungen/.test(t);if(c==='good'||c==='crit'||c==='dim')return /aus dem Gebet|Laterne erlischt|Das Eis zischt|vom Eismantel|aus dem eigenen Netz|doppelt so viel|mitten im Steinschlag|Sense fährt ins Leere|kauerst unter dem Felsvorsprung|atmet dein Feuer ein/.test(t);return false}
 const KNOW={ign:{on:e=>fireH(e),l:'Feuer heilt ihn'},hst:{on:e=>e.sig===75,l:'Krits heilen ihn'},krypta:{on:e=>noBlood(e),l:'blutet nicht',g:1},frost:{on:e=>frostE(e),l:'Feuer doppelt',g:2},web:{on:e=>webE(e),l:'giftfest'},webs:{on:e=>webE(e),l:'Betäubung doppelt',g:2},void:{on:e=>voidE(e),l:'schluckt jeden 3. Krit'}};
 const elSet=(i,x)=>new Set([...(((typeof AREAS!=='undefined'&&AREAS[i])||{}).mobs||[]),...x]);
-let EL_C=null;function elC(){if(!EL_C)EL_C={k:elSet(1,['Der Knochenkönig','Morvane, die Grabhüterin']),f:elSet(3,['Skadi, die Eiswächterin','Hrimfang der Ewige']),w:elSet(5,['Die Weberin des Grundes'])};return EL_C}
+let EL_C=null;function elC(){if(!EL_C)EL_C={k:elSet(1,['Der Knochenkönig','Morvane, die Grabhüterin']),f:elSet(3,['Skadi, die Eiswächterin','Hrimfang der Ewige','Kaldra, die unter dem Eis lag']),w:elSet(5,['Die Weberin des Grundes'])};return EL_C}
 const elB=e=>e&&(e.base||e.name||'');
 function noBlood(e){try{return !!e&&elC().k.has(elB(e))}catch(x){return false}}
 function frostE(e){try{return !!e&&elC().f.has(elB(e))}catch(x){return false}}

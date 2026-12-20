@@ -51,7 +51,7 @@ function mapOn(nf){return!!P&&!P.tut&&!(P.side>0)&&nf>=1&&nf%5!==0}
 function mapSec(nf){return nf-((nf-1)%5)}
 function mapGen(s){const rows=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);let hd=0,rs=0,ts=0,al=0;
  const lern=!P.daily&&!P.probe&&s<10&&!(meta.gwin||[]).includes(10),lr=r=>lern&&(r===0||r===2);
- const npc=s===6&&!P.mottD&&!P.mottX&&!npcM('mott').fate?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?(lern?pick([1,3]):ri(0,3)):-1;
+ const npc=s===6&&!P.mottD&&!P.mottX&&mottTile()?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?(lern?pick([1,3]):ri(0,3)):-1;
  for(let r=0;r<4;r++){const f=s+r,n=r===0||r===3?2:(R()<.55?3:2),row=[];
   for(let i=0;i<n;i++){const w=[['kampf',50],['ungewiss',32],['rast',f<3||rs?0:9],['haendler',f<3||hd||f>40?0:f<10?9:f<30?7:4],['tresorTuer',(P.keys||0)>0&&!ts?Math.min(16,6+4*P.keys):0],['altar',f>=4&&!al&&!lr(r)?(f>50?8:5):0]].filter(x=>x[1]>0);
    let t=(s===1&&r===0)||lr(r)?'kampf':wpick(w);
