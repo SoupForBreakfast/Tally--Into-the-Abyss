@@ -17,15 +17,15 @@ Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren.
 - Kryptamusik: „Radakan – Old Crypt“ von ceninan, CC-BY-SA 3.0 (gekürzt) – https://opengameart.org/content/radakan-old-crypt
 - Glutschlund-Wechseltrack: „Shrine to the Smoldering Volcano“ von Mega Pixel Music Lab, CC-BY 3.0 – https://opengameart.org/content/shrine-to-the-smoldering-volcano
 - Abgrund-Musik: „Endless Void“ von Tsorthan Grove, CC0 – https://opengameart.org/content/endless-void
-- Glutschlund-Musik: „Welcome to Com-Mecha“ von Matthew Pablo – www.matthewpablo.com
+- Glutschlund-Musik: „Welcome to Com-Mecha“ von Matthew Pablo – www.matthewpablo.com – CC-BY 3.0 (laut OpenGameArt-Seite „Theme of Com-Mecha“, https://opengameart.org/node/12973)
 - Gebietsboss-Musik: „Set Fire to Reality“ von ColdOneK – OpenGameArt – CC-BY 4.0
 - Finale: „Boss Battle #2 [Symphonic Metal]“ von nene, CC0 – https://opengameart.org/content/boss-battle-2-symphonic-metal
 - Bossmusik am Kapitelende: „Final Confrontation“ von tcarisland, CC-BY 4.0 – https://opengameart.org/content/final-confrontation (Lautstärke angeglichen, ins MP3-Format umgewandelt)
 - Kopfgeld-Musik: „Clocktower Clockwise Clockwork Time Passing Loop“ von KiluaBoy, CC0 – https://opengameart.org/content/clocktower-clockwise-clockwork-time-passing-loop (ins MP3-Format umgewandelt)
 - Sieg-Chor: „Choir Positive Feedback 1“ von souljahdeshiva, CC-BY-SA 3.0 (auch GPL 2.0/3.0) – gekürzt und ausgeblendet; die bearbeitete Datei sfx/victory.mp3 steht ebenfalls unter CC-BY-SA 3.0
-- Story-Musik (Varga/Brenn): „Village In Despair“ von Tsorthan Grove, CC-BY 4.0 – https://opengameart.org/content/village-in-despair
+- Story-Musik (Varga/Brenn): „Village In Despair“ von Tsorthan Grove, CC0 (laut OpenGameArt) – https://opengameart.org/content/village-in-despair
 - Abgrund-Wechseltrack: „Upside Down Grin (freaky Ambient)“ von Brandon Morris – https://opengameart.org/content/upside-down-grin-freaky-ambient
-- Frostgruft-Musik: „Cold Sanctuary“ – Composed by Jonathan Shaw (www.jshaw.co.uk)
+- Frostgruft-Musik: „Cold Sanctuary“ (RPG Orchestral Essentials) – Composed by Jonathan Shaw / InspectorJ (www.jshaw.co.uk), CC-BY 3.0 – https://opengameart.org/node/100742
 - Todesmusik: „The End (Death Screen mix)“ von Metaruka, Remix von Avgvst – https://opengameart.org/node/10665 – Original „Game-Game“-OST von Metaruka (https://opengameart.org/content/game-game), CC-BY-SA 3.0 (unverändert übernommen)
 - Stufenaufstieg: „Picked Coin Echo“ von NenadSimic, CC-BY 3.0 (OpenGameArt)
 - Schritte: „Different Steps“ von kddekadenz (OpenGameArt), CC0
@@ -36,6 +36,7 @@ Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren.
 - Ferne Monster: „Monster snarls“ von Darsycho – https://opengameart.org/content/monster-snarls (zerschnitten, mit Hall/Echo und Tiefpass bearbeitet)
 - Geräusche: „RPG Sound Pack“ von artisticdude – [OpenGameArt](https://opengameart.org/content/rpg-sound-pack) – CC0. Ins MP3-Format umgewandelt und am Anfang gekürzt.
 - Monsterlaute (CC0): „Monster Snarls“ und „Big Scary Troll Sounds“ von darsycho, „Monster Sound Pack Volume 2“ von ogrebane, „Silent Beast Growls“ von pauliuw – opengameart.org
+- Ansage-Geräusche im Kampf (alle CC0, ins MP3-Format umgewandelt, gekürzt, Lautstärke angeglichen): schwerer Schlag „Punch“ von qubodup (https://opengameart.org/content/punch) und Schild-Treffer „10 Impact/Shield Blocks“ und „20 Sword Sound Effects“ von StarNinjas; Feueratem „Fire Staff Sound Effects“ von LEGIT Audio (https://opengameart.org/content/fire-staff-sound-effects); Eis „Freeze Spell“ von artisticdude und „Ice spells“ von bart; Saugen „Energy Drain“ und „8 wet squish, slurp impacts“ von qubodup; Kriegsschrei „orc voice“ von Tim Rockk (https://opengameart.org/content/orc-voice); Spiegel „Glass Break“ von TinyWorlds und „Ice breaking/shattering“ von IgnasD
 - Rangaufstieg: „Fanfare“ von Wolfgang_, CC-BY 3.0 – https://opengameart.org/content/fanfare-0
 
 ## Datenschutz: Laufberichte (Testphase)
