@@ -15,7 +15,7 @@ try{const shop=P&&S.screen==='room'&&S.roomKey==='haendler';document.body.classL
 if(S.screen!==S._lastScr){const top=['forge','beast','guild','bounty','quests','chronik','settings','save','ranks','hub','inv','scar','rite'];if(top.includes(S.screen)&&S._lastScr!==undefined)try{window.scrollTo({top:0,behavior:'auto'})}catch(e){}S._lastScr=S.screen}
 if(P&&P.contract&&!P.tut&&S.screen==='doors'){const c=P.contract;$('#scene').insertAdjacentHTML('beforeend',`<div class="srow small contract">${c.done?'✓':'◆'} ${c.w?'Wette':'Auftrag'}: ${CON[c.id].t(c.n)} <span class="c-ess">${c.r} ✧</span></div>`)}
 const th=tutHint();if(th)$('#scene').innerHTML=th+$('#scene').innerHTML;
-let ah='';try{ah=artFor()}catch(e){}if(ah){const hit=S.screen==='combat'&&E&&S.lastE===E&&E.hp<S.lastEhp;if(hit)ah=ah.replace('class="art','class="art hitfx ');$('#scene').innerHTML=ah+$('#scene').innerHTML}
+let ah='';try{ah=artFor()}catch(e){}if(ah){const hit=S.screen==='combat'&&E&&S.lastE===E&&E.hp<S.lastEhp;if(hit)ah=ah.replace('class="art','class="art hitfx ');try{ah=artOv(ah)}catch(e){}$('#scene').innerHTML=ah+$('#scene').innerHTML}
 S.lastE=E;S.lastEhp=E?E.hp:null;if(S.screen==='doors')try{npathUp()}catch(e){}
 {const st=$('#stage');if(st&&st.classList&&st.classList.remove){const hurt=P&&S.lastPhp!=null&&P.hp<S.lastPhp&&S.screen==='combat';st.classList.remove('hurtfx');if(hurt){void st.offsetWidth;st.classList.add('hurtfx')}}S.lastPhp=P?P.hp:null}
 try{audioScene()}catch(e){}

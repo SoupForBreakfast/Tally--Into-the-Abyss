@@ -134,12 +134,12 @@ SCR.koop=function(){const cn=K.st==='ok';
 function koopHubBtn(g){btn(g,K.on?(K.st==='ok'?`👥 Gemeinsam hinab · mit ${koopPN()}`:'👥 Gemeinsam hinab · wartet …'):'👥 Gemeinsam hinab',()=>{S.screen='koop'},{sub:K.on&&K.st==='ok'?'Verbunden · deine nächste Klassenwahl startet den gemeinsamen Abstieg':'Zu zweit absteigen, jeder auf seinem Gerät',cls:K.st==='ok'?'rar2':''})}
 CAMPSC.push('koop');
 /* Lauf-Start und -Ende */
-const _kStart=startRun;startRun=function(id){const r=_kStart(id);try{if(K.on&&P&&!P.tut&&!HC){P.koop=K.code;K.node=null;K.down=false;K.gate=0;K.myGate=0;K.pGate=0;K.maps={};K.pp=null;if(P.rl)P.rl.push('Koop: ja');koopStatus(true)}}catch(e){}return r};
+const _kStart=startRun;startRun=function(id){const r=_kStart(id);try{if(K.on&&K.st==='ok'&&koopConn()&&P&&!P.tut&&!HC){P.koop=K.code;K.node=null;K.down=false;K.gate=0;K.myGate=0;K.pGate=0;K.maps={};K.pp=null;if(P.rl)P.rl.push('Koop: ja');koopStatus(true)}}catch(e){}return r};
 const _kEnd=endRun;endRun=function(retreat){try{if(K.on){K.down=false;K.node=null;setTimeout(()=>koopStatus(true),50)}}catch(e){}return _kEnd(retreat)};
 /* Anzeige: Partnerleiste, Marker auf der Karte, Aufheben-Knöpfe */
 const _kRender=render;render=function(){_kRender();try{koopAfter()}catch(e){}};
 function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc=$('#scene');if(!sc)return;const p=K.p;
- let h;if(!p||K.st!=='ok')h='<span class="ko">Partner nicht verbunden</span>';else if(koopAlone())h=`<b>${koopPN()}</b> <span class="ko">· ${p.run?'Verbindung weg':'im Lager'}</span>`;else h=`<b>${koopPN()}</b> · ${esc(p.cls||'')} · Etage ${p.f} · ${p.down?'<span class="kd">gefallen</span>':`${p.hp}/${p.max} LP`}${p.en&&p.node!==K.node?` · kämpft: ${esc(p.en)}${p.eh!=null?` (${Math.round(p.eh*100)} %)`:''}`:''}`;
+ let h;if(!p||K.st!=='ok')h='';else if(koopAlone())h=`<b>${koopPN()}</b> <span class="ko">· ${p.run?'Verbindung weg':'im Lager'}</span>`;else h=`<b>${koopPN()}</b> · ${esc(p.cls||'')} · Etage ${p.f} · ${p.down?'<span class="kd">gefallen</span>':`${p.hp}/${p.max} LP`}${p.en&&p.node!==K.node?` · kämpft: ${esc(p.en)}${p.eh!=null?` (${Math.round(p.eh*100)} %)`:''}`:''}`;
  let x='';const rnd=S.screen==='combat'&&koopRound();
  if(rnd){const t=koopTgt(K.rd),pc=K.pPick&&K.pPick.ex?(K.role==='h'?'g':'h'):null,tt=pc||t;x+=`<div class="kvl">${K.pPick?`✓ ${koopPN()} hat gewählt`:`${koopPN()} wählt noch …`} · Der nächste Schlag gilt <b>${tt===K.role?'dir':koopPN()}</b>${pc?' (zieht ihn auf sich)':''}</div>`}
  const grp=S.screen==='doors'&&P.map&&koopGroup(),M=P.map,r0=M?P.floor+1-M.s:-1;
@@ -150,7 +150,7 @@ function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc
   else t='Ihr geht als Gruppe. Tippt beide auf dasselbe Ziel.';
   if(r0===2)t+=' ⑂ Gabelung: Wählt ihr verschiedene Ziele, trennt ihr euch für eine Etage.';x+=`<div class="kvl">${t}</div>`}
  if(p&&!koopAlone()&&['doors','kgate','room','loot'].includes(S.screen))x+=`<div>${KQM.map((q,i)=>`<span class="kq" data-q="${i}">${q}</span>`).join('')}</div>`;
- sc.insertAdjacentHTML('afterbegin',`<div class="kchip">👥 ${h}${x}</div>`);
+ if(h||x)sc.insertAdjacentHTML('afterbegin',`<div class="kchip">${h?'👥 '+h:''}${x}</div>`);
  sc.querySelectorAll('.kq').forEach(el=>el.onclick=()=>{const i=+el.dataset.q;koopSend({t:'q',x:i});log(`Du: „${KQM[i]}“`,'dim');el.style.opacity=.4});
  if(S.screen==='doors'&&M){const mark=(pos,cl,t)=>{const n=sc.querySelector(`.gmn[data-r="${pos.r}"][data-i="${pos.i}"]`);if(n)n.insertAdjacentHTML('beforeend',`<i class="ktok ${cl}">${t}</i>`)};
   if(grp){if(K.vote&&K.vote.s===M.s)mark(K.vote,'me',esc((K.name||'?')[0]));const pv=koopPV();if(pv)mark(pv,'',esc((p.nm||'?')[0]))}

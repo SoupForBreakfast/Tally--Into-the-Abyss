@@ -246,3 +246,20 @@ body.nolog #loghead,body.nolog #log{display:none}
 .wch{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}.wch div{border:1px solid var(--line);border-radius:6px;text-align:center;padding:5px 2px;cursor:pointer;font-size:1rem}.wch div small{display:block;font-size:.68rem;color:var(--dim)}.wch div.nw{border-color:#d9a84a}.wch div.off{opacity:.35;cursor:default}
 .chrp{min-height:40vh}.chrp h3{font-weight:normal;margin:4px 0 10px}.chdots{text-align:center;letter-spacing:6px;color:#d9a84a;margin:10px 0}
 .sbit{color:#c9b48a;border-left:2px solid #6b5a3a;padding-left:10px;margin-top:10px}
+/* Wächter-Auftritt, Stempel nach dem Sieg, Bilder blenden ein */
+.btitle{position:absolute;left:0;right:0;bottom:7%;z-index:7;pointer-events:none;text-align:center;line-height:1.25;text-shadow:0 0 8px #000,0 0 18px #000,0 2px 2px #000;animation:btin .6s ease-out both,btout .9s ease-in 2.6s forwards}
+.btitle i{display:block;font-style:normal;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#bdb6a6}
+.btitle b{display:block;font-weight:normal;font-size:clamp(1.6rem,7vw,2.6rem);letter-spacing:.12em;color:#ece5d4;margin:2px 0}
+.btitle.small b{font-size:clamp(1.2rem,5vw,1.8rem)}
+@keyframes btin{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes btout{to{opacity:0}}
+.fellov{position:absolute;top:50%;left:50%;z-index:7;pointer-events:none;transform:translate(-50%,-50%) rotate(-8deg);border:3px solid rgba(190,40,30,.85);color:rgba(215,55,40,.92);padding:.1em .45em;font-weight:700;font-size:clamp(1.6rem,8vw,3rem);letter-spacing:.2em;line-height:1.2;text-shadow:0 0 10px rgba(0,0,0,.8);background:rgba(10,8,8,.35);animation:fellin .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fellin{from{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.6)}to{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+.art.artin{animation:artin .45s ease-out}
+@keyframes artin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.art.artin{animation:none}}
+.skrow{border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:10px 0 0;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline}
+.skrow small{color:var(--dim);font-size:.75rem}
+.skb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:4px 0 10px}
+.skb img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;cursor:zoom-in;background:#0c0c0e;display:block}
+#saga .sgimg{width:min(92vw,34rem);aspect-ratio:16/9;object-fit:cover;border-radius:4px;margin-bottom:-1px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
