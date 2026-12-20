@@ -11,7 +11,7 @@ import json, os, sys
 
 R = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
-START_IMG = '''b1 b2 v1 v2 v6 v7 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e15v e16 e17
+START_IMG = '''b1 b2 v1 v2 v6 v7 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 e15 e16 e17
 e18 e19 e20 e21 e22 e29 e30 g1 g2 g3 g8 g9 g13 g15 g16 g19 g40 g43 g45 g46 g47 g48
 gw5 gw10 gw15 gw20 h2 k4 kh2 kh3 l1 l1v l2 l2v l3 l3v l4 l4v l5 l5v m1 m2 m3 m4 m5
 m6 m7 o1 o2 o3 o4 o8 o9 r2 t1 t2 title x2 x3 x5 x9 x21 x21b x22 x23 x26 x27 x32 x33
