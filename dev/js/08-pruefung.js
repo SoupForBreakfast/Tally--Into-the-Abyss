@@ -10,7 +10,7 @@ const QPOOL=[
  {lv:2,f:25,q:'Auf welcher Etage wartet die Aschenbrut?',a:['Etage 25','Etage 20','Etage 30','Etage 35']},
  {lv:2,f:35,q:'Wer hütet Etage 35?',a:['Skadi, die Eiswächterin','Svala','Ylva','Hrimfang der Ewige']},
  {lv:2,f:30,q:'Wie heißt Ignaroths besondere Gefahr?',a:['Aufheizen','Eismantel','Glutkern','Mutterglut']},
- {lv:2,f:21,q:'Welches dieser Wesen gehört NICHT in den Glutschlund?',a:['Reifgeist','Salamander','Höllenhund','Aschenkultist']},
+ {lv:2,f:21,q:'Welches dieser Wesen gehört NICHT in den Glutschlund?',a:['Kobold','Salamander','Höllenhund','Aschenkultist']},
  {lv:2,f:31,q:'Welches dieser Wesen gehört NICHT in die Frostgruft?',a:['Grabwächter','Eishexe','Gletscherwyrm','Frostriese']},
  {lv:2,f:45,q:'Wer stellt sich dir auf Etage 45 in den Weg?',a:['Der Leerenhüter','Das Namenlose','Hrimfang der Ewige','Der Hohle Stern']},
  {lv:2,f:40,q:'Womit schützt sich Hrimfang der Ewige?',a:['Mit einem Eismantel','Mit einem Gebet','Mit einem Kokon','Mit einer Laterne']},
@@ -41,8 +41,9 @@ function quiz(n,lv,intro,done,opt={}){const seen=Math.max(meta.best||0,P.floor||
 function exApply(r,w){if(!E)return;if(r){E.maxHp=E.hp=Math.round(E.maxHp*(1-.1*r));log(`Deine Antworten haben ihn verunsichert: −${r*10} % LP.`,'good')}if(w){E.atk=Math.round(E.atk*(1+.1*w));log(`Deine Fehler machen ihn wütend: +${w*10} % Angriff.`,'bad')}}
 const EXQ={2:1,4:1};
 function trialExam(){const t=P.trial,lv=t>=4?3:t>=2?2:1;P.exQ=1;
- if(EXQ[t]){quiz(5,lv,`Vor dem Torwächter wartet der Prüfer des Ordens, das Visier geschlossen. „Diesmal kein Kampf. Fünf Fragen. Vier richtige, und du steigst auf.“`,(r)=>{P.trial=0;if(r>=4){meta.rankPend=t;saveMeta();try{sfx('win')}catch(e){}sys(`Prüfung bestanden (${r} von 5)! Varga wartet im Lager, um dich als ${RANG[t].n} aufzunehmen.`)}else sys(`Nur ${r} von 5. „Versuch es beim nächsten Abstieg wieder.“`);room('Der Prüfer tritt zur Seite. Hinter ihm wartet der Torwächter, so stark wie immer.',()=>[{l:'Weiter',fn:()=>{P.exQ=0;startCombat('boss')}}],'pruefung')},{rid:t>=4?2:1});return}
+ if(EXQ[t]){quiz(5,lv,`Vor dem Torwächter wartet der Prüfer des Ordens, das Visier geschlossen. „Diesmal kein Kampf. Fünf Fragen. Vier richtige, und du steigst auf.“`,(r)=>{P.trial=0;P.exDone=P.floor;if(r>=4){meta.rankPend=t;saveMeta();try{sfx('win')}catch(e){}sys(`Prüfung bestanden (${r} von 5)! Varga wartet im Lager, um dich als ${RANG[t].n} aufzunehmen.`)}else sys(`Nur ${r} von 5. „Versuch es beim nächsten Abstieg wieder.“`);trialPost()},{rid:t>=4?2:1});return}
  quiz(3,lv,`Vor dem Torwächter wartet der Prüfer des Ordens. „Drei Fragen, bevor du kämpfst. Jede richtige Antwort schwächt ihn. Jede falsche macht ihn stärker.“`,(r,w)=>{P.exDone=P.floor;P.exQ=0;startCombat('boss');exApply(r,w)},{rid:1})}
+function trialPost(){P.exQ=1;room('Der Prüfer tritt zur Seite. Hinter ihm wartet der Torwächter, so stark wie immer.',()=>[{l:'Weiter',fn:()=>{P.exQ=0;startCombat('boss')}}],'trialpost')}
 const prfM=()=>{meta.prfM=meta.prfM||{n:0,w:0,l:0,lf:0,lr:''};return meta.prfM};
 function prfIntro(){const m=prfM(),dorn=m.w>=3;let t=dorn?'Ein Denkmal des Ordens, halb im Fels versunken. Davor steht Edrik Dorn, das Visier offen, das Gesicht grau wie der Fels.':'Ein Denkmal des Ordens, halb im Fels versunken. Davor steht ein Ankerträger in alter Rüstung, das Visier geschlossen.';
  if(!m.lr)t+=' „Prüfung des Ordens“, sagt er. „Besteh sie, und der Stein belohnt dich.“';
