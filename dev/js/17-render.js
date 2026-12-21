@@ -4,6 +4,7 @@ document.addEventListener('pointerdown',()=>{try{if(P&&S.screen==='room'&&S.room
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{try{auInit()}catch(e){}},{capture:true,passive:true}));setTimeout(()=>{try{auInit()}catch(e){}},50);
 function render(){aggFlush();try{$('#shrb').style.display=(!P&&CAMPSC.includes(S.screen))?'':'none'}catch(e){}try{capItems()}catch(e){}try{wSeen()}catch(e){}setTimeout(()=>{try{goldFab()}catch(e){}try{armFab()}catch(e){}try{if(P&&P.winB&&P.winB.length&&['doors','loot','gate','room'].includes(S.screen)){const w=P.winB;P.winB=[];for(const [t,c] of w)warnB(t,c==='bad'?'bad':'good')}}catch(e){}},0);BAG=BAG0+((meta.camp||0)>=3?1:0);
 checkQuests();playTick();
+if(S.screen!=='settings'){giveArm=false;resetArm=false}
 try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,fs:S.fSlot||null,ft:S.fType||null}))}catch(e){}
 if(P&&!['hub','end','chronik','settings','save'].includes(S.screen)){try{localStorage.setItem(RUNSAVE,JSON.stringify({v:2,P,E,S:{screen:S.screen,queue:S.queue,doors:S.doors,ptitle:S.ptitle,choices:S.choices,item:S.item,story:S.story,acard:S.acard,roomKey:S.roomKey,rdI:S.rdI,rdK:S.rdK,invSel:S.invSel,fireOpen:S.fireOpen},logs:logs.slice(0,15)}))}catch(e){}}
 try{rankInit();contractTick()}catch(e){}

@@ -1,6 +1,6 @@
 /* ---------- Zustand ---------- */
 const CAMPSC=['vows','hub','forge','armory','beast','guild','brut','bounty','quests','chronik','settings','credits','ranks','save'];
-let S={screen:'hub',queue:[]}, P=null, E=null, lock=false, logs=[], resetArm=false;
+let S={screen:'hub',queue:[]}, P=null, E=null, lock=false, logs=[], resetArm=false, giveArm=false;
 let backT=0;function goBack(){try{const w=document.getElementById('warn');if(w){w.click();return}const sc=S.screen;const camp={forge:'hub',armory:'hub',brut:'hub',bounty:'hub',quests:'hub',beast:'hub',chronik:'hub',ranks:'hub',guild:'hub',settings:S.prevScreen&&S.prevScreen!=='settings'&&S.prevScreen!=='save'&&S.prevScreen!=='credits'?S.prevScreen:'hub',save:'settings',credits:'settings',inv:'doors'};
 if(camp[sc]){if(sc==='inv'){S.invSel=null;S.gSel=null}if(sc==='forge'){S.fSlot=S.fType=S.refSel=null}if(sc==='armory'){S.armMulti=false;S.armPick=[]}S.screen=camp[sc];render();return}
 if(sc==='hub'&&(S.hubTab||'abstieg')!=='abstieg'){S.hubTab='abstieg';render();return}
