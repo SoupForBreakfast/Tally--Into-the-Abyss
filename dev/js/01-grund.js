@@ -14,15 +14,15 @@ let meta=loadMeta();
 const ul=id=>meta.up[id]||0;
 
 const UPG=[
-{id:'vit',name:'Vitalität',desc:'+6 max. LP und +3 % max. LP · alle 5 Stufen zusätzlich +5 % · die Prozente wachsen mit allen späteren LP mit',cost:l=>Math.round(15*Math.pow(1.22,l)),max:20},
-{id:'str',name:'Stärke',desc:'+1 Angriff und +4 % Angriff · alle 5 Stufen zusätzlich +5 % · die Prozente wachsen mit Waffe und Stufen mit',cost:l=>Math.round(18*Math.pow(1.24,l)),max:20},
-{id:'def',name:'Zähigkeit',desc:'+1 Verteidigung und −1,5 % erlittener Schaden',cost:l=>Math.round(20*Math.pow(1.27,l)),max:15},
-{id:'crit',name:'Präzision',desc:'+2 % Krit-Chance (über 75 %: mehr Krit-Schaden)',cost:l=>Math.round(35*Math.pow(1.35,l)),max:10},
-{id:'trank',name:'Alchemie',desc:'+1 Heiltrank zum Start',cost:l=>Math.round(40*Math.pow(2.2,l)),max:3},
-{id:'gier',name:'Gier',desc:'+15 % Gold',cost:l=>Math.round(15*Math.pow(1.25,l)),max:10},
-{id:'seele',name:'Seelenband',desc:'+10 % Seelensplitter',cost:l=>Math.round(35*Math.pow(1.3,l)),max:10},
-{id:'glueck',name:'Glück',desc:l=>`Beute ${22+(l+1)*2} % · Selten+ ${Math.round(20+(l+1)*1.8)} %`,cost:l=>Math.round(25*Math.pow(1.28,l)),max:10},
-{id:'wahl',name:'Weitblick',desc:'+1 Auswahl beim Aufstieg',cost:l=>250,max:1},
+{id:'vit',name:'Vitalität',desc:'+6 max. LP und +3 % max. LP · alle 5 Stufen zusätzlich +5 % · die Prozente wachsen mit allen späteren LP mit',cost:l=>Math.round(23*Math.pow(1.22,l)),max:20},
+{id:'str',name:'Stärke',desc:'+1 Angriff und +2 % Angriff · alle 5 Stufen zusätzlich +3 % · die Prozente wachsen mit Waffe und Stufen mit',cost:l=>Math.round(27*Math.pow(1.24,l)),max:20},
+{id:'def',name:'Zähigkeit',desc:'+1 Verteidigung und −1,5 % erlittener Schaden',cost:l=>Math.round(30*Math.pow(1.27,l)),max:15},
+{id:'crit',name:'Präzision',desc:'+2 % Krit-Chance (über 75 %: mehr Krit-Schaden)',cost:l=>Math.round(53*Math.pow(1.35,l)),max:10},
+{id:'trank',name:'Alchemie',desc:'+1 Heiltrank zum Start',cost:l=>Math.round(60*Math.pow(2.2,l)),max:3},
+{id:'gier',name:'Gier',desc:'+15 % Gold',cost:l=>Math.round(23*Math.pow(1.25,l)),max:10},
+{id:'seele',name:'Seelenband',desc:'+10 % Seelensplitter',cost:l=>Math.round(53*Math.pow(1.3,l)),max:10},
+{id:'glueck',name:'Glück',desc:l=>`Beute ${22+(l+1)*2} % · Selten+ ${Math.round(20+(l+1)*1.8)} %`,cost:l=>Math.round(38*Math.pow(1.28,l)),max:10},
+{id:'wahl',name:'Weitblick',desc:'+1 Auswahl beim Aufstieg',cost:l=>375,max:1},
 ];
 const CLS={
 krieger:{name:'Krieger',hp:70,atk:5,def:3,crit:3,cost:0,desc:'Robust und standhaft',fav:['hammer','schwert'],pass:{n:'Bollwerk',d:'Abwehren blockt 70 %, der nächste Angriff danach macht +40 % · Eiserne Wucht: jeder Punkt Verteidigung gibt +1 % Schaden (bis +60 %)'},skill:{name:'Schildschlag',cd:3,desc:'125 % Schaden, betäubt 1 Runde (Bosse: 70 %)'}},
