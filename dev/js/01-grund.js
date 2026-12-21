@@ -21,7 +21,7 @@ const UPG=[
 {id:'trank',name:'Alchemie',desc:'+1 Heiltrank zum Start',cost:l=>Math.round(60*Math.pow(2.2,l)),max:3},
 {id:'gier',name:'Gier',desc:'+15 % Gold',cost:l=>Math.round(23*Math.pow(1.25,l)),max:10},
 {id:'seele',name:'Seelenband',desc:'+10 % Seelensplitter',cost:l=>Math.round(53*Math.pow(1.3,l)),max:10},
-{id:'glueck',name:'Glück',desc:l=>`Beute ${22+(l+1)*2} % · Selten+ ${Math.round(20+(l+1)*1.8)} %`,cost:l=>Math.round(38*Math.pow(1.28,l)),max:10},
+{id:'glueck',name:'Glück',desc:l=>T_("Beute {0} % · Selten+ {1} %",22+(l+1)*2,Math.round(20+(l+1)*1.8)),cost:l=>Math.round(38*Math.pow(1.28,l)),max:10},
 {id:'wahl',name:'Weitblick',desc:'+1 Auswahl beim Aufstieg',cost:l=>375,max:1},
 ];
 const CLS={
@@ -51,20 +51,20 @@ function rankInit(){if(meta.rank==null){const o=[[45,5],[30,4],[20,3],[12,2],[5,
 const WHISP=['Wenn du die Hand auf den Stein legst, flüstert er. Heute ist es ein Name, den du nicht kennst.','Der Stein flüstert in der Nacht. Brenn hat sich Wachs in die Ohren gestopft.','Die Adern im Stein pulsieren langsamer als früher. Als würde er nachdenken.','Am Feuer erzählt jemand, der Stein habe deinen Namen gesagt. Zweimal.'];
 const VRANK=['','„Na, Geselle. Hast du deinen Auftrag gelesen?“','„Hild redet nur noch von dir. Bring ihr endlich Kerne, sonst hört sie nicht auf.“','„Wenn du einen Schrein findest, sag einen Namen. Egal welchen.“','„Die Neuen gucken dich an, als wärst du schon tot. Nimm es als Kompliment.“','„Grundläufer. Ich hätte nicht gedacht, dass ich das noch mal zu jemandem sage.“'];
 const CON={
-tief:{t:n=>`Erreiche Etage ${n}`,n:()=>Math.max(4,Math.round(meta.best*.75)),r:n=>10+n*2,ok:c=>P.floor>=c.n},
-kills:{t:n=>`Besiege ${n} Gegner`,n:()=>10+Math.round(meta.best/2),r:n=>8+n,ok:c=>P.kills>=c.n},
-elite:{t:n=>`Besiege ${n} Elites`,n:()=>2+Math.floor(meta.best/15),r:n=>14*n,ok:c=>(P.eliteK||0)>=c.n},
-still:{t:n=>`Erreiche Etage ${n}, ohne am Feuer zu rasten`,n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>12+n*2,ok:c=>P.floor>=c.n&&!P.rests},
-gold:{t:n=>`Trag ${n} Gold auf einmal bei dir`,n:()=>60+meta.best*6,r:n=>15+Math.round(n/12),ok:c=>P.gold>=c.n},
-durst:{w:1,t:n=>`Erreiche Etage ${n}, ohne einen Heiltrank zu trinken`,n:()=>Math.max(4,Math.round(meta.best*.4)),r:n=>24+n*4,ok:c=>P.floor>=c.n&&!P.potU},
-fremd:{w:1,t:n=>`Erreiche Etage ${n} mit einem anderen Kampfstil als beim letzten Mal`,n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>24+n*4,ok:c=>P.floor>=c.n&&!!c.lc&&P.cls!==c.lc}};
+tief:{t:n=>T_("Erreiche Etage {0}",n),n:()=>Math.max(4,Math.round(meta.best*.75)),r:n=>10+n*2,ok:c=>P.floor>=c.n},
+kills:{t:n=>T_("Besiege {0} Gegner",n),n:()=>10+Math.round(meta.best/2),r:n=>8+n,ok:c=>P.kills>=c.n},
+elite:{t:n=>T_("Besiege {0} Elites",n),n:()=>2+Math.floor(meta.best/15),r:n=>14*n,ok:c=>(P.eliteK||0)>=c.n},
+still:{t:n=>T_("Erreiche Etage {0}, ohne am Feuer zu rasten",n),n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>12+n*2,ok:c=>P.floor>=c.n&&!P.rests},
+gold:{t:n=>T_("Trag {0} Gold auf einmal bei dir",n),n:()=>60+meta.best*6,r:n=>15+Math.round(n/12),ok:c=>P.gold>=c.n},
+durst:{w:1,t:n=>T_("Erreiche Etage {0}, ohne einen Heiltrank zu trinken",n),n:()=>Math.max(4,Math.round(meta.best*.4)),r:n=>24+n*4,ok:c=>P.floor>=c.n&&!P.potU},
+fremd:{w:1,t:n=>T_("Erreiche Etage {0} mit einem anderen Kampfstil als beim letzten Mal",n),n:()=>Math.max(4,Math.round(meta.best*.5)),r:n=>24+n*4,ok:c=>P.floor>=c.n&&!!c.lc&&P.cls!==c.lc}};
 const CONFL=['tief','still','durst','fremd'];
 function conNew(w){const ks=Object.keys(CON).filter(k=>w?CON[k].w&&(k!=='fremd'||(meta.conCls&&(meta.classes||[]).length>=2)):!CON[k].w),id=pick(ks),n=CON[id].n();return {id,n,r:CON[id].r(n),w:w?1:0}}
-function contractTick(){const c=P&&P.contract;if(!c||c.done||P.tut)return;if(CON[c.id].ok(c)){c.done=true;meta.essence+=c.r;saveMeta();const f=P.inFight;P.inFight=0;sys(`${c.w?'Vargas Wette gewonnen':'Ordensauftrag erfüllt'}: ${CON[c.id].t(c.n)}. +${c.r} ✧`);P.inFight=f;try{P.winB=(P.winB||[]).concat([[`✦ ${c.w?'Vargas Wette gewonnen':'Ordensauftrag erfüllt'}. +${c.r} ✧`,'good']]).slice(-4)}catch(e){}}}
-function roomBquest(){room('Eine Wand, von oben bis unten voller Striche, immer vier und einer quer, neben jeder Reihe ein Name. Ein paar davon hast du in Brenns Buch gelesen.',()=>[{l:'Die Namen abschreiben',fn:()=>{P.bqFound=true;log('Ganz unten steht deiner. Daneben noch kein Strich.','sys');next()}}],'bquest')}
+function contractTick(){const c=P&&P.contract;if(!c||c.done||P.tut)return;if(CON[c.id].ok(c)){c.done=true;meta.essence+=c.r;saveMeta();const f=P.inFight;P.inFight=0;sys(`${c.w?T_("Vargas Wette gewonnen"):T_("Ordensauftrag erfüllt")}: ${CON[c.id].t(c.n)}. +${c.r} ✧`);P.inFight=f;try{P.winB=(P.winB||[]).concat([[`✦ ${c.w?T_("Vargas Wette gewonnen"):T_("Ordensauftrag erfüllt")}. +${c.r} ✧`,'good']]).slice(-4)}catch(e){}}}
+function roomBquest(){room(T_("Eine Wand, von oben bis unten voller Striche, immer vier und einer quer, neben jeder Reihe ein Name. Ein paar davon hast du in Brenns Buch gelesen."),()=>[{l:T_("Die Namen abschreiben"),fn:()=>{P.bqFound=true;log(T_("Ganz unten steht deiner. Daneben noch kein Strich."),'sys');next()}}],'bquest')}
 function roomAltar(){P.altN=(P.altN||0)+1;const noG=!['weapon','armor','helm','gloves','jewel'].some(k=>P[k]&&!P[k].uq&&(P[k].r||0)<3);if((meta.rank||0)>=3&&!P.shrine&&R()<.35){P.shrine=1;return roomSchrein()}const i=noG?0:pick(ALTEV);EVENTS[i]();if(S.screen==='room')S.roomKey='ev'+i}
-function roomSchrein(){try{smp('hum',.4)}catch(e){}room('Ein Schrein aus schwarzem Stein, halb unter Geröll begraben. Auf dem Sockel das Zeichen des Ordens. Als du näher kommst, glimmt das Zeichen auf deiner Hand.',()=>[
-{l:'Segen der Klinge',sub:`+${trainV()*3} Angriff für diesen Abstieg`,fn:()=>{P.bonus.atk+=trainV()*3;log('Der Stein wird warm unter deiner Hand. Deine Waffe fühlt sich plötzlich leichter an.','good');next()}},
-{l:'Segen des Ankers',sub:'Volle LP und +2 Heiltränke',fn:()=>{heal(maxHp());gainPot(2);log('Du atmest durch. Zum ersten Mal seit Stunden tut nichts mehr weh.','good');next()}},
-{l:'Segen der Gefallenen',sub:'+1 Schlüssel und ein Beutel Gold',fn:()=>{P.keys++;const g=goldAmt(4);P.gold+=g;log(`Unter dem Sockel liegt ein Beutel, den jemand hier versteckt hat. +${g} Gold, +1 Schlüssel`,'goldt');next()}}],'schrein')}
+function roomSchrein(){try{smp('hum',.4)}catch(e){}room(T_("Ein Schrein aus schwarzem Stein, halb unter Geröll begraben. Auf dem Sockel das Zeichen des Ordens. Als du näher kommst, glimmt das Zeichen auf deiner Hand."),()=>[
+{l:T_("Segen der Klinge"),sub:T_("+{0} Angriff für diesen Abstieg",trainV()*3),fn:()=>{P.bonus.atk+=trainV()*3;log(T_("Der Stein wird warm unter deiner Hand. Deine Waffe fühlt sich plötzlich leichter an."),'good');next()}},
+{l:T_("Segen des Ankers"),sub:T_("Volle LP und +2 Heiltränke"),fn:()=>{heal(maxHp());gainPot(2);log(T_("Du atmest durch. Zum ersten Mal seit Stunden tut nichts mehr weh."),'good');next()}},
+{l:T_("Segen der Gefallenen"),sub:T_("+1 Schlüssel und ein Beutel Gold"),fn:()=>{P.keys++;const g=goldAmt(4);P.gold+=g;log(T_("Unter dem Sockel liegt ein Beutel, den jemand hier versteckt hat. +{0} Gold, +1 Schlüssel",g),'goldt');next()}}],'schrein')}
 
