@@ -54,7 +54,7 @@ const BOSSM=[{mechs:['warcry','heavy']},{mechs:['heavy','shield'],traits:{regen:
 {mechs:['mirror','drain','heavy']}];
 
 /* Feinschliff pro Boss (vom Balance-Prüfstand vorgeschlagen, von Heiko freigegeben) */
-let BALT={'Goblinhäuptling Krag':{hp:1.09,at:1.05},'Der Knochenkönig':{hp:1.05,at:1.03}};
+let BALT={'Der Knochenkönig':{hp:1.05,at:1.03},'Ignaroth, Herr der Glut':{hp:1.3}};/* Krag-Zuschlag entfernt, Ignaroth +30 % LP (Heiko 21.12., nach Spieltest) */
 /* Anonyme Laufberichte (nur mit Einwilligung). Ziel-Datenbank wird nach Einrichtung eingetragen. */
 const GAMEV='dev',GAMED='',PLAT='web';
 const RPT={url:'https://wciqrfwtjvqbrpdfqkxu.supabase.co/rest/v1/runs',key:'sb_publishable_0Y4_YfPW2NHO9mcFto98zQ_EsBouBCm',v:GAMEV.slice(0,16)};

@@ -49,12 +49,12 @@ addEv(inA(4),()=>room('In einer schwarzen Pfütze siehst du dein Spiegelbild. Es
  {l:'Weitergehen',fn:next}]),'e28');
 /* Rätseltür: zufälliges Rätsel, drei Hebel in der richtigen Reihenfolge */
 const RIDDLES=[
- {s:['Sonne','Mond','Baum'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nimmt und daraus wächst.',o:[0,1,2]},
- {s:['Sonne','Mond','Baum'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer gar keins hat, endet.',o:[1,0,2]},
- {s:['Sonne','Mond','Baum'],t:'Zuerst, was zugleich nach oben und nach unten wächst. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
- {s:['Sonne','Mond','Baum'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
- {s:['Sonne','Mond','Baum'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenwächst.',o:[0,2,1]},
- {s:['Sonne','Mond','Baum'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter kahl wird und doch stehen bleibt, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
+ {s:['Sonne','Mond','Berg'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nur auffängt und Schatten wirft.',o:[0,1,2]},
+ {s:['Sonne','Mond','Berg'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer jeden Tag dasselbe zeigt, folgt. Wer gar keins hat, endet.',o:[1,0,2]},
+ {s:['Sonne','Mond','Berg'],t:'Zuerst, was sich nie von der Stelle rührt. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
+ {s:['Sonne','Mond','Berg'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
+ {s:['Sonne','Mond','Berg'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenragt.',o:[0,2,1]},
+ {s:['Sonne','Mond','Berg'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter weiß wird und doch nie friert, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
  /* Gebietsrätsel: a = Gebiet (0 Höhlen … 4 Leere), Zeichen bewusst nicht in Lösungsreihenfolge */
  {a:0,s:['Kreide','Beutel','Seil'],t:'Zuerst, was dich hält. Dann, was dich zählt. Zuletzt, was du unten zurücklässt.',o:[2,0,1]},
  {a:1,s:['Sarg','Glocke','Kerze'],t:'Erst, was den Toten ruft. Dann, was bei ihm wacht. Zuletzt, was ihn behält.',o:[1,2,0]},
@@ -63,8 +63,8 @@ const RIDDLES=[
  {a:4,s:['Schatten','Stimme','Spiegel'],t:'Was dich zeigt, beginnt. Was dir folgt, ohne dich zu zeigen, folgt. Was ohne Mund spricht, schließt.',o:[2,0,1]}];
 function riddleRoom(){const own=RIDDLES.filter(r=>r.a!=null&&r.a===aIdx()),rd=pick(own.length&&R()<.7?own:RIDDLES.filter(r=>r.a==null));S.rdK=rd.a!=null?'e29'+'abcde'[rd.a]:null;let seq=[],fails=0;const show=()=>room(`Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: ${rd.s.join(', ')}. Darüber ist eingeritzt: <i>„${rd.t}“</i>${seq.length?`<br><span class="small">Gezogen: ${seq.map(i=>rd.s[i]).join(' → ')}</span>`:''}`,()=>[
  ...rd.s.map((n,i)=>({l:n,dis:seq.includes(i),fn:()=>{if(rd.o[seq.length]===i){seq.push(i);if(seq.length===3){log('Ein tiefes Klicken. Die Tür schwingt auf.','good');const it=genItem(3,R()<.3?3:2);it.src='einer Rätseltür';S.queue.unshift({k:'loot',it});const g=goldAmt(2);P.gold+=g;log(`Dahinter: ${g} Gold.`,'goldt');if(!P.tut){meta.riddles=(meta.riddles||0)+1;saveMeta()}next()}else show()}else{fails++;seq=[];evHurt(.08,'Falsch. Aus der Wand schnellt ein Pfeil.');if(fails>=3){log('Die Hebel klemmen jetzt. Die Tür bleibt zu.','dim');next()}else show()}}})),
- {l:'Aufgeben',fn:next}]);show()}
-addEv(()=>P.floor>=3,riddleRoom,'e29');
+ {l:'Aufgeben',fn:next}]);show();if(S.screen==='room')S.roomKey='ev'+EV_RD}
+const EV_RD=EVENTS.length;addEv(()=>P.floor>=3,riddleRoom,'e29');
 
 /* Gespräche */
 function talk(text,qs,done){const asked=new Set();const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(q.l)&&(!q.c||q.c())).map(q=>({l:q.l,sub:typeof q.sub==='function'?q.sub():q.sub,fn:()=>{asked.add(q.l);if(q.once)qs.forEach(x=>{if(x.grp&&x.grp===q.grp)asked.add(x.l)});const r=q.fn?q.fn():null;if(r===false)return;show(typeof q.a==='function'?q.a():q.a)}})),...done()]);show(text)}
