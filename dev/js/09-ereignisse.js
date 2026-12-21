@@ -49,12 +49,12 @@ addEv(inA(4),()=>room('In einer schwarzen Pfütze siehst du dein Spiegelbild. Es
  {l:'Weitergehen',fn:next}]),'e28');
 /* Rätseltür: zufälliges Rätsel, drei Hebel in der richtigen Reihenfolge */
 const RIDDLES=[
- {s:['Sonne','Mond','Baum'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nimmt und daraus wächst.',o:[0,1,2]},
- {s:['Sonne','Mond','Baum'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer gar keins hat, endet.',o:[1,0,2]},
- {s:['Sonne','Mond','Baum'],t:'Zuerst, was zugleich nach oben und nach unten wächst. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
- {s:['Sonne','Mond','Baum'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
- {s:['Sonne','Mond','Baum'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenwächst.',o:[0,2,1]},
- {s:['Sonne','Mond','Baum'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter kahl wird und doch stehen bleibt, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
+ {s:['Sonne','Mond','Berg'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nur auffängt und Schatten wirft.',o:[0,1,2]},
+ {s:['Sonne','Mond','Berg'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer jeden Tag dasselbe zeigt, folgt. Wer gar keins hat, endet.',o:[1,0,2]},
+ {s:['Sonne','Mond','Berg'],t:'Zuerst, was sich nie von der Stelle rührt. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
+ {s:['Sonne','Mond','Berg'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
+ {s:['Sonne','Mond','Berg'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenragt.',o:[0,2,1]},
+ {s:['Sonne','Mond','Berg'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter weiß wird und doch nie friert, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
  /* Gebietsrätsel: a = Gebiet (0 Höhlen … 4 Leere), Zeichen bewusst nicht in Lösungsreihenfolge */
  {a:0,s:['Kreide','Beutel','Seil'],t:'Zuerst, was dich hält. Dann, was dich zählt. Zuletzt, was du unten zurücklässt.',o:[2,0,1]},
  {a:1,s:['Sarg','Glocke','Kerze'],t:'Erst, was den Toten ruft. Dann, was bei ihm wacht. Zuletzt, was ihn behält.',o:[1,2,0]},

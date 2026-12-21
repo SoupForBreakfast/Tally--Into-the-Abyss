@@ -64,11 +64,7 @@ function bKick(t,v=.5){const c=AU.ctx,o=c.createOscillator(),g=bOut(t,.42,.004,v
 function preTick(){const c=AU.ctx,n=c.currentTime,nf=P.exQ?P.floor:P.floor+1,kind=nf===100?'final':nf%10===0?(nf>=50?'dboss':'boss2'):'gk',big=kind!=='gk';AU.preOn=true;
 /* Bossmusik leise vorab */
 if(kind==='gk'){bmLoad();if(!BMUS.nodes)bmStart();else if(BMUS.lv!==.17)bmPhase(0,.9,.17)}else{const L=trkLoad(kind,'mus/'+kind+'.mp3');if(L.buf&&!L.node){if(kind==='boss2')L.off=7.5;trkStart(L,kind==='final'?.15:.2,true,.9,kind==='boss2'?7.5:undefined,kind==='boss2'?L.buf.duration:undefined);L.pre=true}}
-/* Trommeln (nicht bei Brakk und beim Namenlosen) */
-if(nf===50||kind==='dboss')return;if(!FMUS.buf){fmLoad();return}
-if(!AU.preN){let mb0,Pm;if(kind==='gk'){if(!BMUS.nodes||BMUS.t0==null)return;Pm=.5883;mb0=BMUS.t0+.285}else{const L=AMB2.boss2;if(!L||!L.node||L.t0==null)return;Pm=.5;mb0=L.t0+7.525}
- const t=n+.08,rt=.4616/Pm,dl=((mb0-t)%Pm+Pm)%Pm;let ob=.245-rt*dl;while(ob<0)ob+=.4616;
- const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=FMUS.buf;s.loop=true;s.loopEnd=Math.min(FMUS.buf.duration,FMUS.len);s.playbackRate.value=rt;f.type='lowpass';f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(big?4500:3200,t+1.2);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(big?.24:.2,t+.9);s.connect(f);f.connect(g);g.connect(AU.mus);s.start(t,ob);AU.preN={s,g}}}
+/* Keine Trommeln mehr im Vorraum: dasselbe Stück wie im Kampf, nur leiser (Heiko 21.12.) */}
 function preStop(){if(!AU.preOn&&!AU.preN)return;const t=AU.ctx.currentTime,cf=S.screen==='combat';AU.preOn=false;
 if(!cf){bmStop();for(const k of ['boss2','final','dboss']){const L=AMB2[k];if(L&&L.pre){L.pre=false;trkStop(L,1)}}}
 if(!AU.preN)return;const p=AU.preN;AU.preN=null;p.g.gain.cancelScheduledValues(t);p.g.gain.setTargetAtTime(.0001,t,cf?1.1:.25);try{p.s.stop(t+(cf?6:1.5))}catch(e){}}

@@ -6,7 +6,8 @@ Aufruf: python3 dev/build.py [Zielordner]          (Standard: _site)
 
 - index.html: CSS und alle Skripte werden in der Reihenfolge aus dev/riss.html
   eingesetzt (eine Datei wie früher), dazu Versionsnummer 2.<Commits> und Datum, PWA-Tags, Service-Worker-Anmeldung
-- sw.js: neue Cache-Version, damit Handys die neue Fassung laden
+- sw.js: neue Cache-Version, damit Handys die neue Fassung laden, dazu Prüfsummen der
+  Bilder/Musik/Geräusche, damit ersetzte Dateien nicht aus dem alten Speicher kommen
 - kopiert alles, was das Spiel braucht (manifest, icons, img, mus, sfx)
 Bricht ab, wenn eine Ersetzung nicht greift.
 
@@ -16,7 +17,21 @@ Domain, die sich alle itch-Spiele teilen. Deshalb ohne Service Worker, ohne
 mit index.html im Wurzelordner. Grenzen laut https://itch.io/docs/creators/html5:
 höchstens 1000 Dateien, 500 MB entpackt, 200 MB je Datei.
 """
-import os, re, shutil, subprocess, sys, time, zipfile
+import hashlib, json, os, re, shutil, subprocess, sys, time, zipfile
+
+
+def asset_hashes():
+    """Kurze Prüfsumme je Datei in img/, mus/, sfx/: sw.js wirft damit ersetzte Dateien aus dem Handy-Speicher."""
+    out = {}
+    for d in ('img', 'mus', 'sfx'):
+        base = os.path.join(ROOT, d)
+        for dp, _, fs in os.walk(base):
+            for f in sorted(fs):
+                full = os.path.join(dp, f)
+                rel = os.path.relpath(full, ROOT).replace(os.sep, '/')
+                with open(full, 'rb') as fh:
+                    out[rel] = hashlib.md5(fh.read()).hexdigest()[:8]
+    return json.dumps(out, separators=(',', ':'), sort_keys=True)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ITCH = '--itch' in sys.argv
@@ -101,6 +116,9 @@ def main():
     sw, n = re.subn(r"const V='riss-[^']*';", "const V='riss-%d';" % int(time.time()), sw, count=1)
     if n != 1:
         sys.exit('Build abgebrochen: Cache-Version in sw.js nicht gefunden')
+    sw, n = re.subn(r"const H=\{\};", lambda m: 'const H=%s;' % asset_hashes(), sw, count=1)
+    if n != 1:
+        sys.exit('Build abgebrochen: Prüfsummen-Platzhalter in sw.js nicht gefunden')
 
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
