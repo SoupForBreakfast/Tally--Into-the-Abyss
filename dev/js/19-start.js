@@ -1,3 +1,4 @@
+txApply();
 /* ---------- Start ---------- */
 (function(){try{if(meta.gbInit==null){meta.gbPend=(meta.gwin||[]).filter(f=>GB[f]);meta.gbInit=1;saveMeta()}}catch(e){}})();
 (function(){try{if(!meta.memGot){meta.memGot=(meta.gwin||[]).slice();saveMeta()}}catch(e){}})();

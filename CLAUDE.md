@@ -5,6 +5,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
 - `dev/riss.html`: nur das HTML-Gerüst plus die Liste der Teildateien. Reihenfolge der `<script>`-Zeilen = Ladereihenfolge.
 - `dev/css/spiel.css`: alle Stile.
 - `dev/js/NN-name.js`: das Spiel, in der alten Reihenfolge zerlegt. Alle Dateien teilen sich einen globalen Namensraum.
+  - 00-sprache (LANG, txApply), 00-texte-de (deutsche Erzähl- und Prüfungstexte), 00-texte-en (englische Fassung, Schlüssel = Pfad in der deutschen Tabelle; fehlt einer, bleibt Deutsch)
   - 01-grund: Hilfen, Meta-Fortschritt (Speicherstand `meta`), Klassen (CLS)
   - 02-welt: Gebiete (AREAS), QSTORY, Bosse, Laufberichte/Supabase
   - 03-geschichte: Erzähltexte (LORE, BOUNTIES, INTRO, FUNDE, SAGA, STORIES …)
@@ -16,6 +17,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 14-koop-netz und 18-koop: Koop-Modus
   - 15-anzeige-bausteine, 16-bildschirme (SCR, alle Bildschirme), 17-render
   - 19-start: Start beim Laden
+- Neue Story- oder Prüfungstexte: deutsch in 00-texte-de.js, englisch in 00-texte-en.js nachtragen. Listen nicht umsortieren, die englische Fassung zählt die Stellen mit.
 - Wo etwas steht: `grep -n "NAME" dev/js/*.js`, dann nur diese Datei lesen.
 
 ## Regeln

@@ -1,36 +1,4 @@
 /* ---------- Prüfungsfragen ---------- */
-const QPOOL=[
- {lv:1,f:10,q:'Auf welcher Etage wartet Goblinhäuptling Krag?',a:['Etage 10','Etage 5','Etage 15','Etage 20']},
- {lv:1,f:15,q:'Wer bewacht Etage 15?',a:['Morvane, die Grabhüterin','Der Knochenkönig','Brakk, der Grubenoger','Die Aschenbrut']},
- {lv:1,q:'Wie viel deiner Splitter verlierst du, wenn du unten stirbst?',a:['40 %','25 %','50 %','60 %']},
- {lv:1,q:'Wie viel behält der Abgrund, wenn du Gold in einen schwarzen Ankersplitter legst?',a:['Ein Zehntel','Ein Viertel','Die Hälfte','Nichts']},
- {lv:1,q:'Welches dieser Wesen lebt NICHT in den Tropfenden Höhlen?',a:['Ghul','Kobold','Schleim','Riesenratte']},
- {lv:1,f:5,q:'Wie heißt Brakks besondere Gefahr?',a:['Einsturz','Plünderer','Gebet','Thron']},
- {lv:1,f:10,q:'Was tut Krag, wenn du ihn lässt?',a:['Er plündert dich','Er betet','Er ruft Knochen herbei','Er heizt sich auf']},
- {lv:2,f:25,q:'Auf welcher Etage wartet die Aschenbrut?',a:['Etage 25','Etage 20','Etage 30','Etage 35']},
- {lv:2,f:35,q:'Wer hütet Etage 35?',a:['Skadi, die Eiswächterin','Svala','Ylva','Hrimfang der Ewige']},
- {lv:2,f:30,q:'Wie heißt Ignaroths besondere Gefahr?',a:['Aufheizen','Eismantel','Glutkern','Mutterglut']},
- {lv:2,f:21,q:'Welches dieser Wesen gehört NICHT in den Glutschlund?',a:['Kobold','Salamander','Höllenhund','Aschenkultist']},
- {lv:2,f:31,q:'Welches dieser Wesen gehört NICHT in die Frostgruft?',a:['Grabwächter','Eishexe','Gletscherwyrm','Frostriese']},
- {lv:2,f:45,q:'Wer stellt sich dir auf Etage 45 in den Weg?',a:['Der Leerenhüter','Das Namenlose','Hrimfang der Ewige','Der Hohle Stern']},
- {lv:2,f:40,q:'Womit schützt sich Hrimfang der Ewige?',a:['Mit einem Eismantel','Mit einem Gebet','Mit einem Kokon','Mit einer Laterne']},
- {lv:2,q:'Wie viele Teile darfst du aus der Waffenkammer mit hinabnehmen?',a:['Zwei','Eins','Drei','Vier']},
- {lv:3,f:60,q:'Wer wartet auf Etage 60?',a:['Orm, der Knüpfer','Bruder Aldo','Der Vergessene König','Ysolde, die Kartenzeichnerin']},
- {lv:3,f:90,q:'Wessen Schatten wartet auf Etage 90?',a:['Vargas','Brenns','Hilds','Motts']},
- {lv:3,f:95,q:'Was wartet ganz unten, auf Etage 95?',a:['Das Ungezählte','Der Erste Anker','Der Hohle Stern','Die Weberin des Grundes']},
- {lv:3,f:85,q:'Wie heißt die Gefahr des Ersten Ankers?',a:['Bindung','Strick','Kokon','Vorhersage']},
- {lv:3,f:80,q:'Was trägt Bruder Aldo bei sich?',a:['Eine Laterne','Ein Seil','Eine Karte','Eine Krone']},
- {lv:3,f:70,q:'Was zeichnet Ysolde?',a:['Wege, die nur nach unten führen','Die Namen der Toten','Die Höhe des Steins','Gesichter im Eis']},
- {lv:3,f:81,q:'Wovon sind alle Steine abgebrochen?',a:['Vom Ersten Anker','Vom Thron des Knochenkönigs','Von Hrimfangs Eismantel','Von der Decke der Höhlen']},
- {lv:3,f:71,q:'Welches dieser Wesen lebt im Sternenschacht?',a:['Lichtfresser','Fadenläufer','Kronloser Ritter','Steinwächter']}];
-const RPOOL=[
- {q:'Wie viele stiegen mit der ersten Expedition hinab?',a:['Sieben','Zwölf','Drei','Dreißig'],h:'In den Fels geritzt: sieben Striche nebeneinander. Unter dem letzten ein einzelner Haken.'},
- {q:'Auf welcher Etage fand die erste Expedition den Stein?',a:['Auf der zwölften','Auf der fünften','Auf der dreißigsten','Auf der ersten'],h:'An der Wand eine verblasste Kreidemarke: XII. Daneben ein grob gezeichneter Stein mit einer Bruchkante.'},
- {q:'Wie groß war der Stein, als man ihn fand?',a:['Nicht größer als ein Brotlaib','So groß wie ein Ochsenkarren','So hoch wie ein Turm','So groß wie ein Haus'],h:'Eine Kohleskizze im Gang: eine Gestalt mit nur einem Arm, und unter diesem Arm trägt sie den Stein. Jemand hat einen Pfeil nach oben dazugemalt.'},
- {q:'Was ruft man im Lager dem nach, der hinabsteigt?',a:['„Haken, kein Strich.“','„Komm heil zurück.“','„Steht im Buch.“','„Bis zum Grund.“'],h:'Jemand hat ein Wort in den Fels geschnitten: HAKEN. Darunter, kleiner und schief: kein Strich.'},
- {q:'Welcher Arm fehlt Varga?',a:['Der linke','Der rechte','Keiner','Beide'],h:'Im Staub liegt ein alter Handschuh. Ein linker, nie getragen. Ins Leder ist ein V gebrannt.'},
- {q:'Mit wem stieg Varga vor dreißig Jahren hinab?',a:['Mit Kaelen','Mit Brenn','Mit Hild','Mit Mott'],h:'Zwei Namen im Fels, nebeneinander: V. und K. Darunter eine Jahreszahl, dreißig Jahre alt.'},
- {q:'Wer führt im Lager das Buch der Haken und Striche?',a:['Brenn','Varga','Hild','Nell'],h:'Eine abgerissene Buchseite, festgeklemmt unter einem Stein. Saubere Schrift: Haken, Haken, Strich. Am Rand ein B.'}];
 function rdlPick(n){if(!n)return[];const used=P.rdlU||(P.rdlU=[]),hi=(P.rdlH||[]).slice().reverse().map(x=>x.i).filter(i=>!used.includes(i)),rest=RPOOL.map((_,i)=>i).filter(i=>!hi.includes(i)).sort(()=>R()-.5),pick=[...hi,...rest].slice(0,n);used.push(...pick);return pick.map(i=>RPOOL[i])}
 function rdlHint(){if(P.tut||P.daily||P.probe||P.floor<3||P.floor%5!==3)return;P.rdlH=P.rdlH||[];if(P.rdlH.some(x=>x.f===P.floor))return;const free=RPOOL.map((_,i)=>i).filter(i=>!P.rdlH.some(x=>x.i===i));if(!free.length)return;const i=pick(free);P.rdlH.push({i,f:P.floor});log(RPOOL[i].h,'dim')}
 function quiz(n,lv,intro,done,opt={}){const seen=Math.max(meta.best||0,P.floor||0),qs=QPOOL.filter(q=>q.lv<=lv&&(!q.f||seen>=q.f)).sort(()=>R()-.5).slice(0,n-(opt.rid||0)),pool=[...qs,...rdlPick(n-qs.length)].sort(()=>R()-.5);let i=0,r=0,w=0;

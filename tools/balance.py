@@ -219,7 +219,7 @@ async def main():
     say = lambda s='': (print(s), lines.append(s))
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        ctx = await b.new_context(viewport={'width': 420, 'height': 900}, service_workers='block')
+        ctx = await b.new_context(viewport={'width': 420, 'height': 900}, service_workers='block', locale='de-DE')
         pg = await ctx.new_page()
         perr = []
         pg.on('pageerror', lambda e: perr.append(str(e)[:200]))

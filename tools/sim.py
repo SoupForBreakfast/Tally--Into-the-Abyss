@@ -156,7 +156,7 @@ async def main():
         files += [f'{d}/{f}' for f in os.listdir(os.path.join(ROOT, d))]
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
-        pg = await b.new_page(viewport={'width': 420, 'height': 900})
+        pg = await b.new_page(viewport={'width': 420, 'height': 900}, locale='de-DE')
         perr = []
         pg.on('pageerror', lambda e: perr.append(str(e)[:300]))
         async def h(route):
