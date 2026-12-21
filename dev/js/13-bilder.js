@@ -65,7 +65,7 @@ if(pt){const px=d.px,n=pt==='snow'?16:pt==='embers'?12:10;for(let i=0;i<n;i++){c
  h+=`<i class="pt ${pt}" style="left:${x.toFixed(1)}%;top:${top}%;animation-delay:-${dl}s;animation-duration:${du.toFixed(2)}s"></i>`}}
 if(d.fog)h+='<div class="fog"></div><div class="fog f2"></div>';
 const dp=(typeof P!=='undefined'&&P&&P.floor&&!o.dead&&/^[gbtko]/.test(k)&&k!=='o1')?Math.min(1,P.floor/45):0;
-return `<div class="art img${o.elite?' elite':''}${o.boss?' boss':''}${o.dead?' dead':''}${o.stun?' stun':''}">${h}${o.stun?'<div class="stunov">💫 BETÄUBT</div>':''}<div class="edge"${dp?` style="box-shadow:inset 0 0 ${36+dp*60}px ${10+dp*26}px #16161b"`:''}></div></div>`}
+return `<div class="art img${o.elite?' elite':''}${o.boss?' boss':''}${o.dead?' dead':''}${o.stun?' stun':''}">${h}${o.stun?'<div class="stunov">'+T_("💫 BETÄUBT")+'</div>':''}<div class="edge"${dp?` style="box-shadow:inset 0 0 ${36+dp*60}px ${10+dp*26}px #16161b"`:''}></div></div>`}
 /* Überlagerungen: Wächter-Auftritt, Stempel GEFALLEN, Einblenden bei neuem Motiv, Skizzenbuch */
 function artOv(ah){const ins=x=>ah.replace(/<\/div>$/,x+'</div>');
  if(S.screen==='combat'&&E&&E.tc&&E.type==='boss'){const dt=Date.now()-E.tc;if(dt<3500){const pa=String(nmEN(E.name)).split(','),nm=esc(pa[0].trim()),ep=esc((pa[1]||'').trim());ah=ins(E.tcF?`<div class="btitle" style="animation-delay:-${dt}ms,${2600-dt}ms"><i>${T_("Torwächter · Etage {0}",P.floor)}</i><b>${nm}</b>${ep?`<i>${ep}</i>`:''}</div>`:`<div class="btitle small" style="animation-delay:-${dt}ms,${2600-dt}ms"><b>${nm}</b></div>`)}else E.tc=0}
