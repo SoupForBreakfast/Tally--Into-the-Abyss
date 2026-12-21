@@ -171,7 +171,7 @@ const goldAtk=()=>pCount('gold')?Math.min(12,Math.floor(P.gold/(8*(P.floor+5))))
 const atkPct=()=>(P.bonus.atkP||0)+goldAtk()+mp('atkP')+ul('str')*4+Math.floor(ul('str')/5)*5+(hasS('spiegel')?8:0)+(brutSet()?15:0);
 const drP=()=>Math.min(60,drRaw());
 const ilvOf=it=>it?(it.ilv!=null?it.ilv:it.tier!=null&&it.forged?it.tier*10+8:null):null;
-const gsc=it=>{try{if(!P||!it||!it.armT||P.tut)return 1;const L=ilvOf(it);if(L==null)return 1;const cap=Math.max(1,P.floor)+10;if(L<=cap)return 1;return Math.max(.3,(2+cap*.55)/(2+L*.55))}catch(e){return 1}};
+const gsc=it=>{try{if(!P||!it||!it.armT||P.tut)return 1;const L=ilvOf(it);if(L==null)return 1;const cap=Math.max(1,P.floor);if(L<=cap)return 1;return Math.max(.15,(2+cap*.55)/(2+L*.55))}catch(e){return 1}};
 const gv=(it,k)=>it&&it[k]?Math.round(it[k]*(k==='atk'||k==='def'||k==='hp'?gsc(it):1)):0;
 const atk=()=>{let v=(1-.05*(P.fat||0))*(P.baseAtk+P.bonus.atk+gv(P.weapon,'atk')+P.rageStacks+gs('atk')+favAtk())*(1+atkPct()/100);v=Math.round(v);if(!P.weapon&&!P.tut)v=Math.round(v*.6);return hasS('schatten')?Math.round(v*.9):v};
 const def=()=>{const v=Math.max(0,P.baseDef+P.bonus.def+gv(P.armor,'def')+gs('def'));return hasS('stumm')?Math.floor(v*.9):v};
