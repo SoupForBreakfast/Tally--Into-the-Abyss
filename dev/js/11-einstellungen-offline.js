@@ -48,37 +48,5 @@ async function saveDownload(){let dl=null;try{if(typeof claude!=='undefined'&&cl
 const AU={ctx:null,on:true,master:null,amb:null,ambKey:null,drum:false,beat:0,last:{},timer:null};
 try{AU.on=localStorage.getItem('riss_snd')!=='0'}catch(e){}
 function auInit(){if(!AU.on)return;if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume().catch(()=>{});return}const C=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);if(!C)return;
-try{AU.ctx=new C();AU.master=AU.ctx.createGain();AU.master.gain.value=.9;AU.master.connect(AU.ctx.destination);AU.fx=AU.ctx.createGain();AU.fx.connect(AU.master);AU.mus=AU.ctx.createGain();AU.mus.connect(AU.master);cfgApply();const c=AU.ctx,b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=b;
+try{AU.ctx=new C();AU.master=AU.ctx.createGain();AU.master.gain.value=.9;AU.master.connect(AU.ctx.destination);AU.fx=AU.ctx.createGain();AU.fx.connect(AU.master);AU.mus=AU.ctx.createGain();AU.mus.connect(AU.master);cfgApply();
 AU.timer=setInterval(auTick,230);setTimeout(()=>{try{smpLoad();fmLoad()}catch(e){}},300)}catch(e){AU.ctx=null}}
-function auEnv(g,t,a,p,dc){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dc)}
-function tone(f,dur,type='sine',vol=.2,when=0,slide=0,att=.008){const c=AU.ctx,t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,f*slide),t+dur);auEnv(g,t,att,vol,dur);o.connect(g);g.connect(AU.fx);o.start(t);o.stop(t+dur+.05)}
-function nz(dur,freq,q=1,vol=.2,when=0,type='bandpass'){const c=AU.ctx,t=c.currentTime+when,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type=type;f.frequency.value=freq;f.Q.value=q;auEnv(g,t,.005,vol,dur);s.connect(f);f.connect(g);g.connect(AU.fx);s.start(t,Math.random());s.stop(t+dur+.05)}
-const SFX={
-hit:()=>{nz(.12,520,.7,.28,0,'lowpass');tone(85,.16,'sine',.26,0,.55)},
-crit:()=>{nz(.16,420,.7,.34,0,'lowpass');tone(70,.24,'sine',.34,0,.5);nz(.22,3400,9,.05,.01)},
-hurt:()=>{tone(68,.3,'sine',.3,0,.6);nz(.18,300,.6,.2,0,'lowpass')},
-heal:()=>{tone(392,1.1,'sine',.035,0,0,.25);tone(587,1.2,'sine',.025,.05,0,.3)},
-coin:()=>{nz(.05,5200,12,.035);nz(.06,6100,12,.025,.07)},
-rustle:()=>{for(let i=0;i<7;i++)nz(.07+Math.random()*.09,1600+Math.random()*2200,1.1,.13,i*.075+Math.random()*.04);nz(.5,500,.6,.05,0,'lowpass')},
-creak:()=>{nz(.025,3800,6,.12);nz(.02,2600,6,.08,.05);nz(.35,700,.8,.06,.12,'lowpass');nz(.12,260,.7,.22,.45,'lowpass');tone(95,.18,'sine',.16,.45,.7,.005);nz(.4,1800,.7,.025,.5)},
-level:()=>{tone(196,2.2,'sine',.05,0,0,.5);tone(294,2.2,'sine',.04,.1,0,.6);tone(392,2.4,'sine',.03,.2,0,.7)},
-win:()=>{nz(.6,700,.5,.08,0,'lowpass');tone(110,1,'sine',.08,0,.8,.05)},
-death:()=>{tone(110,2.2,'sine',.12,0,.4,.05);nz(1.6,240,.5,.12,0,'lowpass')},
-skill:()=>{const c=AU.ctx,t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type='bandpass';f.Q.value=1.5;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(1600,t+.28);auEnv(g,t,.03,.16,.32);s.connect(f);f.connect(g);g.connect(AU.fx);s.start(t);s.stop(t+.45)},
-step:()=>{nz(.06,220,.8,.12,0,'lowpass');nz(.06,200,.8,.09,.32,'lowpass')},
-door:()=>{tone(55,.8,'sine',.14,0,.8,.05);nz(.6,160,.6,.1,0,'lowpass')},
-block:()=>{nz(.07,900,4,.16);tone(160,.12,'sine',.12,0,.7)},
-fire:()=>{nz(.8,500,.5,.07,0,'lowpass');for(let i=0;i<5;i++)nz(.02,2200+Math.random()*1500,5,.03,Math.random()*.7)},
-boss:()=>{tone(41,1.8,'sine',.32,0,.7,.1);nz(1.4,140,.5,.1,0,'lowpass')}};
-function swish(dur,f0,f1,vol,when=0){const c=AU.ctx,t=c.currentTime+when,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.noise;f.type='bandpass';f.Q.value=1.3;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.55);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(AU.fx);s.start(t,Math.random());s.stop(t+dur+.05)}
-function ring(f,dur,vol,when=0){tone(f,dur,'sine',vol,when,0,.002);tone(f*2.76,dur*.6,'sine',vol*.5,when,0,.002);tone(f*5.4,dur*.35,'sine',vol*.25,when,0,.002)}
-function thud(f,dur,vol,when=0){tone(f,dur,'sine',vol,when,.55,.004);nz(dur*.7,420,.7,vol*.6,when,'lowpass')}
-const WSND={
-none:()=>{thud(90,.14,.26);nz(.06,500,.8,.12,0,'lowpass')},
-schwert:()=>{swish(.16,900,2600,.18);ring(2350,.28,.045,.11);thud(120,.12,.15,.12)},
-dolch:()=>{swish(.09,1600,3800,.14);nz(.02,4200,5,.08,.07);thud(170,.07,.1,.08)},
-axt:()=>{swish(.2,500,1500,.2);thud(85,.22,.3,.17);nz(.08,950,2,.16,.17)},
-speer:()=>{swish(.12,1200,3000,.16);nz(.03,2600,5,.1,.1);thud(135,.1,.14,.11)},
-hammer:()=>{swish(.25,280,850,.2);thud(55,.38,.42,.21);nz(.22,240,.6,.24,.21,'lowpass')},
-sense:()=>{swish(.3,700,2200,.2);ring(1750,.38,.035,.22);thud(110,.1,.12,.26)},
-saebel:()=>{swish(.12,1100,3200,.16);ring(2900,.22,.04,.09);thud(130,.1,.12,.1)}};
