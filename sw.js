@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
  /* itch.io-ZIP (rund 80 MB) nie zwischenspeichern */
  if(u.pathname.endsWith('.zip'))return;
  const html=r.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/')||u.pathname.endsWith('/offline.json');
- if(html){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
+ if(html){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(u.origin+u.pathname,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));return}
  /* Range-Anfragen und Downloads von „Alles offline laden“ (speichert die Seite selbst) gehen direkt ins Netz */
  if(r.headers.has('range')||r.headers.has('x-pre'))return;
  /* Bilder, Musik, Geräusche: aus dem Speicher; im Hintergrund nur neu holen, wenn die gespeicherte Fassung älter als 7 Tage ist */

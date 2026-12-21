@@ -3,7 +3,7 @@ const KCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',KFAC=2,KATK=1.3,KCOV=.25,KREV=.35,K
 const K={on:false,st:'off',code:'',role:'',me:Math.random().toString(36).slice(2,10),name:'',p:null,pp:null,node:null,maps:{},eObj:null,lastF:1,joint:false,down:false,downNode:null,myGate:0,pGate:0,gate:0,ws:null,bc:null,hb:null,ref:1,lastSt:0,stTimer:null,vote:null,pv:null,vT:0,rd:0,myPick:null,pPick:null,ex:'',shopNk:null,soldN:0,kc:null,kcP:null};
 const KQM=['👍 Gut gemacht','✋ Warte kurz','🧪 Brauche Heilung','➜ Weiter'];
 (function(){try{const st=document.createElement('style');st.textContent=T_(".kchip{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:0 0 10px;font-size:.82rem;line-height:1.4}.kchip b{color:var(--gold)}.kchip .kd{color:var(--red)}.kchip .ko{color:var(--dim)}.ktok{position:absolute;top:-6px;right:calc(50% - 44px);width:22px;height:22px;border-radius:50%;background:var(--gold);color:#0c0c0e;font:700 12px/22px sans-serif;text-align:center;border:2px solid var(--bg);z-index:3;font-style:normal}.ktok.me{right:auto;left:calc(50% - 44px);background:var(--accent)}.kcode{font-size:2.4rem;letter-spacing:.4em;text-align:center;color:var(--gold);margin:10px 0}.kq{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:4px 4px 0 0;cursor:pointer;font-size:.8rem}.kvl{margin-top:6px;color:var(--dim)}.kin{width:100%;box-sizing:border-box;background:#141416;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:10px;font:inherit;font-size:1.05rem;margin:4px 0 8px}");document.head.appendChild(st)}catch(e){}})();
-function koopLive(){return!!(K.on&&P&&P.koop&&!P.tut&&!P.daily&&!P.probe&&!HC)}
+function koopLive(){return!!(K.on&&P&&P.koop&&!P.tut&&!P.daily&&!P.duel&&!P.probe&&!HC)}
 function koopAlone(){return!K.p||!K.p.run||Date.now()-(K.p.t||0)>30000}
 function koopH(x){let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function koopConn(){return!!(K.p&&Date.now()-(K.p.t||0)<30000)}
@@ -134,7 +134,7 @@ SCR.koop=function(){const cn=K.st==='ok';
 function koopHubBtn(g){btn(g,K.on?(K.st==='ok'?T_("👥 Gemeinsam hinab · mit {0}",koopPN()):T_("👥 Gemeinsam hinab · wartet …")):T_("👥 Gemeinsam hinab"),()=>{S.screen='koop'},{sub:K.on&&K.st==='ok'?T_("Verbunden · deine nächste Klassenwahl startet den gemeinsamen Abstieg"):T_("Zu zweit absteigen, jeder auf seinem Gerät"),cls:K.st==='ok'?'rar2':''})}
 CAMPSC.push('koop');
 /* Lauf-Start und -Ende */
-const _kStart=startRun;startRun=function(id){const r=_kStart(id);try{if(K.on&&K.st==='ok'&&koopConn()&&P&&!P.tut&&!HC){P.koop=K.code;K.node=null;K.down=false;K.gate=0;K.myGate=0;K.pGate=0;K.maps={};K.pp=null;if(P.rl)P.rl.push(T_("Koop: ja"));koopStatus(true)}}catch(e){}return r};
+const _kStart=startRun;startRun=function(id){const r=_kStart(id);try{if(K.on&&K.st==='ok'&&koopConn()&&P&&!P.tut&&!P.duel&&!HC){P.koop=K.code;K.node=null;K.down=false;K.gate=0;K.myGate=0;K.pGate=0;K.maps={};K.pp=null;if(P.rl)P.rl.push(T_("Koop: ja"));koopStatus(true)}}catch(e){}return r};
 const _kEnd=endRun;endRun=function(retreat){try{if(K.on){K.down=false;K.node=null;setTimeout(()=>koopStatus(true),50)}}catch(e){}return _kEnd(retreat)};
 /* Anzeige: Partnerleiste, Marker auf der Karte, Aufheben-Knöpfe */
 const _kRender=render;render=function(){_kRender();try{koopAfter()}catch(e){}};

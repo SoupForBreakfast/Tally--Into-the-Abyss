@@ -4,6 +4,7 @@
 Drei Spielertypen (Neuling, Mittel, Profi) spielen automatisch Abstiege.
 Der Bericht zeigt, wo sie sterben und wie oft jeder Boss besiegt wird.
 Bosse außerhalb der Zielwerte bekommen einen Vorschlag für BALT (Leben/Angriff),
+aber erst ab drei echten Kämpfen (min_humans in targets.json, braucht human=…),
 der direkt mit neuen Läufen gegengeprüft wird. Nichts wird automatisch übernommen.
 
 Aufruf: python3 tools/balance.py [läufe_pro_klasse_und_typ] [tune] [human=pfad/zu/runs.json] [ver=2.392]
@@ -156,7 +157,7 @@ def assemble(rows):
     return out
 
 
-def human_stats(path):
+def human_stats(path, minver=None):
     """Echte Laufberichte (JSON-Liste mit 'report') je Wächter: Siege, Tode, Median-LP-Verlust in %."""
     import re
     try:
@@ -164,8 +165,8 @@ def human_stats(path):
     except Exception as e:
         return None, f'Echte Berichte nicht lesbar: {e}'
     skipped = 0
-    if MINVER:
-        keep = [r for r in rows if vkey(r.get('ver')) >= vkey(MINVER)]
+    if minver:
+        keep = [r for r in rows if vkey(r.get('ver')) >= vkey(minver)]
         skipped = len(rows) - len(keep)
         rows = keep
     rows = assemble(rows)
@@ -190,8 +191,8 @@ def human_stats(path):
             d['l'] += 1
             d['loss'].append(100)
     note = f'{len(rows)} echte Berichte'
-    if MINVER:
-        note += f' ab Version {MINVER} ({skipped} ältere Zeilen ausgelassen)'
+    if minver:
+        note += f' ab Version {minver} ({skipped} ältere Zeilen ausgelassen)'
     return st, note
 
 
@@ -218,7 +219,7 @@ async def main():
     lines = []
     say = lambda s='': (print(s), lines.append(s))
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(**({'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
         ctx = await b.new_context(viewport={'width': 420, 'height': 900}, service_workers='block', locale='de-DE')
         pg = await ctx.new_page()
         perr = []
@@ -267,7 +268,9 @@ async def main():
         lo, hi = TARGETS['boss_winrate']
         say(f'\n## Bosse ({TARGETS["personas"][ref]["label"]}, Ziel {int(lo*100)}–{int(hi*100)} % Siege)')
         prop = {}
-        hs, hnote = human_stats(HUMAN) if HUMAN else (None, None)
+        hs, hnote = human_stats(HUMAN, MINVER) if HUMAN else (None, None)
+        hall = human_stats(HUMAN)[0] if HUMAN and MINVER else None
+        need = TARGETS.get('min_humans', 3)
         if HUMAN:
             say(f'(Menschen: {hnote})')
         for n, d in sorted(st.items(), key=lambda x: x[1]['f']):
@@ -275,12 +278,20 @@ async def main():
             flag = ''
             hu = (hs or {}).get(n)
             htxt = ''
+            hn = hu['w'] + hu['l'] if hu else 0
             if hu and hu['w'] + hu['l'] > 0:
                 hwr = hu['w'] / (hu['w'] + hu['l'])
                 htxt = f' · Menschen {hu["w"]}/{hu["w"]+hu["l"]} ({hwr*100:.0f} %), LP-Verlust Median {median(hu["loss"])} %'
                 if abs(hwr - wr) > .25 and hu['w'] + hu['l'] >= 3:
                     htxt += ' ⚠ Bot und Menschen liegen weit auseinander, nicht nach Bot-Zahlen tunen'
-            if d['n'] >= TARGETS['min_encounters'] and '⚠' not in htxt:
+            ha = (hall or {}).get(n)
+            if ha and ha['w'] + ha['l'] > hn:
+                htxt += f' · alle Versionen {ha["w"]}/{ha["w"]+ha["l"]}'
+            # Werte nur vorschlagen, wenn genug echte Kämpfe vorliegen: Bots allein lagen zu oft daneben.
+            if d['n'] >= TARGETS['min_encounters'] and hn < need:
+                if wr < lo or (wr > hi and d['f'] % 10 == 0):
+                    flag = f' (zu wenig Menschen: {hn} von {need}, kein Vorschlag)'
+            elif d['n'] >= TARGETS['min_encounters'] and '⚠' not in htxt:
                 if wr < lo:
                     flag = ' ← zu schwer'
                     prop[n] = {'hp': round(max(.7, 1 - (lo - wr) * .6), 2), 'at': round(max(.8, 1 - (lo - wr) * .4), 2)}
@@ -306,7 +317,7 @@ async def main():
         elif prop:
             say('\nVorschläge vorhanden (mit "tune" gegenprüfen): ' + json.dumps(prop, ensure_ascii=False))
         else:
-            say('\nKeine Boss-Vorschläge: alle erreichten Bosse liegen im Zielbereich.')
+            say(f'\nKeine Boss-Vorschläge: im Zielbereich, zu weit von den Menschen entfernt oder weniger als {need} echte Kämpfe.')
 
         errs = list(dict.fromkeys((await pg.evaluate('window.__issues')) + perr))
         say(f'\n## Fehlerwächter: {len(errs)} Auffälligkeiten')
