@@ -56,13 +56,15 @@ const vd=!cur?'<span class="vd up">Freier Platz</span>':pp>=4?T_("<span class=\"
 const tr=o=>!o?'':xt?(xt[o.type]||{}).d||'':o.slot==='w'?wt(o).d:at_(o).d;
 const fav=it.slot==='w'&&P&&CLS[P.cls]&&(CLS[P.cls].fav||[]).includes(it.type)?T_(" · <span class=\"good\">Lieblingswaffe</span>"):'';
 const extra=[it.uq&&UNIQ[it.uq]?`<b>${nmAll(UNIQ[it.uq].d)}</b>`:'',it.curse?T_("<span class=\"fx-curse\">Fluch: {0} – {1}</span>",CURSES[it.curse].n,CURSES[it.curse].d):''].filter(Boolean).join('<br>');
-return `<div class="shopc" style="border-color:${RAR[it.r].c}66"><div class="sch"><span style="color:${RAR[it.r].c}">${esc(it.name)}</span>${vd}</div><div class="small dim">${RAR[it.r].n} ${slotN(it)}${fav}</div>
+return `<div class="shopc" style="border-color:${RAR[it.r].c}66"><div class="sch"><span style="color:${RAR[it.r].c}">${esc(it.name)}</span>${vd}</div><div class="small dim">${rarN(it)} ${slotN(it)}${fav}</div>
 <div class="schips">${chips}</div><div class="small dim" style="margin-top:6px">${fxc(tr(it))}</div>
 ${cur?`<div class="small dim" style="margin-top:4px">statt <span style="color:${RAR[cur.r].c}">${esc(cur.name)}</span></div>`:''}${extra?`<div class="small" style="margin-top:4px">${extra}</div>`:''}<div class="small">${brutL(it)}${setLine(it)}</div></div>`}
 function iDiff(it){const cur=P[SK[it.slot]];if(!cur)return'';
 if(XT[it.slot]){const ks=Object.keys(XL).filter(k=>(it[k]||0)!==(cur[k]||0)).slice(0,3);return ks.length?T_(" ({0} ggü. jetzt)",ks.map(k=>`${sgn((it[k]||0)-(cur[k]||0))} ${XL[k].replace('% ','%\u00a0')}`).join(', ')):''}
 return it.slot==='w'?T_(" ({0} Angriff ggü. jetzt)",sgn(it.atk-cur.atk)):T_(" ({0} Vert., {1} LP ggü. jetzt)",sgn(it.def-cur.def),sgn(it.hp-cur.hp))}
 const slotN=it=>SN[it.slot]||T_("Ausrüstung");
+// Seltenheit als gebeugtes Eigenschaftswort: „Epische Waffe“, „Seltener Helm“
+const rarN=it=>EN?nmEN(RAR[it.r].n):RAR[it.r].n+(it.slot==='h'||it.slot==='j'?'er':'e');
 
 /* ---------- Gegner ---------- */
 function soulFix(){if(localStorage.getItem(RUNSAVE))return;for(const id of (meta.soulOwn||[])){if(!UNIQ[id]||(meta.armory||[]).some(i=>i.uq===id))continue;const it=makeUnique(id,25);it.r=4;it.soul=1;it.src='Torvik';it.aid='s'+Date.now().toString(36)+ri(0,999);if(id==='vurmzahn'&&!meta.vzFix){meta.vzFix=1;it.ref=3;it.crit=(it.crit||0)+12;it.name+=' +3'}meta.armory.push(it);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",it.name,vN(it,'lag','lagen'),proA(it)))}}
