@@ -49,31 +49,35 @@ const MAPL={kampf:['Kampf'],rast:['Lagerfeuer','ausruhen oder üben'],haendler:[
 document.addEventListener('click',ev=>{const n=ev.target&&ev.target.closest&&ev.target.closest('.gmn.go');if(!n||!P||S.screen!=='doors'||!P.map)return;if(lock)return;const r=+n.dataset.r,i=+n.dataset.i;try{auInit()}catch(e){}lock=true;setTimeout(()=>{lock=false;try{mapPick(r,i)}catch(e){console.error(e)}render()},260)});
 function mapOn(nf){return!!P&&!P.tut&&!(P.side>0)&&nf>=1&&nf%5!==0}
 function mapSec(nf){return nf-((nf-1)%5)}
-function mapGen(s){const rows=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);let hd=0,rs=0,ts=0,al=0;
- const lern=!P.daily&&!P.probe&&s<10&&!(meta.gwin||[]).includes(10),lr=r=>lern&&(r===0||r===2);
- const npc=s===6&&!P.mottD&&!P.mottX&&mottTile()?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?(lern?pick([1,3]):ri(0,3)):-1;
+/* Erst die Grundkarte (hängt nur an s, dem Startwert und lern), danach, was der Spieler selbst mitbringt
+   (Schlüssel, Schatzkarte, Mott …). So haben alle mit demselben Startwert dieselben Türen. */
+function mapGen(s){const rows=[],tw=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);let hd=0,rs=0,ts=0,al=0;
+ const lern=!P.daily&&!P.probe&&s<10&&(P.seed?P.seed[0]==='a':!(meta.gwin||[]).includes(10)),lr=r=>lern&&(r===0||r===2);
  for(let r=0;r<4;r++){const f=s+r,n=r===0||r===3?2:(R()<.55?3:2),row=[];
-  for(let i=0;i<n;i++){const w=[['kampf',50],['ungewiss',32],['rast',f<3||rs?0:9],['haendler',f<3||hd||f>40?0:f<10?9:f<30?7:4],['tresorTuer',(P.keys||0)>0&&!ts?Math.min(16,6+4*P.keys):0],['altar',f>=4&&!al&&!lr(r)?(f>50?8:5):0]].filter(x=>x[1]>0);
+  for(let i=0;i<n;i++){const w=[['kampf',50],['ungewiss',32],['rast',f<3||rs?0:9],['haendler',f<3||hd||f>40?0:f<10?9:f<30?7:4],['altar',f>=4&&!al&&!lr(r)?(f>50?8:5):0]].filter(x=>x[1]>0);
    let t=(s===1&&r===0)||lr(r)?'kampf':wpick(w);
    if(i===n-1&&row.length&&row.every(x=>x.t==='kampf')&&t==='kampf'&&!(s===1&&r===0)&&!lr(r))t='ungewiss';
    if(i===n-1&&row.length&&row.every(x=>x.t!=='kampf')&&t!=='kampf')t='kampf';
-   if(t==='rast')rs=1;if(t==='haendler')hd=1;if(t==='tresorTuer')ts=1;if(t==='altar')al=1;
+   if(t==='rast')rs=1;if(t==='haendler')hd=1;if(t==='altar')al=1;if(!(s===1&&r===0)&&!lr(r))tw.push([r,i,w.reduce((a,x)=>a+x[1],0)]);
    const o={t};if(t==='kampf'){const rwL=[['waffe',22],['ruest',22],['gold',24],['splitter',20],['trank',12]].filter(x=>!lr(r)||!row.some(y=>y.rw===x[0]));o.rw=wpick(rwL)}
    if(t==='ungewiss'){o.u=wpick([['ereignis',50],['schatz',16],['geheim',10],['hinterhalt',f>=6?9:0],['amb',7],['schacht',r<=1?8:0]].filter(x=>x[1]>0));o.h=MAPS[o.u]?pick(MAPS[o.u]):pick(MAPG)}
    row.push(o)}
   if(s>40&&(r===1||r===3))row[Math.floor(R()*row.length)]={t:'anker'};
   if(s>50&&r===2&&!row.some(o=>o.t==='haendler')){const k=row.findIndex(o=>o.t!=='kampf');row[k>=0?k:0]={t:'haendler',deep:1}}
-  if(P.tmap===f){row[row.length-1]={t:'versteck'}}
-  else if(r>=2&&(P.gkey||0)>0&&s>=16&&!kA.includes(ar)&&R()<.35){kA.push(ar);P.kamA=kA;row[0]={t:'kammern'}}
-  if(r===npcR){row[row.length-1]={t:'ungewiss',u:npc,h:npc==='mott'?((npcM('mott').n||0)>0?'Motts Feuer, nach Ratte riechend':'Rauch, es riecht nach Ratte'):((npcM('sammlerin').n||0)>0?'Der Griffel der Sammlerin':'Ein Griffel kratzt über Stein')};if(npc==='mott')P.mottD=1;else P.samD=1}
   rows.push(row)}
  const ed=[];for(let r=0;r<3;r++){const a=rows[r].length,b=rows[r+1].length,e=Array.from({length:a},()=>[]);
   for(let i=0;i<a;i++){const j=Math.round(i*(b-1)/Math.max(1,a-1));e[i].push(j);const k=j+(R()<.5?1:-1);if(k>=0&&k<b&&R()<.6&&!e[i].includes(k))e[i].push(k)}
   for(let j=0;j<b;j++)if(!e.some(x=>x.includes(j))){let bi=0,bd=9;for(let i=0;i<a;i++){const d=Math.abs(i/(Math.max(1,a-1))-j/Math.max(1,b-1));if(d<bd){bd=d;bi=i}}e[bi].push(j)}
   ed.push(e)}
  for(const r of [1,3]){const ai=rows[r].findIndex(o=>o.t==='anker');if(ai>=0)ed[r-1].forEach(e=>{if(!e.includes(ai))e.push(ai)})}
+ if((P.keys||0)>0){const kw=Math.min(16,6+4*P.keys);for(const [r,i,W] of tw){if(ts||R()>=kw/(W+kw))continue;const row=rows[r];if(row[i].t==='anker'||row[i].deep||!row.some((o,j)=>j!==i&&o.t==='kampf'))continue;row[i]={t:'tresorTuer'};ts=1}}
+ const npc=P.daily||P.duel?null:s===6&&!P.mottD&&!P.mottX&&mottTile()?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?(lern?pick([1,3]):ri(0,3)):-1;
+ rows.forEach((row,r)=>{const f=s+r;
+  if(P.tmap===f){row[row.length-1]={t:'versteck'}}
+  else if(r>=2&&(P.gkey||0)>0&&s>=16&&!kA.includes(ar)&&R()<.35){kA.push(ar);P.kamA=kA;row[0]={t:'kammern'}}
+  if(r===npcR){row[row.length-1]={t:'ungewiss',u:npc,h:npc==='mott'?((npcM('mott').n||0)>0?'Motts Feuer, nach Ratte riechend':'Rauch, es riecht nach Ratte'):((npcM('sammlerin').n||0)>0?'Der Griffel der Sammlerin':'Ein Griffel kratzt über Stein')};if(npc==='mott')P.mottD=1;else P.samD=1}})
  return{s,rows,ed,pos:null,path:[]}}
-function mapGet(nf){const s=mapSec(nf);if(!P.map||P.map.s!==s)P.map=mapGen(s);return P.map}
+function mapGet(nf){const s=mapSec(nf);if(!P.map||P.map.s!==s){const r0=_rng,k=P.daily||P.seed;if(k)seedRng(k+'#map#'+s);try{P.map=mapGen(s)}finally{if(k)_rng=r0}}return P.map}
 function mapReach(M,r){if(r===0)return M.rows[0].map((_,i)=>i);const p=M.pos;if(p&&p.r===r-1)return M.ed[r-1][p.i].slice();return M.rows[r].map((_,i)=>i)}
 function mapLbl(o){if(o.t==='kampf')return[T_("Kampf"),MAPRW[o.rw]];if(o.t==='haendler'&&o.deep)return[T_("Händler"),T_("an der Kette, Ware aus der Tiefe")];if(o.t==='ungewiss')return[o.h,'ungewiss'];return MAPL[o.t]||[o.t,'']}
 function mapImg(o,ai){const m={kampf:'m1',ungewiss:'m2',rast:'m3',haendler:'m4',tresorTuer:'m5',versteck:'m7',kammern:'m8'}[o.t];if(m&&IMG[m])return m;

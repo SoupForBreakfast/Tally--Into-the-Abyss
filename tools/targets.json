@@ -43,6 +43,7 @@
     0.85
   ],
   "min_encounters": 6,
+  "min_humans": 3,
   "watch": [
     "Die Weberin des Grundes",
     "Orm, der Knüpfer",

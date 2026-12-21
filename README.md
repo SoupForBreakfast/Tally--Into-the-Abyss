@@ -45,7 +45,7 @@ Beim ersten Start fragt das Spiel, ob nach jedem Abstieg ein Laufbericht geteilt
 „Ich bin einverstanden, dass meine Laufberichte anonymisiert geteilt werden, um das Spielerlebnis zu verbessern.“
 
 - Gesendet wird nur mit Zustimmung. Die Entscheidung lässt sich jederzeit in den Einstellungen ändern.
-- Inhalt: der Laufbericht des Spiels (Etage, Todesursache, Entscheidungen, Werte) und die Version der Einwilligung.
+- Inhalt: der Laufbericht des Spiels (Etage, Todesursache, Entscheidungen, Werte, Datum des ersten Besuchs, Herkunft als Link-Art oder Name der verweisenden Website, Zahl der Spieltage) und die Version der Einwilligung.
 - Kein Name, keine E-Mail-Adresse. Eine zufällige Spieler-Nummer verbindet die Läufe eines Geräts miteinander.
 - Zeitpunkt und Version der Zustimmung werden im Spielstand des Geräts gespeichert (meta.shareAt, meta.shareV).
 - Speicherort: eine Supabase-Datenbank in Frankfurt (EU). Das Spiel darf dort nur Berichte einliefern, nicht lesen.

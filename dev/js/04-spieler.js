@@ -123,15 +123,31 @@ if(last&&last.f>=10&&last.lvl!=null&&last.lvl<last.f/4)add('BALANCE',`Stufe ${la
 const errs=r.filter(x=>x.startsWith('[FEHLER]'));if(errs.length)add('TECHNIK',`${errs.length} Fehler während des Runs (siehe oben im Verlauf).`);
 return out}
 
-function rlReport(){const r=meta.lastRun;let t=r?r.join('\n'):'';t=`=== Einstieg ===\nSpielstand: Version ${GAMEV}${GAMED?' vom '+GAMED:''}${PLAT!=='web'?' · '+PLAT:''}\nAbstieg Nr. ${meta.runs||0} · Tutorial: ${meta.tutSkip?'übersprungen':meta.tut?'gespielt':'offen'} · Erster Tod auf Etage: ${meta.fDF||'-'}\n\n`+t;if(r){const a=rlAudit(r);try{const sm=rlSum(r);if(sm){const v=rlTrend(sm);a.push(...v)}}catch(x){}t+='\n\n=== Automatische Prüfung ===\n'+(a.length?a.join('\n'):'Keine Auffälligkeiten gefunden.')}const E=meta.errs||[],T=meta.errsT||[],since=meta.lastRunT||0,ev=E.filter((x,i)=>(T[i-(E.length-T.length)]||0)>=since);t+='\n\n=== Fehlerprotokoll dieses Runs ===\n'+(ev.length?ev.join('\n'):'Keine technischen Fehler.');t+=`\n\n(${t.split('\n').length+2} Zeilen${(meta.lastRun||[]).length>=3000?', Verlauf auf die letzten 3000 Zeilen gekürzt':''})`;return t}
+function rlReport(){const r=meta.lastRun;let t=r?r.join('\n'):'';t=`=== Einstieg ===\nSpielstand: Version ${GAMEV}${GAMED?' vom '+GAMED:''}${PLAT!=='web'?' · '+PLAT:''}\nAbstieg Nr. ${meta.runs||0} · Tutorial: ${meta.tutSkip?'übersprungen':meta.tut?'gespielt':'offen'} · Erster Tod auf Etage: ${meta.fDF||'-'}\n${viaLine()}\n\n`+t;if(r){const a=rlAudit(r);try{const sm=rlSum(r);if(sm){const v=rlTrend(sm);a.push(...v)}}catch(x){}t+='\n\n=== Automatische Prüfung ===\n'+(a.length?a.join('\n'):'Keine Auffälligkeiten gefunden.')}const E=meta.errs||[],T=meta.errsT||[],since=meta.lastRunT||0,ev=E.filter((x,i)=>(T[i-(E.length-T.length)]||0)>=since);t+='\n\n=== Fehlerprotokoll dieses Runs ===\n'+(ev.length?ev.join('\n'):'Keine technischen Fehler.');t+=`\n\n(${t.split('\n').length+2} Zeilen${(meta.lastRun||[]).length>=3000?', Verlauf auf die letzten 3000 Zeilen gekürzt':''})`;return t}
 function rlParts(){const t=rlReport();if(t.length<=18000)return[t];const L=t.split('\n'),out=[];let c='';for(const l of L){if(c.length+l.length+1>17500){out.push(c);c=''}c+=(c?'\n':'')+l}if(c)out.push(c);return out.map((x,i)=>`[Teil ${i+1}/${out.length}]\n`+x)}
 function rlFile(){const t=rlReport();if(!t){log(T_("Noch kein Run-Bericht vorhanden."),'dim');return}const d=new Date(),z=n=>String(n).padStart(2,'0'),fn=`tally-bericht-${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.txt`;const blob=new Blob([t],{type:'text/plain'});const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);log(T_("Run-Bericht gespeichert: {0}. Hänge die Datei im Chat an.",fn),'good')};try{const f=new File([blob],fn,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'TALLY Run-Bericht'}).then(()=>log(T_("Run-Bericht geteilt."),'good'),e=>{if(!e||e.name!=='AbortError')dl()});return}}catch(e){}dl()}
 function devTap(){const n=Date.now();S.devT=(S.devT||[]).filter(t=>n-t<3000).concat(n);if(S.devT.length>=5){S.devT=[];meta.dev=!meta.dev;saveMeta();warnB(meta.dev?T_("Entwicklerwerkzeuge an."):T_("Entwicklerwerkzeuge aus."),'good');render()}}
 function devBox(g){if(!meta.dev)return;if(!(meta.lastRun||(meta.errs&&meta.errs.length)))return;btn(g,S.devOpen?T_("🛠 Dev-Tools schließen"):T_("🛠 Dev-Tools"),()=>{S.devOpen=!S.devOpen},{sub:S.devOpen?'':T_("Run-Bericht für die Fehlersuche"),delay:80});if(S.devOpen)rlBtns(g,T_("{0} Zeilen{1} · zum Einfügen im Chat mit Claude",meta.lastRun?meta.lastRun.length:0,meta.errs&&meta.errs.length?T_(" · {0} Fehler protokolliert",meta.errs.length):''))}
 const GAMEURL=PLAT==='itch'?'https://mightynight.itch.io/tally---into-the-abyss':'https://soupforbreakfast.github.io/Tally--Into-the-Abyss/';
+/* Links tragen ihre Herkunft (?v=, ?riss=tag, ?f=). Die itch-Seite reicht Parameter nicht an das eingebettete Spiel weiter,
+   dort steht der Startwert deshalb als Code im Text und wird im Lager eingetippt. */
+const linkTo=q=>GAMEURL+(PLAT==='itch'?'':'?'+q);
+const VIAN={lauf:'geteilter Lauf',spiel:'Spiel-Link',tag:'Riss des Tages',freund:'Herausforderung',code:'Code eines Freundes'};
+function viaLine(){const d=meta.t0?new Date(meta.t0):null;return `Erster Besuch: ${d?d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear():'-'} · über: ${VIAN[meta.via]||meta.via||'-'} · Tage gespielt: ${meta.days||0}`}
+function duelParse(t){const m=/(?:^|[?&]f=|\s)([ab][a-z0-9]{5})[.\-](\d{1,3})(?!\d)/i.exec(String(t||'').trim());return m&&+m[2]>0?{s:m[1].toLowerCase(),f:+m[2]}:null}
+/* Beim Öffnen: Herkunft einmalig merken, Herausforderung oder Tagesriss übernehmen, Adresse säubern */
+function linkIn(){try{const q=new URLSearchParams(location.search),v=q.get('v'),f=duelParse(q.get('f')),tag=q.get('riss')==='tag';
+ if(!meta.t0){let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(ref===location.hostname)ref='';
+  meta.t0=Date.now();meta.via=meta.intro||meta.runs?'vorher':/^[a-z0-9_-]{1,20}$/i.test(v||'')?v:f?'freund':tag?'tag':ref||'direkt';saveMeta()}
+ if(f){meta.duel=f;saveMeta();if(!P&&meta.tut){S.screen='hub';S.hubTab='abstieg'}}
+ else if(tag&&(meta.runs||0)>=3){S.chal='day';if(!P){S.screen='hub';S.hubTab='abstieg'}}
+ if(['v','f','riss'].some(k=>q.has(k))){['v','f','riss'].forEach(k=>q.delete(k));const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}}catch(e){}}
+function dayTxt(k){const a=String(k).split('-').map(Number),d=new Date(a[0],a[1]-1,a[2]);return EN?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):a[2]+'.'+a[1]+'.'}
+function dayTally(x){return('|'.repeat(x.floor).match(/.{1,5}/g)||[]).join(' ')+(x.floor>=x.dgoal?' ✦':x.retreat?'':'☠')}
 function shareTxt(x){const sh=x.sh||{},rc=x.recap,c=CLS[x.cls].name;
+if(x.daily)return T_("TALLY · Riss des Tages {0} · {1}\n{2}\nEtage {3} (Ziel {4})\n{5}",dayTxt(x.daily),RMODS[x.mod].n,dayTally(x),x.floor,x.dgoal,linkTo('riss=tag'));
 const head=sh.esc?T_("✦ Ich bin dem Abgrund entkommen, nach {0} Etagen.",x.floor):sh.won?T_("✦ Ich habe das Namenlose besiegt und bin bis Etage {0} gekommen.",x.floor):x.retreat?T_("⛰ Lebend zurück aus Etage {0}.",x.floor):T_("☠ Gestorben auf Etage {0}{1}.",x.floor,rc&&rc.killer?T_(", getötet von {0}",rc.killer):'');
-return T_("{0}\n{1} · Stufe {2} · {3} Gegner{4}\nSchaffst du es tiefer? TALLY – Into the Abyss\n{5}",head,c,x.lvl,x.kills,x.newBest?T_(" · neuer Rekord"):'',GAMEURL)}
+return T_("{0}\n{1} · Stufe {2} · {3} Gegner{4}\nSchaffst du es tiefer? TALLY – Into the Abyss\n{5}",head,c,x.lvl,x.kills,x.newBest?T_(" · neuer Rekord"):'',x.seed?PLAT==='itch'?GAMEURL+'\n'+T_("Code für dieselben Türen: {0}",x.seed+'-'+x.floor):linkTo('f='+x.seed+'.'+x.floor):linkTo('v=lauf'))}
 function shareCard(x){return new Promise(res=>{const sh=x.sh||{},rc=x.recap,W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
 const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  if(im){const r=Math.max(W/im.width,IH/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,(W-w)/2,(IH-h)/2,w,h)}
@@ -141,22 +157,22 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  const T=(t,y,sz,col,b,mw)=>{F(sz,b);let s=t;if(mw&&c.measureText(s).width>mw){while(s.length>4&&c.measureText(s+'…').width>mw)s=s.slice(0,-1);s=s.trimEnd()+'…'}c.fillStyle=col;c.fillText(s,W/2,y)};
  c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=12;
  if(c.letterSpacing!==undefined)c.letterSpacing='14px';T('TALLY',92,64,'#d9d6cf',1);if(c.letterSpacing!==undefined)c.letterSpacing='6px';T('INTO THE ABYSS',134,26,'#77746d');if(c.letterSpacing!==undefined)c.letterSpacing='0px';
- const hc=sh.won||sh.esc?'#d9b45a':x.retreat?'#80c784':'#d65a5a';
- T(sh.esc?T_("Dem Abgrund entkommen"):sh.won?T_("Das Namenlose ist gefallen"):x.retreat?T_("Lebend wieder oben"):T_("Unten geblieben"),640,46,hc);
+ const hc=sh.won||sh.esc||(x.daily&&x.floor>=x.dgoal)?'#d9b45a':x.retreat?'#80c784':'#d65a5a';
+ T(x.daily?T_("Riss des Tages · {0}",dayTxt(x.daily)):sh.esc?T_("Dem Abgrund entkommen"):sh.won?T_("Das Namenlose ist gefallen"):x.retreat?T_("Lebend wieder oben"):T_("Unten geblieben"),640,46,hc);
  T(T_("Etage {0}",x.floor),775,140,'#d9d6cf',1);c.shadowBlur=0;
  T(T_("{0} · Stufe {1} · {2} Gegner",CLS[x.cls].name,x.lvl,x.kills),840,38,'#d9d6cf');
  let y=900;if(x.newBest||sh.ng){T([x.newBest?'Neuer Rekord':'',sh.ng?'Neues Spiel+':''].filter(Boolean).join(' · '),y,30,'#d9b45a');y+=50}
- if(!x.retreat&&rc&&rc.killer){T(T_("Getötet von"),y+10,28,'#77746d');T(rc.killer,y+68,54,'#d65a5a',1,W-120);y+=120}
+ if(x.daily){T(RMODS[x.mod].n,y+10,34,'#d9d6cf');T(x.floor>50?T_("Ziel: Etage {0}",x.dgoal):dayTally(x),y+68,44,'#d9b45a',1,W-120);y+=120}else if(!x.retreat&&rc&&rc.killer){T(T_("Getötet von"),y+10,28,'#77746d');T(rc.killer,y+68,54,'#d65a5a',1,W-120);y+=120}
  const G=(sh.gear||[]).slice(0,5);if(G.length){y+=20;c.strokeStyle='#2b2b30';c.lineWidth=2;c.beginPath();c.moveTo(240,y);c.lineTo(W-240,y);c.stroke();y+=50;const lh=G.length>4&&y>1050?40:46;G.forEach(i=>{T(i.n,y,lh-12,RAR[i.r||0].c,0,W-160);y+=lh})}
  c.fillStyle='#0c0c0e';c.fillRect(0,H-120,W,120);c.strokeStyle='#2b2b30';c.beginPath();c.moveTo(0,H-120);c.lineTo(W,H-120);c.stroke();
  T(T_("Schaffst du es tiefer?"),H-66,34,'#d9d6cf');T(GAMEURL.replace('https://','').replace(/\/$/,''),H-26,24,'#77746d');
  cv.toBlob(b=>res(b),'image/png')};
- const k=sh.img;if(k&&IMG[k]){const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src=`img/${k}.webp`}else draw(null)})}
-async function shareGame(){const txt=T_("Ein Stein. Ein Abgrund. Wie tief kommst du?");try{if(navigator.share){await navigator.share({title:T_("TALLY – Into the Abyss"),text:txt,url:GAMEURL});return}}catch(e){if(e&&e.name==='AbortError')return}sys(copyText(txt+' '+GAMEURL)?T_("Link kopiert. Schick ihn an deine Freunde."):GAMEURL);render()}
+ const k=x.daily?'l'+(AREAS.indexOf(areaOf(x.floor))+1):sh.img;if(k&&IMG[k]){const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src=`img/${k}.webp`}else draw(null)})}
+async function shareGame(){const url=linkTo('v=spiel'),txt=T_("Ein Stein. Ein Abgrund. Wie tief kommst du?");try{if(navigator.share){await navigator.share({title:T_("TALLY – Into the Abyss"),text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}sys(copyText(txt+' '+url)?T_("Link kopiert. Schick ihn an deine Freunde."):url);render()}
 async function shareRun(){const x=S.end;if(!x)return;const txt=shareTxt(x);let blob=null;try{blob=await shareCard(x)}catch(e){}
 const fn=`riss-etage-${x.floor}.png`;
 try{if(blob&&navigator.share){const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:T_("TALLY – Into the Abyss")});return}}
- if(navigator.share){await navigator.share({text:txt,title:T_("TALLY – Into the Abyss"),url:GAMEURL});return}}catch(e){if(e&&e.name==='AbortError')return}
+ if(navigator.share){await navigator.share({text:txt,title:T_("TALLY – Into the Abyss")});return}}catch(e){if(e&&e.name==='AbortError')return}
 if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 log(copyText(txt)?T_("Bild gespeichert und Text kopiert. Schick beides an deine Freunde."):T_("Bild gespeichert."),'good')}
 function rlBtns(g,sub){btn(g,'💾 Run-Bericht als Datei',rlFile,{sub:'Vollständig, ohne Längengrenze · im Chat als Datei anhängen'});const P_=rlParts(),LC=P_.map(x=>x.split('\n').length),TOT=rlReport().split('\n').length,cut=(meta.lastRun||[]).length>=3000?' · gekürzt auf die letzten 3000 Verlaufszeilen':'';if(P_.length<2)btn(g,'📋 Run-Bericht kopieren',()=>rlCopy(0),{sub:`${TOT} Zeilen${cut}`+(sub?'<br>'+sub:'')});else{let st=1;P_.forEach((_,i)=>{const a=st,b=st+LC[i]-1;st=b+1;btn(g,`📋 Run-Bericht Teil ${i+1}/${P_.length}`,()=>rlCopy(i),{sub:`Zeilen ${a}–${b} von ${TOT}${cut}<br>`+(i?'Danach einfügen':'Zu lang für einmal · nacheinander kopieren und einfügen')})})}}
