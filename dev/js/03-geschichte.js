@@ -12,7 +12,7 @@ const QUESTS=[
 {id:'w1',t:'Schaffe einen Riss der Woche',c:()=>(meta.weeks||0)>=1,r:50},{id:'vq',t:'Bring Vargas Liste zu Ende',c:()=>meta.vq>=4,r:100},
 {id:'lift',t:'Fahr mit dem Förderkorb hoch',c:()=>!!meta.lifted,r:80},
 ];
-const rwS=b=>Math.round(b*Math.max(1,1+((typeof meta!=='undefined'&&meta.best)||0)/12));
+const rwS=b=>Math.round(b*Math.max(1,1+((typeof meta!=='undefined'&&meta.best)||0)/30));
 function checkQuests(){for(const q of QUESTS)if(!meta.quests.includes(q.id)&&q.c()){meta.quests.push(q.id);const r=rwS(q.r);meta.essence+=r;saveMeta();sys(`Auftrag erfüllt: ${q.t} · +${r} ✧`)}}
 const gName=f=>{if(f===40&&hrimT())return KALDRA;if(f>50&&f%10===5&&deepB(f))return deepB(f).n;const ai=Math.min(AREAS.length-1,Math.floor((f-1)/10));return f%10===5?TW[Math.min(4,ai)].n:AREAS[ai].boss};
 function findNote(){const left=FUNDE.filter(x=>!meta.lore.includes(x[0]));if(!left.length)return false;const [id,t,x]=pick(left);P.ess+=3;log(`Fundstück: ${t}. ${x}`,'good');unlock(id);return true}

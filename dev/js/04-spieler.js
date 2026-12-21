@@ -168,7 +168,7 @@ P.hp=maxHp()}
 const maxHp=()=>{let v=Math.round((1-.05*(P.fat||0))*(P.baseHp+P.bonus.hp+gv(P.armor,'hp')+gs('hp'))*(1+((P.bonus.hpP||0)+mp('hpP')+ul('vit')*3+Math.floor(ul('vit')/5)*5+(hasS('spiegel')?8:0)+(brutSet()?15:0))/100));if(hasS('kalt'))v=Math.round(v*.92);if(hasS('schwer'))v=Math.round(v*1.15);if(vowL('fleisch'))v=Math.round(v*(1-.1*vowL('fleisch')));if(P.voidL)v=Math.round(v*(1-P.voidL/100));if(P.wound)v=Math.round(v*.85);return Math.max(1,v)};
 const favAtk=()=>P&&P.weapon&&(CLS[P.cls].fav||[]).includes(P.weapon.type)?Math.round((P.baseAtk+P.bonus.atk+P.weapon.atk+P.rageStacks+gs('atk'))*.1):0;
 const goldAtk=()=>pCount('gold')?Math.min(12,Math.floor(P.gold/(8*(P.floor+5)))):0;
-const atkPct=()=>(P.bonus.atkP||0)+goldAtk()+mp('atkP')+ul('str')*4+Math.floor(ul('str')/5)*5+(hasS('spiegel')?8:0)+(brutSet()?15:0);
+const atkPct=()=>{const r=(P.bonus.atkP||0)+goldAtk()+mp('atkP')+ul('str')*2+Math.floor(ul('str')/5)*3+(hasS('spiegel')?8:0)+(brutSet()?15:0);return r>60?Math.round(60+(r-60)/2):r};
 const drP=()=>Math.min(60,drRaw());
 const ilvOf=it=>it?(it.ilv!=null?it.ilv:it.tier!=null&&it.forged?it.tier*10+8:null):null;
 const gsc=it=>{try{if(!P||!it||!it.armT||P.tut)return 1;const L=ilvOf(it);if(L==null)return 1;const cap=Math.max(1,P.floor);if(L<=cap)return 1;return Math.max(.15,(2+cap*.55)/(2+L*.55))}catch(e){return 1}};
