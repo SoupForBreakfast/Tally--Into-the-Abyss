@@ -6,6 +6,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
 - `dev/css/spiel.css`: alle Stile.
 - `dev/js/NN-name.js`: das Spiel, in der alten Reihenfolge zerlegt. Alle Dateien teilen sich einen globalen Namensraum.
   - 00-sprache (LANG, txApply), 00-texte-de (deutsche Erzähl- und Prüfungstexte), 00-texte-en (englische Fassung, Schlüssel = Pfad in der deutschen Tabelle; fehlt einer, bleibt Deutsch)
+  - 00-texte-ui-en (TX_UI: Texte im Code, Schlüssel = deutscher Text aus `T_("…{0}…", wert)`), 00-texte-nm-en (TX_NM: Namen und Datentexte wie Gegner, Gegenstände, Fähigkeiten; Spieldaten bleiben intern deutsch, übersetzt wird erst bei der Anzeige mit `nmEN`/`nmAll`)
   - 01-grund: Hilfen, Meta-Fortschritt (Speicherstand `meta`), Klassen (CLS)
   - 02-welt: Gebiete (AREAS), QSTORY, Bosse, Laufberichte/Supabase
   - 03-geschichte: Erzähltexte (LORE, BOUNTIES, INTRO, FUNDE, SAGA, STORIES …)
@@ -18,6 +19,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 15-anzeige-bausteine, 16-bildschirme (SCR, alle Bildschirme), 17-render
   - 19-start: Start beim Laden
 - Neue Story- oder Prüfungstexte: deutsch in 00-texte-de.js, englisch in 00-texte-en.js nachtragen. Listen nicht umsortieren, die englische Fassung zählt die Stellen mit.
+- Neue Texte im Code: `T_("Deutscher Text {0}", wert)` schreiben und die englische Fassung in 00-texte-ui-en.js eintragen. Neue Namen oder Beschreibungen in Datentabellen (n:, d:, name:) bleiben deutsche Literale (sie dienen als Schlüssel) und kommen englisch nach 00-texte-nm-en.js. Laufbericht, sim.py und balance.py bleiben deutsch.
 - Wo etwas steht: `grep -n "NAME" dev/js/*.js`, dann nur diese Datei lesen.
 
 ## Regeln
