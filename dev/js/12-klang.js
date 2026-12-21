@@ -10,7 +10,7 @@ function smpLoad(){if(smpLoading||!AU.ctx)return;smpLoading=true;const all=[...n
 /* Lautstärke angleichen: Stimmen und Ansagen stammen aus vielen Paketen. Gemessen werden die lautesten 100 ms; SBP = Spitze, damit nichts übersteuert. */
 const SBL={},SBP={},LVLG=/^(an_|gob|mlo|mhi|ghost|shade|slime|beast|giant|ogre|bite|wolf|grh?$|s[ab]$|tl$|mv$|brut|wail)/;
 function bufLvl(b,n){const d=b.getChannelData(0),w=Math.max(1,Math.round(b.sampleRate/20));let p=0,m=0,x=0;for(let i=0;i<d.length;i+=w){let s=0;const e=Math.min(d.length,i+w);for(let j=i;j<e;j++){const q=d[j]*d[j];s+=q;if(q>x)x=q}m=Math.max(m,s+p);p=s}SBP[n]=Math.sqrt(x);return Math.sqrt(m/(2*w))}
-function smpGain(g,n){const l=SBL[n];return l>0&&LVLG.test(g)?Math.min(2.2,Math.max(.45,(/^an_/.test(g)?.19:.25)/l,1.3/(SBP[n]||1))):1}
+function smpGain(g,n){const l=SBL[n];return l>0&&LVLG.test(g)?Math.min(2.2,Math.max(.45,(/^an_/.test(g)?.19:.25)/l),1.3/(SBP[n]||1)):1}
 /* Herzschlag bei eigenem niedrigem Leben (echte Aufnahme) */
 function hbLoop(){let d=1000;try{if(AU.ctx&&AU.on&&!document.hidden&&P&&P.hp>0&&(AU.lowhp||S.screen==='combat'&&E&&E.hp>0)){const f=P.hp/maxHp();if(f<.25){smp('hb',(f<.12?.7:.5)*(S.screen==='combat'?1:.6),1);d=f<.12?800:1050}}}catch(e){}setTimeout(hbLoop,d)}
 setTimeout(hbLoop,1500);
