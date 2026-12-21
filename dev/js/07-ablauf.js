@@ -94,6 +94,11 @@ function mapHTML(M,nf){const r0=nf-M.s,ai=Math.max(0,AREAS.indexOf(areaOf(nf))),
  const gi=IMG.m6?'m6':null;h+=T_("<div class=\"gmn boss far\" style=\"left:50%;top:{0}px\"><div class=\"gmc\"{1}>{2}</div><div class=\"gl1\">Wächter</div><div class=\"gl2\">Etage {3}</div></div>",Y(4)+16-46,gi?T_(" style=\"background-image:url(img/{0}.webp)\"",gi):'',gi?'':'<span>♛</span>',M.s+4);
  if(!M.pos||r0===0)h+=`<div class="gmy" style="top:22px;left:50%"></div>`;
  return h+T_("</div><div class=\"gmt\">Tippe auf einen der leuchtenden Wege.</div></div>")}
+// Linien neu zeichnen, wenn sich die Breite ändert: nach einer Erzählung im Vollbild oder beim Drehen des Handys.
+// Beobachtet wird #scene, weil die Karte darin nach dem Zeichnen noch ersetzt werden kann.
+let mapRO=null;
+function mapFit(M,nf){if(typeof ResizeObserver==='undefined')return;if(mapRO)mapRO.disconnect();
+ mapRO=new ResizeObserver(()=>{const b=document.querySelector('#scene .gmb'),v=b&&b.querySelector('.gms');if(!v){mapRO.disconnect();return}if(b.clientWidth&&(v.getAttribute('viewBox')||'').split(' ')[2]!==String(b.clientWidth))mapDraw(b,M,nf)});mapRO.observe($('#scene'))}
 function mapDraw(el,M,nf){const W=el.clientWidth,r0=nf-M.s,RH=136,sv=el.querySelector('.gms');if(!sv||!W)return;const H=90+4*RH+112;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const X=(n,i)=>W*(n===2?[28,72][i]:[16,50,84][i])/100,Y=r=>90+r*RH,cv=(x1,y1,x2,y2)=>{const m=(y1+y2)/2;return`M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`};
  let a='',b='';const used=new Set(M.path.map(p=>p.join(',')));
