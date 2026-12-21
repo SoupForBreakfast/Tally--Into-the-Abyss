@@ -170,7 +170,7 @@ const memA=f=>Math.max(0,Math.min(9,Math.floor((f-1)/10)));
 function memDrop(f,b){try{if(P&&P.tut)return true;meta.memMiss=meta.memMiss||{};const m=meta.memMiss[f]||0;if(R()<b+.1*m){meta.memMiss[f]=0;meta.memGot=[...new Set([...(meta.memGot||[]),+f])];saveMeta();return true}meta.memMiss[f]=m+1;saveMeta();return false}catch(e){return true}}
 function memWinTxt(f){const w=GLORE[f].win.slice();if(P&&P.gwDrop===false){const n0=GLORE[f].m.n,n=/^[A-ZÄÖÜ][a-zäöü]+s$/.test(n0.split(' ')[0])?n0:(({'Ewige Glut':'die ','Spindel der Weberin':'die ','Krone ohne Namen':'die ','Sternschale':'die ','Herz des Ersten Ankers':'das '})[n0]||'den ')+n0,l=w.length-1;w[l]=w[l].replace(/\n?\+[^\n]*Splitter und Gold\s*$/,'')+`\nDoch als du ${n} an dich nehmen willst, ${MEMZ[memA(f)]}\nDiesmal bleiben nur Splitter und Gold.`}return w}
 function memento(f){const M=GLORE[f].m,TY={j:'leben',h:Object.keys(XT.h)[1]||Object.keys(XT.h)[0],g:Object.keys(XT.g)[0],w:'speer',a:f===45?'mantel':'platte'};const it=buildItem(M.slot,M.type||TY[M.slot]||Object.keys(M.slot==='w'?WT:M.slot==='a'?AT:XT[M.slot])[0],3,f+3,RAR[3].m*1.15);it.name=M.n;it.src='Erinnerung an '+gName(f);it.memento=1;it.mf=f;return it}
-LORE.stimme={t:'Die Stimme im Stein',x:'Nach deinem ersten Abstieg hat der Stein zu dir gesprochen. Er sagte, auf der fünften Etage warte einer, der den Weg schon gegraben hat.'};
+LORE.stimme={t:'Die Stimme im Stein',get x(){return 'Nach deinem ersten Abstieg hat der Stein zu dir gesprochen. Er sagte, '+((meta.gwin||[]).includes(5)?'unter dem Gefällten gräbe noch einer weiter.':'auf der fünften Etage warte einer, der den Weg schon gegraben hat.')}};
 const AUSGANG=[
 'Das Ungezählte fällt auseinander, in tausend Gestalten, und keine davon steht wieder auf.\nDie Striche in der Luft verblassen, einer nach dem anderen. Dann ist es still. Zum ersten Mal ist der Abgrund wirklich still.',
 'Wo es gestanden hat, ist ein Spalt im Nichts. Kein Seil, kein Korb. Nur kalte Luft, die von irgendwo oben kommt, und ein Geruch, den du kennst. Regen. Gras. Rauch von einem Feuer, das nicht der Stein angezündet hat.',
@@ -248,7 +248,7 @@ epilog:{p:()=>EPILOG,end:()=>[{l:'Ins Lager',sub:'Der Abstieg endet',fn:()=>{unl
 gpre:{p:()=>[],end:()=>[]},
 stimme:{p:()=>['In der Nacht wachst du auf. Du liegst neben dem Stein, obwohl du dich am Feuer schlafen gelegt hast. Die anderen schlafen noch.',
 'Dann hörst du es. Eine Stimme in deiner Narbe, ganz leise, wie jemand, der durch eine Wand spricht. „Tiefer.“',
-'„Auf der fünften Etage gräbt einer. Er hat den Weg gemacht, den du jeden Morgen gehst. Er hört nicht auf.“',
+(meta.gwin||[]).includes(5)?'„Der Weg, den du jeden Morgen gehst, ist nicht zu Ende. Unter dem, den du gefällt hast, gräbt noch einer. Er hört nicht auf.“':'„Auf der fünften Etage gräbt einer. Er hat den Weg gemacht, den du jeden Morgen gehst. Er hört nicht auf.“',
 'Als du die Hand vom Stein nimmst, ist die Stimme weg. Neben dir liegt ein kleiner Haufen Splitter, der vorher nicht da war.\n+15 Seelensplitter'],end:()=>[{l:'Ins Lager',fn:()=>{unlock('stimme');meta.essence+=15;saveMeta();S.screen='hub'}}]},
 ausgang:{p:()=>AUSGANG,end:()=>[{l:'Hinausgehen',sub:'Der Run endet · alles kommt mit · doppelte Splitter',fn:()=>{unlock('ausgang');P.esc=1;meta.escaped=(meta.escaped||0)+1;saveMeta();log('Du gehst dem Licht entgegen. Hinter dir schließt sich der Spalt.','good');storyPages('epilog')}},{l:'Weiter hinab',sub:'Der Abgrund geht immer weiter',fn:()=>{unlock('ausgang');next()}}]},
 ending:{p:()=>ENDING,end:()=>[{l:'Weiter',fn:()=>{unlock('ende');next()}}]},
