@@ -1587,7 +1587,7 @@ const TX_NM={
 "Stürze":"Falls",
 "Glocke":"Bell",
 "Gong":"Gong",
-"Legendäre Funde":"Legendary finds",
+"Seltene Funde und Stufenaufstieg":"Rare finds and level up",
 "Horn der Wächter":"Guardian horn",
 "Heilung":"Healing",
 "Zündung":"Ignition",
