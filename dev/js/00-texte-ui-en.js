@@ -2044,6 +2044,8 @@ const TX_UI={
 "Vibration: aus":"Vibration: off",
 "Bei Treffern, nur auf Android":"On hits, Android only",
 "Dieses Gerät meldet keine Vibration":"This device reports no vibration support",
+"Test gesendet: Der Browser hat die Vibration angenommen":"Test sent: the browser accepted the vibration",
+"Test abgelehnt: Der Browser hat die Vibration verworfen":"Test rejected: the browser dropped the vibration",
 "Beute":"Loot",
 "Schwächere Funde: sofort verkaufen":"Weaker finds: sell instantly",
 "Schwächere Funde: still einpacken":"Weaker finds: pack quietly",
