@@ -19,6 +19,8 @@ function runPanel(){if(!S.hbOpen)return'';const L=[],z=(id,c,n,v)=>L.push(`<div 
  z('hp','c-hp',wd,`${Math.max(0,P.hp)} / ${maxHp()}`);z('atk','c-atk',T_("Angriff"),atk());z('def','c-def',T_("Verteidigung"),def());
  z('crit','fx-crit',T_("Krit-Chance"),`${crit()} %${critOver()?` ×${critMul().toFixed(1).replace('.',EN?'.':',')}`:''}`);
  if(dodge())z('dodge','fx-dodge',T_("Ausweichen"),dodge()+' %');if(lsP())z('ls','fx-ls',T_("Lebensraub"),lsP()+' %');
+ if(stunP())z('stun','fx-stun',T_("Betäubungschance"),Math.min(100,stunP())+' %');if(wp('bleed'))z('bleed','fx-bleed',T_("Blutungschance"),Math.min(100,wp('bleed'))+' %');
+ if(skillP())z('skill','c-ess',T_("Fähigkeitsschaden"),(skillP()>0?'+':'')+skillP()+' %');if(luckV())z('luck','c-gold',T_("Glück"),luckV());
  z('xp','c-xp',T_("Erfahrung"),`${P.xp} / ${P.xpNext}`);z('gold','c-gold','Gold',P.gold);z('ess','c-ess',T_("Seelensplitter"),P.ess);
  z('pot','c-pot',T_("Heiltränke"),`${P.potions} / ${potMax()}`);z('key','c-key',T_("Schlüssel im Gepäck"),P.keys||0);if(P.gkey)z('gkey','c-key',T_("Gnadenbrief"),P.gkey);
  z('fire','c-fire',T_("Zunder"),P.kindling||0);if(P.bells)z('bell','c-key',T_("Händlerglocken"),P.bells);
@@ -68,3 +70,6 @@ function roomFit(){const B=document.body;B.classList.remove('logweg');if(!barOn(
  const over=()=>Math.ceil((lg.offsetHeight?lg.getBoundingClientRect().bottom:st.getBoundingClientRect().bottom+mb)-st.getBoundingClientRect().top+barEl('hb').offsetHeight+10+pad-window.innerHeight);
  let o=over();if(o>full-min){B.classList.add('logweg');o=over()}
  let h=Math.max(min,Math.min(full,full-o));const p=S._roomF;if(p&&p.k===k)h=Math.min(h,p.h);S._roomF={k,h};if(h<full)artCut(a,full,h)}
+// Endbildschirm: Bild so weit kürzen, dass alles bis zum letzten Knopf auf eine Seite passt; reicht das nicht, entfällt es. Aufgeklapptes darf länger sein.
+function endFit(){const on=S.screen==='end';document.body.classList.toggle('ende',on);if(!on)return;const a=document.querySelector('#scene>.art.img'),d=document.querySelector('.endm');if(!a)return;
+ a.style.height='';a.style.aspectRatio='';a.style.display='';const op=d&&d.open;if(op)d.open=false;const full=a.offsetHeight;if(full){const o=document.documentElement.scrollHeight-window.innerHeight,h=full-o;if(o>0){if(h<ARTMIN)a.style.display='none';else artCut(a,full,h)}}if(op)d.open=true}
