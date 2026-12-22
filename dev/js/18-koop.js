@@ -23,13 +23,13 @@ function koopConnect(code,role){koopClose(true);K.on=true;K.code=code;K.role=rol
 function koopClose(keep){K.on=false;K.st='off';try{if(K.ws)K.ws.close()}catch(e){}try{if(K.bc)K.bc.close()}catch(e){}K.ws=null;K.bc=null;clearInterval(K.hb);if(!keep)try{localStorage.removeItem('tally_koop')}catch(e){}}
 function koopHello(){koopSend({t:'hi',nm:K.name,role:K.role});koopStatus(true)}
 function koopStatus(force){if(!K.on)return;const now=Date.now();if(!force&&now-K.lastSt<900){clearTimeout(K.stTimer);K.stTimer=setTimeout(()=>koopStatus(true),950);return}K.lastSt=now;
- const run=!!(P&&P.koop&&!P.tut);koopSend({t:'st',nm:K.name,run,cls:run&&CLS[P.cls]?CLS[P.cls].name:'',hp:run?Math.max(0,P.hp):0,max:run?maxHp():0,f:run?P.floor:0,scr:S.screen,node:run?K.node:null,down:K.down,en:run&&E&&S.screen==='combat'?E.name:'',bf:run?Math.max(0,BAG-(P.bag||[]).length):0,eh:run&&E&&S.screen==='combat'?E.hp/E.maxHp:null,rd:K.rd,rk:S.screen==='room'?S.roomKey||'':''})}
+ const run=!!(P&&P.koop&&!P.tut);koopSend({t:'st',nm:K.name,run,cls:run&&CLS[P.cls]?CLS[P.cls].name:'',hp:run?Math.max(0,P.hp):0,max:run?maxHp():0,f:run?P.floor:0,scr:S.screen,node:run?K.node:null,down:K.down,en:run&&E&&S.screen==='combat'?E.name:'',bf:run?Math.max(0,BAG-(P.bag||[]).length):0,eh:run&&E&&S.screen==='combat'?E.hp/E.maxHp:null,rd:K.rd,jn:!!K.joint,rk:S.screen==='room'?S.roomKey||'':''})}
 function koopRecv(m){if(!m||m.from===K.me||!K.on)return;const was=K.st;
  if(m.t==='hi'){K.p=Object.assign(K.p||{},{nm:m.nm,t:Date.now()});K.st='ok';koopStatus(true);if(was!=='ok')koopSend({t:'hi',nm:K.name,role:K.role})}
  else{K.p=K.p||{};K.p.t=Date.now();if(K.st!=='ok'){K.st='ok'}}
  if(m.t==='st'){const pd=K.p.down;Object.assign(K.p,m,{t:Date.now()});if(!m.run){K.p.down=false;K.pGate=0}if(was!=='ok'||pd!==m.down||['doors','kgate','kdown','koop','hub'].includes(S.screen))koopSoft()}
- else if(m.t==='map'){K.maps[m.s]=m.m;if(koopLive()&&P.map&&P.map.s===m.s&&P.map.tmp&&!P.map.pos){P.map=koopClone(m.m);if(S.screen==='doors')koopSoft()}}
- else if(m.t==='mapq'){if(K.role==='h'&&koopLive()){if(!K.maps[m.s])koopMakeMap(m.s);else koopSend({t:'map',s:m.s,m:K.maps[m.s]})}}
+ else if(m.t==='map')koopMapIn(m)
+ else if(m.t==='mapq'){if(K.role==='h'&&koopLive()){if(!K.maps[m.s]&&P.map&&P.map.s===m.s&&!P.map.tmp)K.maps[m.s]=koopClone(P.map);if(!K.maps[m.s])koopMakeMap(m.s);else koopSend({t:'map',s:m.s,m:K.maps[m.s]})}}
  else if(m.t==='pos'){K.pp={s:m.s,r:m.r,i:m.i};if(S.screen==='doors')koopSoft()}
  else if(m.t==='dmg'){if(koopLive()&&E&&K.eObj===E&&K.node===m.nk&&S.screen==='combat'){koopFlush(true);const h0=E.hp;E.hp=Math.max(0,Math.min(E.maxHp,Math.round(E.hp-m.d*E.maxHp)));K.lastF=E.hp/E.maxHp;if(h0>E.hp)log(T_("{0} trifft: {1} Schaden.",koopPN(),h0-E.hp),'good');koopSoft()}}
  else if(m.t==='down'){K.p.down=true;K.p.dn=m.nk;if(K.down){K.down=false;koopSend({t:'wipe'});log(T_("Ihr liegt beide am Boden. Der Stein holt euch zurück."),'bad');endRun(false);return render()}log(T_("{0} ist gefallen.",koopPN()),'bad');koopSoft()}
@@ -44,14 +44,35 @@ function koopRecv(m){if(!m||m.from===K.me||!K.on)return;const was=K.st;
  else if(m.t==='unvote'){K.pv=null;K.vT=0;koopSoft()}
  else if(m.t==='go'){if(koopLive()&&S.screen==='doors'&&P.map&&P.map.s===m.s&&P.floor===m.f){log(T_("Das Los entscheidet."),'dim');koopGo(m)}}
  else if(m.t==='solo'){K.pv=null;log(T_("{0} geht allein weiter.",koopPN()),'dim');koopSoft()}
- else if(m.t==='q'){const x=KQM[m.x];if(x){log(`${koopPN()}: „${x}“`,'sys');try{warnB(`${koopPN()}: ${x}`,'good')}catch(e){}}}
- else if(m.t==='pick'){if(koopLive()&&K.node===m.nk){K.pPick=m;if(K.myPick)koopRes();else koopSoft()}}
+ else if(m.t==='q'){const x=KQM[m.x];if(x){log(`${koopPN()}: ${quo(x)}`,'sys');try{warnB(`${koopPN()}: ${x}`,'good')}catch(e){}}}
+ else if(m.t==='pick'){if(koopLive()&&K.node===m.nk&&!(m.re&&(m.rd<K.rd||K.pPick))){K.pPick=m;if(K.myPick)koopRes();else koopSoft()}}
  else if(m.t==='unpick'){if(K.pPick&&K.pPick.nk===m.nk)K.pPick=null;koopSoft()}
  else if(m.t==='shopq'){if(K.role==='h'&&koopLive()&&K.node===m.nk&&P.shop&&P.shop.f===P.floor)koopSend({t:'shop',nk:K.node,sh:P.shop})}
  else if(m.t==='shop'){if(koopLive()&&K.role==='g'&&K.node===m.nk&&K.shopNk!==K.node&&m.sh&&m.sh.f===P.floor){K.shopNk=K.node;P.shop=JSON.parse(JSON.stringify(m.sh));K.soldN=P.shop.sh.soldI.length;koopShopRe()}}
  else if(m.t==='sold'){if(koopLive()&&P.shop&&P.shop.f===m.f&&K.node===m.nk){const sl=P.shop.sh.soldI;for(const i of m.i||[])if(!sl.includes(i)){sl.push(i);const it=P.shop.its[i];if(it)log(T_("{0} kauft {1}.",koopPN(),esc(it.name)),'dim')}K.soldN=sl.length;koopShopRe()}}
- else if(m.t==='kette'){K.kcP={nk:m.nk,c:m.c};koopKRes();koopSoft()}
+ else if(m.t==='kette'){if(m.re&&K.kcL&&K.kcL.nk===m.nk&&!(K.kc&&K.kc.nk===m.nk&&!K.kc.done))return koopSend({t:'kette',nk:m.nk,c:K.kcL.c});K.kcP={nk:m.nk,c:m.c};koopKRes();koopSoft()}
  else if(m.t==='bye'){K.p=null;K.st='wait';koopSoft()}}
+/* Karte vom Partner: Wer im Abschnitt schon losgelaufen ist, dessen Karte gilt. Sonst gilt die des Gastgebers.
+   (Startet der Gast zuerst, hat er sich seine Karte selbst gemacht. Ohne Abgleich liefe jeder auf einer anderen.) */
+function koopMapIn(m){const my=koopLive()&&P.map&&P.map.s===m.s?P.map:null;
+ if(my&&my.pos&&!my.tmp){if(!m.force&&JSON.stringify(my.rows)!==JSON.stringify(m.m.rows)){K.maps[m.s]=koopClone(my);koopSend({t:'map',s:m.s,m:K.maps[m.s],force:1})}return}
+ if(my&&!my.tmp&&K.role==='h'&&!m.force){K.maps[m.s]=koopClone(my);koopSend({t:'map',s:m.s,m:K.maps[m.s],force:1});return}
+ K.maps[m.s]=m.m;if(my){P.map=koopClone(m.m);K.vote=null;K.pv=null;K.vT=0;if(S.screen==='doors')koopSoft()}}
+/* Bleiben Gegner oder LP-Anteil gut 2 Sekunden verschieden (Verbindungslücke, einer kam später dazu),
+   übernimmt der Gast den Gegner des Gastgebers. Bei gleichem Gegner gilt der kleinere LP-Anteil. */
+function koopEven(){const m=K.p;if(!m||!E||K.eObj!==E||!K.joint||!m.jn||S.screen!=='combat'||m.scr!=='combat'||m.eh==null||m.node!==K.node||E.hp<=0||m.eh<=0||lock||K.wantFoe){K.eqS='';return}
+ const f=E.hp/E.maxHp,df=m.en!==E.name;if(!df&&Math.abs(f-m.eh)<.02){K.eqS='';return}const sg=m.en+m.eh+'|'+E.hp;if(K.eqS!==sg){K.eqS=sg;K.eqT=Date.now();return}
+ if(Date.now()-K.eqT<2000)return;K.eqS='';if(df){if(K.role==='g'){K.wantFoe=true;K.fq0=0;koopSend({t:'foeq',nk:K.node})}}
+ else if(m.eh<f){E.hp=Math.max(1,Math.round(m.eh*E.maxHp));K.lastF=E.hp/E.maxHp;koopSoft()}}
+/* Verlorene Nachrichten nachholen: Karte anfragen, Kampfzug und Torankunft wiederholen, dem Partner nachgehen */
+function koopAgain(){if(!K.p||koopAlone())return void(P.map&&P.map.tmp&&(P.map.tmp=0));const n=Date.now();
+ if(S.screen==='doors'&&P.map&&K.vote&&!koopGroup()&&!lock){const v=K.vote;if(K.p.node===`${v.s}:${v.r}:${v.i}`&&P.map.s===v.s&&P.floor===v.f)koopGo(v);else{K.vote=null;K.vT=0;koopSoft()}}
+ if(n-(K.agT||0)<1500)return;K.agT=n;
+ if(P.map&&P.map.tmp)koopSend({t:'mapq',s:P.map.s});
+ if(K.kc&&K.kc.me&&!K.kc.done&&S.screen==='room')koopSend({t:'kette',nk:K.kc.nk,c:K.kc.me,re:1});
+ if(S.screen==='doors'&&K.vote)koopSend({t:'vote',s:K.vote.s,r:K.vote.r,i:K.vote.i,f:K.vote.f});
+ if(S.screen==='kgate')koopSend({t:'gate',f:K.myGate});
+ if(K.myPick)koopSend({t:'pick',nk:K.node,rd:K.myPick.rd,kind:K.myPick.kind,ex:K.myPick.ex,re:1})}
 function koopSoft(){if(lock)return setTimeout(koopSoft,250);try{render()}catch(e){}}
 function koopClone(m){const c=JSON.parse(JSON.stringify(m));c.pos=null;c.path=[];c.tmp=0;return c}
 function koopMakeMap(s){const m=mapGen(s);K.maps[s]=JSON.parse(JSON.stringify(Object.assign({},m,{pos:null,path:[]})));koopSend({t:'map',s,m:K.maps[s]});return m}
@@ -60,12 +81,12 @@ const _kMapGet=mapGet;mapGet=function(nf){if(!koopLive())return _kMapGet(nf);con
  if(K.maps[s]){P.map=koopClone(K.maps[s]);return P.map}
  if(K.role==='h'||koopAlone()){P.map=koopClone(koopMakeMap(s));return P.map}
  koopSend({t:'mapq',s});P.map=mapGen(s);P.map.tmp=1;return P.map};
-const _kMapPick=mapPick;mapPick=function(r,i){if(koopLive()&&P.map&&!K.goNow&&koopGroup()){K.vote={s:P.map.s,r,i,f:P.floor};koopSend({t:'vote',s:P.map.s,r,i,f:P.floor});koopVoteCheck();return}
+const _kMapPick=mapPick;mapPick=function(r,i){if(koopLive()&&P.map&&P.map.tmp&&!koopAlone())return;/* Karte des Gastgebers ist noch unterwegs */if(koopLive()&&P.map&&!K.goNow&&koopGroup()){K.vote={s:P.map.s,r,i,f:P.floor};koopSend({t:'vote',s:P.map.s,r,i,f:P.floor});koopVoteCheck();return}
  if(koopLive()&&P.map){if(K.vote&&!K.goNow)koopSend({t:'unvote'});K.vote=null;K.pv=null;K.vT=0;K.node=`${P.map.s}:${r}:${i}`;K.joint=false;koopSend({t:'pos',s:P.map.s,r,i})}const res=_kMapPick(r,i);if(koopLive())koopStatus(true);return res};
-function koopPV(){const v=K.pv;return v&&P&&P.map&&v.s===P.map.s&&v.f===P.floor?v:null}
+function koopPV(){const v=K.pv;return v&&P&&P.map&&!P.map.tmp&&v.s===P.map.s&&v.f===P.floor&&(P.map.rows[v.r]||[])[v.i]?v:null}
 function koopVoteCheck(){const a=K.vote,b=koopPV();if(!a||!b||S.screen!=='doors'||!koopLive())return;if(a.r===b.r&&a.i===b.i)return koopGo(a);
  if(a.r===2&&b.r===2){log(T_("Ihr trennt euch an der Gabelung. Eine Etage weiter trefft ihr euch wieder."),'sys');return koopGo(a,1)}if(!K.vT)K.vT=Date.now()}
-function koopGo(v,split){if(lock)return setTimeout(()=>koopGo(v,split),200);K.vote=null;K.pv=null;K.vT=0;if(split)K.fork=P.map.s;K.goNow=1;try{mapPick(v.r,v.i)}catch(e){console.error(e)}K.goNow=0;render()}
+function koopGo(v,split){if(lock)return setTimeout(()=>koopGo(v,split),200);K.vote=null;K.pv=null;K.vT=0;if(split)K.fork=P.map.s;K.grp=split?null:`${P.map.s}:${v.r}:${v.i}`;K.goNow=1;try{mapPick(v.r,v.i)}catch(e){console.error(e)}K.goNow=0;render()}
 const _kReach=mapReach;mapReach=function(M,r){if(koopLive()&&K.fork===M.s&&r===3)return M.rows[3].map((_,i)=>i);return _kReach(M,r)};
 function koopSeed(){return koopLive()&&K.node?K.code+'#'+P.floor+'#'+K.node:null}
 /* Tor: am Wächter trefft ihr euch */
@@ -73,7 +94,7 @@ const _kAdv=advance;advance=function(){if(koopLive()){const nf=P.floor+1;if(nf%5
 function koopGateGo(){const nf=K.myGate;K.gate=nf;K.node='b'+nf;K.joint=false;koopSend({t:'gate',f:nf});_kAdv();koopStatus(true);render()}
 /* Gemeinsamer Kampf: Gegner-LP als Anteil abgleichen */
 function koopFlush(silent){if(!E||K.eObj!==E)return;const f=E.hp/E.maxHp,d=K.lastF-f;if(Math.abs(d)>1e-6){K.lastF=f;if(K.joint)koopSend({t:'dmg',nk:K.node,d})}}
-function koopTick(){if(!koopLive())return;const same=K.p&&!koopAlone()&&K.p.node&&K.p.node===K.node;
+function koopTick(){if(!koopLive())return;koopAgain();koopEven();const same=K.p&&!koopAlone()&&K.p.node&&K.p.node===K.node;
  if(S.screen==='combat'&&E){if(K.eObj!==E){K.eObj=E;P.kcov=0;K.wantFoe=false;K.myPick=null;K.rd=0;if(K.pPick&&K.pPick.nk!==K.node)K.pPick=null;K.joint=!!K.node&&(same||String(K.node)[0]==='b'&&K.pGate===P.floor);if(K.joint){const late=same&&K.p.scr==='combat'&&K.p.eh!=null&&K.p.eh<1;if(late||K.role==='g'){K.wantFoe=true;koopSend({t:'foeq',nk:K.node})}E.maxHp=Math.round(E.maxHp*KFAC);E.hp=Math.round(E.hp*KFAC);E.atk=Math.round(E.atk*KATK);if(same&&K.p.scr==='combat')K.rd=K.p.rd||0;if(same&&K.p.eh!=null&&K.p.eh<1)E.hp=Math.max(1,Math.round(E.maxHp*K.p.eh));log(T_("Ihr kämpft zu zweit. {0} hält mehr aus.",E.name),'sys');koopSoft()}K.lastF=E.hp/E.maxHp}
   else{if(!K.joint&&same&&E.hp>0){K.joint=true;if(K.p.scr==='combat'&&K.p.eh!=null&&K.p.eh<1){K.wantFoe=true;koopSend({t:'foeq',nk:K.node})}E.maxHp=Math.round(E.maxHp*KFAC);E.hp=Math.round(E.hp*KFAC);E.atk=Math.round(E.atk*KATK);if(K.p.scr==='combat')K.rd=Math.max(K.rd,K.p.rd||0);if(K.p.eh!=null&&K.p.eh<1)E.hp=Math.max(1,Math.round(E.maxHp*Math.min(K.p.eh,E.hp/E.maxHp)));K.lastF=E.hp/E.maxHp;log(T_("{0} kommt dazu.",koopPN()),'sys');koopSoft()}koopFlush()}
   if(K.wantFoe){if(!K.fq0)K.fq0=Date.now();if(Date.now()-K.fq0>8000){K.wantFoe=false;K.fq0=0}else if(Date.now()-(K.fqT||0)>900){K.fqT=Date.now();koopSend({t:'foeq',nk:K.node})}}else K.fq0=0;
@@ -85,7 +106,7 @@ function koopTick(){if(!koopLive())return;const same=K.p&&!koopAlone()&&K.p.node
 /* Gemeinsame Runden: beide wählen, dann wird zusammen ausgeführt */
 function koopRound(){return koopLive()&&S.screen==='combat'&&E&&K.joint&&E.hp>0&&K.eObj===E&&koopWith()&&K.p.node===K.node&&K.p.scr==='combat'}
 function koopTgt(rd){return(koopH(K.code+'|'+K.node+'|'+rd)&1)?'h':'g'}
-function koopKN(k){return k==='atk'?T_("Angriff"):k==='def'?T_("Abwehren"):k==='potion'?T_("Heiltrank"):k==='skill'?CLS[P.cls].skill.name:k==='none'?T_("Aufheben"):T_("Gelegenheit")}
+function koopKN(k){return k==='atk'?T_("Angriff"):k==='def'?T_("Abwehren"):k==='potion'?cap1(T_("Heiltrank")):k==='skill'?CLS[P.cls].skill.name:k==='none'?T_("Aufheben"):T_("Gelegenheit")}
 const _kAct=act;act=function(kind){if(K.resolving||kind==='flee'||!koopRound())return _kAct(kind);
  K.myPick={rd:K.rd,kind,ex:K.ex||''};K.ex='';koopSend({t:'pick',nk:K.node,rd:K.myPick.rd,kind,ex:K.myPick.ex});koopRes();if(K.myPick)render()};
 function koopRes(force){const m=K.myPick;if(!m)return;if(lock)return setTimeout(()=>koopRes(force),200);const both=koopRound()&&K.pPick;if(!both&&!force&&koopRound())return;
@@ -105,12 +126,13 @@ function koopRevived(by){K.down=false;P.hp=Math.max(1,Math.round(maxHp()*KREV));
 function koopRevBtn(g,inFight){btn(g,T_("✚ {0} aufheben",koopPN()),()=>{if(inFight){K.gaveRev=E;koopSend({t:'rev'});log(T_("Du ziehst {0} hoch.",koopPN()),'good');K.p.down=false;act('none')}else{const c=Math.round(maxHp()*KCOST);P.hp=Math.max(1,P.hp-c);koopSend({t:'rev'});K.p.down=false;log(T_("Du ziehst {0} hoch. −{1} LP",koopPN(),c),'good')}},{cls:'big rar2',delay:400,sub:inFight?T_("Kostet deinen Zug · einmal pro Kampf · steht mit {0} % LP auf",Math.round(KREV*100)):T_("Kostet {0} % deiner LP · steht mit {1} % LP auf",Math.round(KCOST*100),Math.round(KREV*100))})}
 function koopShopRe(){if(S.screen==='room'&&S.roomKey==='haendler'){try{roomHaendler()}catch(e){}}koopSoft()}
 /* Zweier-Ereignis: die Kette über dem Abgrund */
-function koopKette(){if(!koopTog()||P.floor<3)return false;if(koopH(koopSeed()+'#kette')%100>=35)return false;K.kc={nk:K.node,me:null,done:0,t:Date.now()};
+/* K.grp: Feld, das beide gerade gemeinsam gewählt haben. Der Schnellere weiß sonst noch nicht, dass der andere mitkommt. */
+function koopKette(){if(!(koopTog()||koopWith()&&K.node&&K.grp===K.node)||P.floor<3)return false;if(koopH(koopSeed()+'#kette')%100>=35)return false;K.kc={nk:K.node,me:null,done:0,t:Date.now()};
  room(T_("Über dem Abgrund spannt sich eine rostige Kette von Wand zu Wand. In der Mitte hängt ein Bündel, verschnürt mit Lederriemen. Einer muss klettern. Einer muss halten."),()=>{const c=K.kc,pc=K.kcP&&K.kcP.nk===c.nk?K.kcP.c:null;
   if(c.done)return[{l:T_("Weitergehen"),fn:()=>{K.kc=null;next()}}];
   if(!c.me)return[{l:T_("Ich klettere"),sub:T_("Du holst das Bündel"),fn:()=>koopKC('k')},{l:T_("Ich halte"),sub:T_("Du sicherst die Kette"),fn:()=>koopKC('h')}];
-  const gone=koopAlone()||K.p.node!==c.nk||Date.now()-c.t>45000;return[{l:pc?'…':T_("Warte auf {0} …",koopPN()),sub:pc?'':T_("{0}. {1} entscheidet noch.",c.me==='k'?T_("Du kletterst"):T_("Du hältst"),koopPN()),dis:true,fn:()=>{}},...(gone?[{l:T_("Allein weitergehen"),sub:T_("Ohne Hilfe kommst du nicht heran"),fn:()=>{K.kc=null;next()}}]:[])]},'kette');return true}
-function koopKC(c){if(!K.kc)return;K.kc.me=c;koopSend({t:'kette',nk:K.kc.nk,c});koopKRes()}
+  const gone=koopAlone()||K.p.scr==='kgate'||K.p.node!==c.nk&&Date.now()-c.t>4000||Date.now()-c.t>45000;return[{l:pc?'…':T_("Warte auf {0} …",koopPN()),sub:pc?'':T_("{0}. {1} entscheidet noch.",c.me==='k'?T_("Du kletterst"):T_("Du hältst"),koopPN()),dis:true,fn:()=>{}},...(gone?[{l:T_("Allein weitergehen"),sub:T_("Ohne Hilfe kommst du nicht heran"),fn:()=>{K.kc=null;next()}}]:[])]},'kette');return true}
+function koopKC(c){if(!K.kc)return;K.kc.me=c;K.kcL={nk:K.kc.nk,c};koopSend({t:'kette',nk:K.kc.nk,c});koopKRes()}
 function koopKRes(){const c=K.kc;if(!c||c.done||!c.me||!K.kcP||K.kcP.nk!==c.nk)return;const pc=K.kcP.c;c.done=1;K.kcP=null;
  if(c.me==='k'&&pc==='h'){const g=goldAmt(3);P.gold+=g;log(T_("{0} hält die Kette. Du hangelst dich hinaus und schneidest das Bündel los: {1} Gold.",koopPN(),g),'goldt')}
  else if(c.me==='h'&&pc==='k'){const g=goldAmt(1.2);P.gold+=g;log(T_("Du hältst die Kette, {0} klettert. Ihr teilt: {1} Gold für dich.",koopPN(),g),'goldt')}
