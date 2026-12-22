@@ -15,8 +15,7 @@ const proN=it=>EN?(nounOf(it)[1]==='p'?'they':'it'):({m:'er',f:'sie',n:'es',p:'s
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function curseItem(it,ck){it.curse=ck||pick(Object.keys(CURSES));for(const k of ['atk','def','hp','crit','dodge','ls','gold','skill','bleed','stun'])if(it[k])it[k]=Math.round(it[k]*1.5);it.name+=' (verflucht)';return it}
 function genItem(...a){const it=genItem0(...a);try{if(P&&!P.tut&&!P.noPity&&it){const d=P.drops=P.drops||{n:0,r:[0,0,0,0,0],s:{}};d.n++;d.r[Math.min(4,it.r||0)]++;d.s[it.slot]=(d.s[it.slot]||0)+1}}catch(e){}try{if(P&&!P.tut&&!P.noPity){const act=setAct();if(act){if(it.set===act)P.setPity=0;else P.setPity=Math.min(12,(P.setPity||0)+1)}}}catch(e){}return it}
-const uqOn=k=>{const i=P&&P[SK[k]];return !!(i&&UNIQ[i.uq]&&UNIQ[i.uq].r4)};
-function genItem0(boost=0,minR=0,src=null,not=[]){if(!P.tut&&not.length<3)for(const k of ['w','a'])if(uqOn(k)&&!not.includes(k)&&R()<.7)not=not.concat(k);const f=Math.max(1,P.floor),luck=luckV()+boost*3,x=R()*100;
+function genItem0(boost=0,minR=0,src=null,not=[]){const f=Math.max(1,P.floor),luck=luckV()+boost*3,x=R()*100;
 let r=0;if(x<.4+luck*.25)r=3;else if(x<3+luck*.8)r=2;else if(x<20+luck*1.8)r=1;r=Math.max(r,minR);
 const m=RAR[r].m*(.9+R()*.2);
 const noW=!P.tut&&P.floor<=3&&!P.weapon&&!(P.bag||[]).some(b=>b&&b.slot==='w');const eb=k=>!P.tut&&P.floor<=10&&!P[SK[k]]&&!(P.bag||[]).some(b=>b&&b.slot===k)?2.5:1;const sw=[['w',noW?200:30],['a',22*eb('a')],['h',16*eb('h')],['g',16*eb('g')],['j',16*eb('j')]].filter(x=>!not.includes(x[0]));
@@ -31,9 +30,15 @@ const xStats=it=>Object.keys(XL).filter(k=>it[k]).map(k=>`+${it[k]} ${XL[k]}`).j
 function setTog(ev){try{ev.stopPropagation();ev.preventDefault()}catch(e){}S.setX=!S.setX;render()}
 const setBox=(h,b)=>`<span class="setl"><span class="setT" onclick="setTog(event)">${h} <span class="setA">${S.setX?T_("▾ zuklappen"):T_("▸ Boni")}</span></span>${S.setX?'<br>'+b:''}</span>`;
 const setLine=it=>(it.set&&SETS[it.set]?setBox(T_("<b>Set {0}</b> {1}/5",SETS[it.set].n,setN(it.set)),T_("<span class=\"dim\">Angelegt kommen weitere Teile dieses Sets öfter.</span><br>{0}2: {1}<br>3: {2}<br>4: {3}<br>5: <b>{4}</b>{5}",uqN()&&it.set===setAct0()?T_("<span class=\"dim\">davon {0} durch Einzigartige</span><br>",Math.min(uqN(),setN(it.set))):'',SETS[it.set].d2,SETS[it.set].d3,SETS[it.set].d4,SETS[it.set].d5,setSc()>1.04?T_("<br><span class=\"dim\">Feste Werte wachsen mit der Tiefe: ×{0}</span>",setSc().toFixed(1).replace('.',',')):'')):'');
+const lernT=(t,r)=>{const v=lernV(t,r),D={crit:()=>T_("+{0} % Krit",v.crit),bleed:()=>T_("{0} % Blutung",v.bleed),pierce:()=>T_("ignoriert {0} % der Rüstung",v.pierce),stun:()=>T_("{0} % Betäubung",v.stun),ls:()=>T_("{0} % Lebensraub",v.ls),dbl:()=>T_("{0} % Chance auf einen zweiten Hieb",v.dbl),skill:()=>T_("+{0} % Fähigkeitsschaden",v.skill)};return Object.keys(v).map(k=>D[k]()).join(', ')};
+// Drei Brutwaffen bluten schon bei jedem Treffer, eine Axt bringt ihnen nichts bei
+const lernOk=it=>!!(P&&!P.tut&&it&&it.slot==='w'&&!it.soul&&!it.memento&&!it.lock&&P.weapon&&P.weapon.soul&&!(it.type==='axt'&&['vurmzahn','wurmkiefer','schlundsense'].includes(P.weapon.uq)));
+// Lohnt sich ein Opfer? Dann darf der Beutefilter die Waffe nicht wegräumen
+const lernUp=it=>lernOk(it)&&(!P.lern||(it.r||0)>P.lern.r||(it.r||0)===P.lern.r&&it.type!==P.lern.t);
+function lernBtn(g,it,done){if(!lernOk(it))return;btn(g,T_("Der Seelenwaffe opfern"),()=>{P.lern={t:it.type,r:it.r||0};log(T_("{0} zerfällt. Deine Seelenwaffe lernt: {1}.",it.name,lernT(it.type,it.r)),'goldt');try{if(P.rl)P.rl.push('## Geopfert (Etage '+P.floor+'): '+it.name+' für '+P.weapon.name)}catch(e){}done()},{sub:T_("Bis zum Ende des Abstiegs: {0}",lernT(it.type,it.r))+(P.lern?T_(" · ersetzt {0}",lernT(P.lern.t,P.lern.r)):'')})}
 const soulL=it=>it&&it.soul&&!/seelengebunden/.test((UNIQ[it.uq]||{}).d||'')?T_("<b class=\"goldt\">Seelengebunden</b> · "):'';
 const iStats=it=>soulL(it)+iStats0(it)+(it&&it.memento?memInfo(it):'');
-const iStats0=it=>brutL(it)+setLine(it)+(it.curse?T_("<span class=\"fx-curse\">Fluch: {0} – {1}</span>",CURSES[it.curse].n,CURSES[it.curse].d):'')+(XT[it.slot]?(it.uq&&UNIQ[it.uq]?`<b>${nmAll(UNIQ[it.uq].d)}</b> · `:'')+xStats(it):(it.uq?`<b>${nmAll(UNIQ[it.uq].d)}</b> · `:'')+(it.slot==='w'?T_("+{0} Angriff · {1}{2}",it.atk,wt(it).d,P&&CLS[P.cls]?((CLS[P.cls].fav||[]).includes(it.type)?T_(" · <span class=\"good\">Lieblingswaffe: +10 % Angriff</span>"):T_(" · <span class=\"dim\">Keine Lieblingswaffe ({0})</span>",CLS[P.cls].fav.map(t=>nmEN(WT[t].n)).join(', '))):'')+(it.crit?T_(" · Bonus: +{0} % Krit",it.crit):'')+(it.ls?T_(" · Bonus: {0} % Lebensraub",it.ls):'')+(it.stun?T_(" · Bonus: {0} % Betäubung",it.stun):''):T_("+{0} Verteidigung · +{1} LP · {2}",it.def,it.hp,at_(it).d)));
+const iStats0=it=>brutL(it)+setLine(it)+(it.curse?T_("<span class=\"fx-curse\">Fluch: {0} – {1}</span>",CURSES[it.curse].n,CURSES[it.curse].d):'')+(XT[it.slot]?(it.uq&&UNIQ[it.uq]?`<b>${nmAll(UNIQ[it.uq].d)}</b> · `:'')+xStats(it):(it.uq?`<b>${nmAll(UNIQ[it.uq].d)}</b> · `:'')+(it.slot==='w'?T_("+{0} Angriff · {1}{2}",it.atk,wt(it).d,P&&CLS[P.cls]?((CLS[P.cls].fav||[]).includes(it.type)?T_(" · <span class=\"good\">Lieblingswaffe: +10 % Angriff</span>"):T_(" · <span class=\"dim\">Keine Lieblingswaffe ({0})</span>",CLS[P.cls].fav.map(t=>nmEN(WT[t].n)).join(', '))):'')+(lernOn(it)?T_(" · <b class=\"goldt\">Gelernt: {0}</b>",lernT(P.lern.t,P.lern.r)):'')+(it.crit?T_(" · Bonus: +{0} % Krit",it.crit):'')+(it.ls?T_(" · Bonus: {0} % Lebensraub",it.ls):'')+(it.stun?T_(" · Bonus: {0} % Betäubung",it.stun):''):T_("+{0} Verteidigung · +{1} LP · {2}",it.def,it.hp,at_(it).d)));
 const iValue=it=>Math.round((8+P.floor*2)*(it.r+1));
 const BAG0=6;let BAG=6;
 function equip(it){try{const sl=it.slot,ty=it.type;smp(sl==='w'?'wequip':sl==='a'?(ty==='platte'||ty==='kette'?'chain':'cloth'):sl==='h'?'metal':sl==='j'?'beads':'cloth',.45)}catch(e){}const k0=SK[it.slot];if(P[k0]&&P[k0].curse&&P[k0]!==it){log(T_("Der Fluch lässt dich nicht los. {0} {1}, wo {2} {3}.",cap1(shortN(P[k0])),nounOf(P[k0])[1]==='p'?'bleiben':'bleibt',proN(P[k0]),nounOf(P[k0])[1]==='p'?'sind':'ist'),'bad');return false}
@@ -71,10 +76,11 @@ const rarN=it=>EN?nmEN(RAR[it.r].n):RAR[it.r].n+(it.slot==='h'||it.slot==='j'?'e
 
 /* ---------- Gegner ---------- */
 // Teile, die es nur einmal gibt, sind seelengebunden
-const oneOff=it=>!!it&&(it.uq==='harrek'||it.uq==='mott'||/^Vargas Klinge/.test(it.name||''));
-const oneSoul=L=>{for(const it of L||[])if(oneOff(it)&&!it.soul){it.soul=1;delete it.lock}};
+const oneOff=it=>!!it&&(it.uq==='harrek'||it.uq==='mott'||it.uq==='varga');
+const oneSoul=L=>{for(const it of L||[]){if(it&&!it.uq&&/^Vargas Klinge/.test(it.name||'')){it.uq='varga';it.crit=Math.max(it.crit||0,6);it.ls=Math.max(it.ls||0,4);delete it.forged;delete it.tier;delete it.ilv;uqSet(it,P?P.floor:meta.best||0)}
+if(oneOff(it)){it.r=4;if(!it.soul){it.soul=1;delete it.lock}}}};
 const soulAdd=id=>{meta.soulOwn=[...new Set([...(meta.soulOwn||[]),id])]};
-function vargaSword(){const it=forgeItem('w','schwert',4,3);it.name='Vargas Klinge';it.tier=4;it.soul=1;it.src='Varga';return it}
+function vargaSword(){const it=makeUnique('varga',Math.max(5,meta.best||0));it.soul=1;it.src='Varga';it.aid='s'+Date.now().toString(36)+ri(0,999);soulAdd('varga');return it}
 // Höchstens zwei Teile pro Abstieg, nur das Brut-Set darf zu dritt mit
 const takeOk=L=>L.length<=2||L.length===3&&L.every(brutP);
 const takeMax=()=>new Set((meta.armory||[]).filter(brutP).map(i=>i.slot)).size>=3?3:2;
@@ -83,8 +89,9 @@ const armMax=()=>6+((meta.wk||{}).erlo?2:0);
 function refBack(L){let g=0;const m={};for(const it of L)if(it&&!it.soul&&it.armT)for(let n=0;n<(it.ref||0);n++){const c=refCost(it,n);g+=c.g/2;m[c.k]=(m[c.k]||0)+c.q/2}g=Math.round(g);if(!g)return null;
 meta.gold=(meta.gold||0)+g;meta.mats=meta.mats||{};for(const k in m)meta.mats[k]=(meta.mats[k]||0)+m[k];return[T_("{0} Gold",g),...Object.keys(m).map(k=>m[k]+'× '+nmEN(MATS[k].n))].join(', ')}
 function soulFix(){if(localStorage.getItem(RUNSAVE))return;oneSoul(meta.armory);if((meta.kamW||[]).includes(1)&&!(meta.soulOwn||[]).includes('harrek'))soulAdd('harrek');
-if((meta.rank||0)>=5&&!(meta.armory||[]).some(i=>/^Vargas Klinge/.test(i.name||''))){const v=vargaSword();soulBack(v);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",v.name,vN(v,'lag','lagen'),proA(v)))}
-for(const id of (meta.soulOwn||[])){if(!UNIQ[id]||(meta.armory||[]).some(i=>i.uq===id))continue;const it=makeUnique(id,25);it.r=oneOff(it)?3:4;it.soul=1;if(id==='harrek'&&WT[meta.harT]&&meta.harT!=='hammer'){it.atk=Math.round(it.atk/WT.hammer.m*WT[meta.harT].m);it.type=meta.harT}it.src='Torvik';it.aid='s'+Date.now().toString(36)+ri(0,999);if(id==='vurmzahn'&&!meta.vzFix){meta.vzFix=1;it.ref=3;it.crit=(it.crit||0)+12;it.name+=' +3'}meta.armory.push(it);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",it.name,vN(it,'lag','lagen'),proA(it)))}}
+if((meta.rank||0)>=5)soulAdd('varga');{const m=npcM('mott');if(m.dead||m.cold)soulAdd('mott')}
+if(!meta.seelW){meta.seelW=1;for(const it of meta.armory||[])uqSet(it,meta.best||0);saveMeta()}
+for(const id of (meta.soulOwn||[])){if(!UNIQ[id]||(meta.armory||[]).some(i=>i.uq===id))continue;const it=makeUnique(id,25);it.soul=1;if(id==='harrek'&&WT[meta.harT]&&meta.harT!=='hammer'){it.atk=Math.round(it.atk/WT.hammer.m*WT[meta.harT].m);it.type=meta.harT}it.src='Torvik';it.aid='s'+Date.now().toString(36)+ri(0,999);if(id==='vurmzahn'&&!meta.vzFix){meta.vzFix=1;it.ref=3;it.crit=(it.crit||0)+12;it.name+=' +3'}meta.armory.push(it);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",it.name,vN(it,'lag','lagen'),proA(it)))}}
 const armN=()=>(meta.armory||[]).filter(i=>!i.soul).length;
 function soulBack(it){meta.armory=meta.armory||[];if(!it.aid)it.aid='s'+Date.now().toString(36)+ri(0,999);if(!meta.armory.some(a=>a.aid===it.aid))meta.armory.push(it)}
 const VURMI='Der Boden unter dem Tor gibt nach. Wo der Wächter stehen sollte, bricht etwas Langes, Bleiches aus dem Fels, mit einem Maul voller Zahnringe. Derselbe Schrei wie damals in Brakks Grube, nur nah.';
