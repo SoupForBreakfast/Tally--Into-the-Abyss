@@ -1704,5 +1704,13 @@ const TX_NM={
 "die Reihenfolge zählt":"the order matters",
 "dem Raum hinter den drei Zeichen":"the room behind the three signs",
 "Till":"Till",
-"Wiebke":"Wiebke"
+"Wiebke":"Wiebke",
+"Krume":"Crumb",
+"Tinte":"Ink",
+"Grubenratte":"Pit rat",
+"Streuner":"Stray",
+"Rabe":"Raven",
+"Findet Gold und manchmal einen Wurfgegenstand · lenkt Angriffe ab":"Finds gold and sometimes a throwing item · distracts attacks",
+"Beißt bei jedem Angriff mit · fängt manchmal einen Schlag ab":"Bites along with every attack · sometimes catches a blow",
+"Stürzt sich auf Gegner, der erste Schlag geht oft fehl":"Dives at enemies, the first blow often misses"
 };
