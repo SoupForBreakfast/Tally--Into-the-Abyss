@@ -21,13 +21,15 @@ const NMF=new Map();
 function nmFix(g,n){if(EN&&g&&g!==n&&(/^(Der|Die|Das) |, /.test(n)||/^von /.test(g))){const v=nmEN(n);if(v!==n)NMF.set(g,v.replace(/^The /,'the '))}return g}
 function nmEN(x){if(!EN||typeof x!=='string'||!x)return x;const fx=NMF.get(x);if(fx!==undefined)return fx;const c=NMC.get(x);if(c!==undefined)return c;const r=nmEN0(x);if(NMC.size>3000)NMC.clear();NMC.set(x,r);return r}
 function nmHas(x){return typeof TX_NM!=='undefined'&&TX_NM[x]!=null?TX_NM[x]:typeof TX_UI!=='undefined'&&TX_UI[x]!=null&&!/\{\d+\}/.test(x)?TX_UI[x]:null}
+// Zweites „of“ vermeiden: „Ring of Focus of Ash“ wird „Ashen Ring of Focus“ (Heiko 22.12.)
+const OFADJ={'of Ash':'Ashen','of Silence':'Silent','of the Fallen':'Fallen','of the Dawn':'Dawn','of the Depths':'Deep','of the Abyss':'Abyssal','of the Storm':'Storm','of the Wanderer':'Wanderer’s','of the Wolf':'Wolf','of Dragonbone':'Dragonbone','of Moonsteel':'Moonsteel','of Black Iron':'Black Iron'};
 function nmEN0(x){let v=nmHas(x);if(v!=null)return v;let m;
  if((m=/^(.+), (den|dem|des) (.+)$/.exec(x))){const v=nmHas(m[1]+', '+(m[2]==='des'?'der':m[2]==='dem'?'der':'der')+' '+m[3].replace(/s$/,''))||nmHas(m[1]+', der '+m[3])||nmHas(m[1]+', die '+m[3]);if(v!=null)return v}
  if((m=/^(.*\S) vs\. now$/.exec(x))){const a=nmAll(m[1]);if(a!==m[1])return a+' vs. now'}
  if((m=/^(.+?)((?: (?:\+\d+|⛓\d+|✓))+)$/.exec(x))){const a=nmEN(m[1]);return a+m[2]}
  if((m=/^(.+) \(verflucht\)$/.exec(x)))return nmEN(m[1])+' (cursed)';
  if((m=/^(Grab von|Erinnerung an) (.+)$/.exec(x)))return(m[1]==='Grab von'?'Grave of ':'Memory of ')+nmEN(m[2]);
- if(!/, (?!der |die |das )/.test(x)){const re=/ (?=(?:der|des|aus) )/g,ps=[];while((m=re.exec(x)))ps.push(m.index);for(let i=ps.length-1;i>=0;i--){const L=x.slice(0,ps[i]),Rr=x.slice(ps[i]+1);let b=nmHas(Rr);if(b==null&&/^aus /.test(Rr)){const q=nmHas(Rr.slice(4));if(q!=null)b='of '+q;else if((m=/^aus ([^,·:]+?)s? Nachlass$/.exec(Rr)))b='from '+m[1]+'’s estate'}if(b==null)continue;const a=nmEN(L);if(a!==L||nmHas(L)!=null)return a+' '+b}}
+ if(!/, (?!der |die |das )/.test(x)){const re=/ (?=(?:der|des|aus) )/g,ps=[];while((m=re.exec(x)))ps.push(m.index);for(let i=ps.length-1;i>=0;i--){const L=x.slice(0,ps[i]),Rr=x.slice(ps[i]+1);let b=nmHas(Rr);if(b==null&&/^aus /.test(Rr)){const q=nmHas(Rr.slice(4));if(q!=null)b='of '+q;else if((m=/^aus ([^,·:]+?)s? Nachlass$/.exec(Rr)))b='from '+m[1]+'’s estate'}if(b==null)continue;const a=nmEN(L);if(a!==L||nmHas(L)!=null)if(/ of /.test(a)&&/^of /.test(b)){const r=/^((?:Common|Rare|Epic|Legendary|Unique) )?(.*)$/.exec(a);return(r[1]||'')+(OFADJ[b]||b.slice(3).replace(/^the /,''))+' '+r[2]}return a+' '+b}}
  if((m=/^(Gewöhnlich|Selten|Episch|Legendär|Einzigartig|Common|Rare|Epic|Legendary|Unique)e? (.+)$/.exec(x))){const a=nmHas(m[1])||(/^[CRELU]/.test(m[1])&&!/^(Episch|Legendär|Einzig)/.test(m[1])?m[1]:null),b=nmEN(m[2]);if(a!=null&&(b!==m[2]||nmHas(m[2])!=null))return a+' '+b}
  if((m=/^([+−-]?\d+(?:[.,]\d+)?(?: ?%)?) (.+)$/.exec(x))){let b=nmHas(m[2]);if(b!=null){if(/^[A-Z][a-z]/.test(b))b=/^[A-Z][a-z]+( [A-Z][a-z]+)+$/.test(b)?b.toLowerCase():b.charAt(0).toLowerCase()+b.slice(1);return m[1]+' '+b}}
  if((m=/^([^\d+−-]+?) (\d.*)$/.exec(x))){const a=nmHas(m[1]);if(a!=null)return a+' '+m[2]}
