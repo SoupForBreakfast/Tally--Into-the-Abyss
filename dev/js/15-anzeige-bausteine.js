@@ -1,6 +1,6 @@
 /* ---------- Darstellung ---------- */
 function shN(c){const m=P&&P.cls==='magier';return c?(m?T_("Der Runenschild"):T_("Der Schorf")):(m?T_("der Runenschild"):T_("der Schorf"))}
-function kpTxt(rc){return T_("Stand noch mit {0} % LP.",rc.kp)+(rc.gwB&&meta.gw&&meta.gw.p?T_(" Die Wunde bleibt: Beim nächsten Versuch beginnt der Kampf bei {0} % LP.",Math.round((1-meta.gw.p)*100)):'')}
+function kpTxt(rc){return T_("Stand noch mit {0} % LP.",rc.kp)+(rc.gwB&&gwMap()[rc.gwB]?T_(" Die Wunde bleibt: Beim nächsten Versuch beginnt der Kampf bei {0} % LP.",Math.round((1-gwMap()[rc.gwB])*100)):'')}
 function bar(v,m,c){return `<div class="bar2"><div style="width:${Math.max(0,Math.min(100,v/m*100))}%;background:${c}"></div></div>`}
 function scene(h){$('#scene').innerHTML=h}
 function group(t,c){const g=document.createElement('div');g.className='grp'+(c?' '+c:'');if(t)g.innerHTML=`<div class="gt">${t}</div>`;const w=document.createElement('div');w.className='row';g.appendChild(w);$('#actions').appendChild(g);return w}
