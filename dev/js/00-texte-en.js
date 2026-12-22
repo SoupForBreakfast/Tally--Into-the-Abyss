@@ -321,8 +321,7 @@ TUT_END:{
 "0":"Varga waits up at the edge of the Abyss and holds out her hand. “There you go. Told you.”",
 "1":"“One thing you need to know: down there you will die, more than once. Then you wake up here at the Stone, and Brenn puts a stroke in his ledger. Everything you carried is gone. Gold, weapons, all of it.”",
 "2":"“What stays are the shards. They cling to you, not to your pack. Bring them to the camp, and I'll make you tougher.”\nShe presses a small pouch into your hand. “To get you started.”\n+20 soul shards",
-"3":"“And one more thing. After every warden there's a shaft leading up. Whoever climbs it arrives alive, gets a hook from Brenn and more shards. Whoever keeps going … well. That's your call.”",
-"4":"“Oh, right: check the bounty list at the Stone now and then. That's where the beasts that give us the most trouble hang. Whoever kills one gets a decent load of shards from me.”"
+"3":"“And one more thing. After every warden there's a shaft leading up. Whoever climbs it arrives alive, gets a hook from Brenn and more shards. Whoever keeps going … well. That's your call.”"
 },
 FUNDE:{
 "0.1":"A Chain Link","0.2":"Fist-sized, blackened and still warm, though no fire burns anywhere here. In the metal, a mark: a hammer with a crack.",

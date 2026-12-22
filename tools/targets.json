@@ -12,6 +12,18 @@
         12
       ]
     },
+    "zweitlauf": {
+      "label": "Zweiter Lauf (Etage 10 erreicht, Krag steht noch, nur Krieger)",
+      "profile": "second",
+      "policy": "neuling",
+      "classes": [
+        "krieger"
+      ],
+      "median_floor": [
+        8,
+        30
+      ]
+    },
     "neuling": {
       "label": "Neuling (ohne Lager-Ausbau, durchschaut keine Mechaniken)",
       "profile": "early",

@@ -2189,6 +2189,8 @@ const TX_UI={
 "🜂 Das gesprungene Siegel brechen":"🜂 Break the cracked seal",
 "Derselbe Wächter, erwacht: deutlich stärker, mit neuem Trick · Wächterkern, Meisterung, seine Erinnerung wächst doppelt":"The same warden, awakened: much stronger, with a new trick · warden core, mastery, its memory grows twice as fast",
 "↩ Abbrechen und zurück ins Lager":"↩ Abort and return to camp",
+"Nur ganz am Anfang · kein Tod":"Only at the very start · no death",
+"Nicht im Riss des Tages und nicht in der Herausforderung eines Freundes":"Not in the Rift of the Day or in a friend's challenge",
 "Nur ganz am Anfang · Paket und Waffenkammer bleiben unverändert, kein Tod":"Only at the very start · pack and armory stay unchanged, no death",
 "🕳 In den Wurmgang kriechen":"🕳 Crawl into the worm tunnel",
 "Ein frisch gefressener Tunnel · gefährlicher, aber deutlich mehr Beute":"A freshly eaten tunnel · more dangerous, but much more loot",

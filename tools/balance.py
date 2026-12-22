@@ -39,7 +39,7 @@ BOT_JS = BOT_JS.replace("return res;\n  };", "res.bf = window.__fl; return res;\
 # Erster Lauf: frisches Profil (Lauf 1, kein Lager, keine Freischaltungen), damit die Einstiegs-Hilfen wirken
 HOOK_D = "S.sagaDone = true;"
 assert HOOK_D in BOT_JS
-BOT_JS = BOT_JS.replace(HOOK_D, "if (camp === 'first') { meta.runs = 0; meta.best = 0; meta.camp = 0; meta.up = {}; meta.classes = ['krieger'] } " + HOOK_D, 1)
+BOT_JS = BOT_JS.replace(HOOK_D, "if (camp === 'first') { meta.runs = 0; meta.best = 0; meta.camp = 0; meta.up = {}; meta.classes = ['krieger'] } " "if (camp === 'second') { meta.runs = 1; meta.best = 10; meta.camp = 0; meta.up = {str: 1, vit: 1}; meta.classes = ['krieger'] } " + HOOK_D, 1)
 # Etage, auf der zum ersten Mal eine Waffe getragen wird
 HOOK_E = "__check('step');"
 assert HOOK_E in BOT_JS
