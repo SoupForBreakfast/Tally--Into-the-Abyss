@@ -2657,5 +2657,9 @@ const TX_UI={
 "Noch nichts eingepackt":"Nothing packed yet",
 "Gilt für den nächsten Abstieg":"Applies to the next descent",
 "Gilt für jeden Abstieg":"Applies to every descent",
-"ⓘ Alle Details anzeigen":"ⓘ Show all details"
+"ⓘ Alle Details anzeigen":"ⓘ Show all details",
+"{0} nachschmieden":"Reforge {0}",
+"Vorige Seite":"Previous page",
+"Nächste Seite":"Next page",
+"Fortschritt wird in diesem Browser gespeichert.":"Progress is saved in this browser."
 };

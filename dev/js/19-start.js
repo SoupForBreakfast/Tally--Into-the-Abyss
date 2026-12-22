@@ -25,7 +25,7 @@ if(run&&run.P){try{P=run.P;P.bag=P.bag||[];P.perks=(P.perks||[]).filter(PK);for(
  sys(T_("Run fortgesetzt."))}catch(e){runRescue(run,e)}}
 else{let c=null;try{c=JSON.parse(localStorage.getItem(CAMPK)||'null')}catch(e){}
 if(!meta.intro){storyPages('prolog');if(c&&c.st&&c.st.id==='prolog'&&c.st.i<STORIES.prolog.p().length)S.story.i=c.st.i}
-else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.sb&&typeof u.sb==='object')S.sub=u.sb;if(u.s==='armory')S.armMulti=u.t==='schmiede';if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}
+else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.sb&&typeof u.sb==='object')S.sub=u.sb;if(u.s==='armory')S.armMulti=u.t==='schmiede';if(u.pg&&u.pg.k)S.cpg=u.pg;if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}
 if(c)try{S.trial=!!c.tr;S.jump=c.ju||false;S.chal=c.ch==='duel'&&!meta.duel?null:c.ch||null;
  if(c.end){S.end=c.end;S.screen='end'}else if(c.st&&STORIES[c.st.id]&&c.st.i<STORIES[c.st.id].p().length){S.screen='story';S.story=c.st}
  else if(c.sg&&SAGA[c.sg]){S.sagaDone=true;S.sagaId=c.sg;S.screen='hub';setTimeout(()=>{if(S.screen==='hub')saga(c.sg)},700)}}catch(e){S.screen='hub'}}}
@@ -35,4 +35,4 @@ const st=$('#stats');if(st&&st.addEventListener)st.addEventListener('click',e=>{
 linkIn();netInit();
 try{if(meta.intro)tabMig()}catch(e){}try{render()}catch(e){if(P)runRescue(run,e);else S.screen='hub';render()}try{sndLabel()}catch(e){}try{titleShow()}catch(e){}})();
 // Englisch: nach jedem Zeichnen sofort übersetzen, was ohne T_ auf die Seite kam (siehe txDom in 00-sprache.js).
-if(EN){const r0=render;render=function(){const v=r0.apply(this,arguments);try{txDom(document.body)}catch(e){}return v}}
+if(EN){const r0=render;render=function(){const v=r0.apply(this,arguments);try{txDom(document.body)}catch(e){}try{campFit()}catch(e){}return v}}
