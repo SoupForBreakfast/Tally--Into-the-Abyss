@@ -20,7 +20,7 @@ localStorage.setItem(CAMPK,JSON.stringify({st:s==='story'?S.story:null,sg:S.saga
 function render(){if(TABX)return;const y0=window.scrollY||0;aggFlush();try{$('#shrb').style.display=(!P&&CAMPSC.includes(S.screen))?'':'none'}catch(e){}try{capItems()}catch(e){}try{wSeen()}catch(e){}setTimeout(()=>{try{goldFab()}catch(e){}try{armFab()}catch(e){}try{if(P&&P.winB&&P.winB.length&&['doors','loot','gate','room'].includes(S.screen)){const w=P.winB;P.winB=[];for(const [t,c] of w)warnB(t,c==='bad'?'bad':'good')}}catch(e){}},0);BAG=BAG0+((meta.camp||0)>=3?1:0);
 checkQuests();playTick();
 if(S.screen!=='settings'){giveArm=false;resetArm=false}
-try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,sb:S.sub||null,fs:S.fSlot||null,ft:S.fType||null}))}catch(e){}
+try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,sb:S.sub||null,fs:S.fSlot||null,ft:S.fType||null,pg:S.cpg||null}))}catch(e){}
 try{rankInit();contractTick()}catch(e){}
 const spY=$('#stats').scrollTop;hbDraw();$('#stats').innerHTML=statsHTML();if(S.hbOpen)$('#stats').scrollTop=spY;$('#actions').innerHTML='';SCR[S.screen]();if(campOn())campNav();if(S._camp!==campOn()){hbDraw();$('#stats').innerHTML=statsHTML()}
 // Erst nach dem Zeichnen speichern: Karte, Wurmgang und Siegel werden dabei ausgewürfelt und sollen beim Neuladen gleich bleiben.
@@ -38,7 +38,7 @@ try{audioScene()}catch(e){}
 try{const low=!!(P&&!P.tut&&['combat','doors','room','loot','perks','gate','inv'].includes(S.screen)&&P.hp>0&&P.hp/maxHp()<.25);document.body.classList.toggle('lowhp',low);AU.lowhp=low}catch(e){}
 $('#log').innerHTML=logs.slice(0,3).map((l,i)=>`<div class="${l.c}" style="opacity:${Math.max(.15,1-i*.22)}">${fxc(l.t)}</div>`).join('');{const t=$('#logtog');if(t)t.textContent=logs.length>3?T_("▸ alle {0}",logs.length):''}
 {let sh=document.getElementById('logsh');if(S.logOpen&&logs.length){if(!sh){sh=document.createElement('div');sh.id='logsh';document.body.appendChild(sh);sh.addEventListener('click',ev=>{if(ev.target.id==='logsh'||ev.target.closest('.lsx')){S.logOpen=false;render()}})}sh.innerHTML=T_("<div class=\"lsp\"><div class=\"lsh\">Verlauf<span class=\"lsx\">✕</span></div><div class=\"lsl\">{0}</div></div>",logs.map(l=>`<div class="${l.c}">${fxc(l.t)}</div>`).join(''));document.body.classList.add('lsopen')}else{if(sh)sh.remove();document.body.classList.remove('lsopen');if(S.logOpen&&!logs.length)S.logOpen=false}}
-try{artFit()}catch(e){}try{storyFit()}catch(e){}try{roomFit()}catch(e){}try{scrFit(y0)}catch(e){}
+try{artFit()}catch(e){}try{storyFit()}catch(e){}try{roomFit()}catch(e){}try{scrFit(y0)}catch(e){}if(!EN)try{campFit()}catch(e){}
 miniCheck()}
 // Im Kampf: LP des Gegners unter der Leiste zeigen, sobald sein Kasten weggescrollt ist
 function miniCheck(){const m=document.querySelector('#hb .hbe'),b=document.querySelector('#scene .enemy');if(!m||!b)return;m.classList.toggle('on',b.getBoundingClientRect().bottom<$('#hb').offsetHeight+4)}

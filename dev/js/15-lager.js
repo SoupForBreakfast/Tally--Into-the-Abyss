@@ -1,7 +1,7 @@
 // Ansicht im Lager: Leiste oben (campBar), schwebende Bereiche unten (#dock) und Tätigkeiten des Bereichs darüber (#dsub).
 Object.assign(ICO,{cab:'<path d="M12 3v14M6 12l6 6 6-6M5 21h14"/>',cru:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',csc:'<path d="M4 8h11l5-2v3c-2 3-5 3-6 5v2h2v3H7v-3h2v-2C8 11 5 11 4 8z"/>',cla:'<path d="M12 4L3 20h18zM12 11l-4 9M12 11l4 9"/>',cwi:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>'});
 const CAREA=[['abstieg','cab','Abstieg'],['vorb','cru','Rüsten'],['schmiede','csc','Schmiede'],['lager','cla','Lager'],['wissen','cwi','Wissen']];
-const CSCR={forge:'schmiede',brut:'schmiede',bounty:'wissen',quests:'wissen',beast:'wissen',chronik:'wissen',kerben:'wissen',guild:'wissen'};
+const CSCR={forge:'schmiede',brut:'schmiede',bounty:'wissen',quests:'wissen',beast:'wissen',chronik:'wissen',kerben:'wissen',guild:'wissen',vows:'abstieg'};
 const CSUB={'vorb:anlegen':'armory','schmiede:schmieden':'forge','schmiede:veredeln':'forge','schmiede:schmelzen':'armory','schmiede:torvik':'brut','wissen:kopf':'bounty','wissen:auft':'quests','wissen:best':'beast'};
 function campOn(){return!!meta.tut&&(!P||S.screen==='hub')&&(['hub','armory','ranks'].includes(S.screen)||!!CSCR[S.screen])}
 function campArea(){const s=S.screen;return CSCR[s]||(s==='armory'?(S.armMulti?'schmiede':'vorb'):tabOn(S.hubTab||'abstieg')?S.hubTab||'abstieg':'abstieg')}
@@ -22,7 +22,7 @@ function campNav(){const a=campArea(),u=campCur();if((meta.tabNew||{})[a]){meta.
  const L=campSubs(a);if(L.length>1){const s=group('');s.parentElement.classList.add('subn');for(const [k,l,d] of L)btn(s,l+(d&&k!==u?' <b class="tdot">•</b>':''),()=>campGo(a,k),{delay:40,cls:'pl'+(k===u?' on':'')})}}
 function campBar(hb){const g=meta.gold||0,k=(meta.bosses||meta.rank)?rankBadge():T_("Etage {0}",meta.best||0);
  hb.innerHTML=`<div class="hbm" role="button" tabindex="0" aria-expanded="${!!S.hbOpen}" aria-label="${T_("Alle Werte anzeigen")}"><div class="hbb"><span class="hbr">${k}</span><span class="c-ess">${meta.essence||0} ✧</span>${T_("<span class=\"c-gold\">{0} Gold</span>",g>99999?Math.floor(g/1000)+'k':g)}<span class="hbp">${S.hbOpen?'▴':'▾'}</span></div></div>`}
-function campPanel(h){return h+`<div class="hzb"><button onclick="S.hbOpen=false;openCfg()">⚙ ${T_("Einstellungen öffnen")}</button><button onclick="shareGame()">📤 ${T_("Spiel teilen")}</button><button onclick="sndToggle();render()">${($('#snd')||{}).textContent||'♪'}</button></div>`}
+function campPanel(h){return h+`<div class="hzb"><button onclick="S.hbOpen=false;openCfg()">⚙ ${T_("Einstellungen öffnen")}</button><button onclick="shareGame()">📤 ${T_("Spiel teilen")}</button><button onclick="sndToggle();render()">${($('#snd')||{}).textContent||'♪'}</button></div><div class="pver" onclick="devTap()">${T_("Fortschritt wird in diesem Browser gespeichert.")} · ${$('#gver').textContent}</div>`}
 /* Zeile mit Preis oder Tätigkeit am rechten Rand */
 function rowB(g,l,r,fn,o={}){return btn(g,`<span class="rl">${l}</span><span class="pz">${r}</span>`,fn,{...o,cls:'row1 rw '+(o.cls||'')})}
 function chipB(g,l,on,fn){return btn(g,l,fn,{cls:'chp'+(on?' on':''),delay:40})}

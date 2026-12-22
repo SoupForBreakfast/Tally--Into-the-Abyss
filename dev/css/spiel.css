@@ -279,7 +279,7 @@ body.hbopen #stats{display:block;position:fixed;top:66px;left:50%;transform:tran
 .hzh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}.contract{margin:2px 0 4px}
 .hz{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #26262c;cursor:pointer}.hz i{font-style:normal;color:var(--dim)}#stats .sum{border-top:1px solid #4a4a52;margin-top:4px;padding-top:4px}
 .hzb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.hzb button{flex:1 1 auto;min-height:40px;background:#1c1c22;border:1px solid #3a3a42;color:var(--fg);font:inherit;font-size:.84rem;padding:6px 10px;cursor:pointer}
-body.run #app{padding-bottom:10px}body.dockon #app{padding-bottom:78px}body.run:not(.camp) .foot,body.logweg #loghead,body.logweg #log{display:none}
+body.run #app{padding-bottom:10px}body.dockon #app{padding-bottom:78px}body.run .foot,body.cpag .foot,body.logweg #loghead,body.logweg #log{display:none}
 body.dockon #dock{display:flex;gap:6px;position:fixed;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 16px));bottom:calc(8px + env(safe-area-inset-bottom));z-index:51}
 #dock .btn{flex:1 1 0;min-width:0;min-height:52px;align-items:center;justify-content:center;border-radius:12px;background:rgba(20,19,23,.97);color:#e8dcc0;font-size:.72rem;padding:5px 1px 4px;box-shadow:0 2px 12px rgba(0,0,0,.8)}#dock .btn>span{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dock .btn>span::first-letter{text-transform:uppercase}#dock .ico{width:22px;height:22px}#dock b{position:absolute;right:7px;top:3px;font-weight:normal;font-size:.76rem;color:#ff9d4d}#dock .btn.on{border-color:#ff9d4d;color:#ffcf9d}#dock .btn:disabled{opacity:.55}
 body.dockon #dpop{position:fixed;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 16px));bottom:calc(70px + env(safe-area-inset-bottom));z-index:52;max-height:60vh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;border:1px solid #ff9d4d;border-radius:12px;background:#17141a;padding:10px;box-shadow:0 0 40px #000}#dpop{display:block}#dpop .grp{margin:0}
@@ -310,3 +310,11 @@ body.camp #svw{top:41px}
 body.steng .story p{font-size:1.05rem;line-height:1.45}body.steng .stdots{margin:10px 0 4px}body.steng .sttap{margin:8px auto 8px}
 @media(max-height:680px){.acard{padding-top:8px}.acard .ac2{font-size:.98rem;line-height:1.4}}
 #dock{justify-content:center}#dock .btn{max-width:150px}.enemy .srow .stag{font-size:.78rem;margin-right:3px}body.run #log div:last-child{margin-bottom:0}
+/* Lager und Menüs ohne Scrollen (15-seiten.js) */
+.pgx{display:none!important}.pver{margin-top:10px;font-size:.72rem;color:#77736b;text-align:center}
+body.run.camp.cfit #app,body.cpag #app{padding-bottom:0;min-height:0}body.camp.cfit #stage,body.cpag #stage{margin-bottom:0}
+#pgr,body.cpag #pgr:empty{display:none}body.cpag #pgr{display:flex;align-items:center;gap:8px;position:fixed;left:50%;transform:translateX(-50%);width:min(620px,calc(100% - 16px));bottom:calc(10px + env(safe-area-inset-bottom));z-index:51}body.cpag.dockon #pgr{bottom:calc(70px + env(safe-area-inset-bottom))}body.cpag.dockon.subon #pgr{bottom:calc(114px + env(safe-area-inset-bottom))}
+#pgr button{flex:1 1 0;min-height:40px;border:1px solid #6b5f45;border-radius:20px;background:rgba(20,19,23,.97);color:#f0d79a;font:inherit;font-size:1.35rem;line-height:1;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.8)}#pgr span{flex:0 0 auto;min-width:58px;text-align:center;font-size:.86rem;color:#cfc8ba}
+body.camp.cpag.dockon::after{height:122px}body.camp.cpag.subon::after{height:178px}
+body.ceng.camp .grp{margin-bottom:8px}body.ceng.camp #scene{margin-bottom:6px}body.ceng .gt{margin-bottom:4px;font-size:.72rem}body.ceng.camp #actions .row{gap:5px}body.ceng.camp #actions .btn{padding-top:4px;padding-bottom:4px;line-height:1.28}body.ceng.camp #actions .btn small{margin-top:0;line-height:1.25}body.ceng.camp #actions .btn.rw{min-height:42px;padding-top:2px;padding-bottom:2px}body.ceng.camp #actions .btn.chp{min-height:38px}
+body.cpag:not(.run) #stats{display:none}body.cpag:not(.run) #stage{padding-bottom:0}
