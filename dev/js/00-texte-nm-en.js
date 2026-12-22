@@ -22,7 +22,6 @@ const TX_NM={
 "≈ Gleichwertig":"≈ About equal",
 "KOPFGELD":"BOUNTY",
 "ERWACHT":"AWAKENED",
-"GEFALLEN":"FALLEN",
 "Der Abgrund":"The Abyss",
 "einen Hammer":"a hammer",
 "zwei Klingen":"two blades",

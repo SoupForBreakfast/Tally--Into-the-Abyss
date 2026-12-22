@@ -213,6 +213,9 @@ const dodge=()=>Math.max(0,Math.min(60,dodgeRaw()));
 const cntP=()=>Math.min(100,Math.max(0,dodgeRaw()-60)*3);
 const drRaw=()=>(P.bonus.dr||0)+mp('dr')+Math.round(ul('def')*1.5)+(hasU('chitin')?20:0)+(hasU('kokon')?12:0)+setB('dr');
 const thOver=()=>Math.max(0,drRaw()-60);
+// Betäubung und Fähigkeitsschaden: eine Rechnung für Kampf und Werteanzeige
+const stunP=skill=>wp('stun')+(hasU('schlacke')?20:0)+mp('stun')+(skill?0:(P.bonus.sschwer||0));
+const skillP=()=>(P.armor?at_(P.armor).skill||0:0)+(P.weapon?wt(P.weapon).skill||0:0)+gs('skill')+(P.bonus.fskill||0);
 const wp=k=>(P.weapon?(wt(P.weapon)[k]||0)+(k==='stun'||k==='bleed'?P.weapon[k]||0:0):0)+(k==='bleed'||k==='stun'?gs(k):0);
 function heal(n){if(E&&E.sig===80&&E.lamp&&E.hp>0)n=Math.round(n*.5);const b=P.hp;P.hp=Math.min(maxHp(),P.hp+n);const got=P.hp-b;if(P.cls==='blut'&&E&&E.hp>0&&n>got){const cap=Math.round(maxHp()*.25);P.bres=Math.min(cap,(P.bres||0)+Math.round(n-got))}return got}
 const goldMul=()=>(P&&P.ngp?1.5:1)*Math.min(2,rm('gold',1)*(hasS('gier')?1.3:1)*(1+(ul('gier')*15+P.bonus.gold+gs('gold')+(hasR('zoellner')?20:0))/100))*(hasC('armut')?.85:1);
