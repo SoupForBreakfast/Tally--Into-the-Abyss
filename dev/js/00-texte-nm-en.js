@@ -1140,6 +1140,7 @@ const TX_NM={
 "Varga zahlt für bestimmte Köpfe.":"Varga pays for certain heads.",
 "Vargas Arm":"Varga's Arm",
 "Vargas Bitte":"Varga's Request",
+"+20 % Schaden gegen Torwächter · wächst mit der Tiefe":"+20 % damage against wardens · grows with depth",
 "Vargas Klinge":"Varga's Blade",
 "Vargas Klinge: Varga gibt dir ihr eigenes Schwert. Es liegt in der Waffenkammer.":"Varga's Blade: Varga gives you her own sword. It's in the armory.",
 "Vargas Schatten":"Varga's Shadow",
