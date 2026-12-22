@@ -1698,5 +1698,10 @@ const TX_NM={
 "Stille":"Silence",
 "Echo":"Echo",
 "Zahl":"Number",
-"Ivar":"Ivar"
+"Ivar":"Ivar",
+"Tür mit drei Zeichen":"Door with three signs",
+"die Reihenfolge zählt":"the order matters",
+"dem Raum hinter den drei Zeichen":"the room behind the three signs",
+"Till":"Till",
+"Wiebke":"Wiebke"
 };
