@@ -187,7 +187,7 @@ if(P.tut&&P.floor===1){P.keys++;log(T_("Der Goblin hatte einen rostigen Schlüss
 if(e.bounty&&R()<.5){P.bells++;log(T_("Am Gürtel hängt eine kleine Händlerglocke."),'goldt')}
 if(!P.tut&&(e.bounty||(e.type==='boss'&&R()<.15*rm('key',1))||(e.type==='elite'&&R()<.06*rm('key',1)))){P.keys++;log(T_("Du findest einen alten Schlüssel."),'goldt')}
 if(!P.tut&&e.type==='elite'&&R()<(e.bounty?.6:.25)){P.kindling++;log(T_("Du findest ein Bündel Zunder."),'goldt')}
-const g=goldAmt(e.gm);P.gold+=g;P.ess+=e.ess;log(e.ess?T_("+{0} Gold · +{1} Seelensplitter · +{2} EP",g,e.ess,e.xp):T_("+{0} Gold · +{1} EP",g,e.xp),'goldt');
+const g=goldAmt(e.gm);P.gold+=g;P.ess+=e.ess;try{koopEss(e)}catch(x){}log(e.ess?T_("+{0} Gold · +{1} Seelensplitter · +{2} EP",g,e.ess,e.xp):T_("+{0} Gold · +{1} EP",g,e.xp),'goldt');
 if(P.bonus.rage){P.rageStacks+=P.bonus.rage}
 if(P.bonus.harvest&&!P.tut){P.ess+=Math.max(3,Math.round(e.ess*.6))}
 if(P.bonus.regen){const n_=Math.round(maxHp()*P.bonus.regen/100),h0_=P.hp;heal(n_);P.schorf=Math.max(0,n_-(P.hp-h0_))}if(mp('killHeal'))heal(Math.round(maxHp()*mp('killHeal')/100));memWin(e);try{momWin(e)}catch(x){}try{if(e.type==='boss')delete gwMap()[gwKey(e)]}catch(x){}try{if(hasR('weinende'))heal(Math.round(maxHp()*.04));if(e.bounty)relGet(e.bounty);if(e.kam)relGet({1:'harrek',2:'vael',3:'narbe'}[e.kam])}catch(x){}if(!P.tut){if(e.kam)kamWin(e);if(e.side)sideWin();if(e.type==='boss'&&!e.kam&&P.floor%10===0)gnadFind(.1);if(e.type==='elite'&&!e.kam&&R()<.1)mapFind()}
