@@ -230,7 +230,7 @@ else{const g=goldAmt(1.5);P.gold+=g;log(T_("Statt Ausrüstung: ein paar Münzen.
 function lfSell(it,cur){if(!it||!cur||it.curse||it.set||it.uq||it.soul||it.memento||it.forged||it.lock||(it.r||0)>2)return false;try{return lfWeak(it,cur)||powDelta(it)<.98}catch(e){return false}}
 function lfWeak(it,cur){if(!it||!cur||it.curse||it.set||it.uq||it.soul||it.memento||it.forged||it.lock||(it.r||0)>1||it.type!==cur.type)return false;return LFK.every(k=>(+it[k]||0)<=(+cur[k]||0))}
 function lootFx(it,auto){try{if(!P||P.tut)return;const r=it.r||0;if(r<2)return;S.revIt=it;S.revT=Date.now();
- if(r>2){try{if(CFG.vib&&navigator.vibrate)navigator.vibrate([30,60,30,60,160])}catch(e){}
+ if(r>2){smp('legend',.6);try{if(CFG.vib&&navigator.vibrate)navigator.vibrate([30,60,30,60,160])}catch(e){}
   log(r>=4?T_("Etwas im Staub glüht golden."):T_("Etwas im Staub glüht orange."),'lr'+Math.min(4,r));if(!P.legM){P.legM=1;moment('leg')}}}catch(e){}}
 const rvC=it=>CFG.anim&&S.revIt===it&&Date.now()-(S.revT||0)<1200?((it.r||0)>=3?' rvL':' rvE'):'';
 const MOM={one:[['Ein Schlag. Mehr hatte der nicht verdient.','Varga'],['Das schreib ich nicht mal auf. War zu kurz.','Brenn'],['So hab ich es dir beigebracht. Genau so.','Varga'],['Der kriegt nicht mal einen Strich.','Brenn']],
