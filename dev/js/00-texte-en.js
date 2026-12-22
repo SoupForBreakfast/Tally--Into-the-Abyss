@@ -312,7 +312,7 @@ QUESTS:{
 },
 INTRO:{
 "0":"Varga sits by the fire, close to the edge. Her left sleeve is empty. “That there is the Abyss. How deep it goes, nobody knows. Whoever doesn't watch their feet stays down there.”",
-"1":"“Down there lies stuff merchants pay good money for. That's why riffraff comes from everywhere. It used to be hardly anyone came back.”",
+"1":"“Down there lies stuff merchants pay good money for. That's why riffraff comes from everywhere. Hardly anyone used to come back.”",
 "2":"“Then the first expedition brought that stone up. Back then it was no bigger than a loaf of bread.” She nods at the black rock behind you, taller than any tower in the camp. “Whoever gives it their blood is bound to it. Die down there, and you wake up again up here.”",
 "3":"“Those at the rope call themselves Anchorbearers. You're new in town. I'll make sure you don't die on your first day.”",
 "4":"She takes your hand, slits it with her knife and presses it to the Stone. It is ice cold. Something tugs at your chest, as if someone had tied a knot around your heart. “I'm Varga. Now you're one of us. Come on, I'll show you how we do things down there.”"
@@ -427,7 +427,7 @@ NLW:{
 },
 PROLOG:{
 "0":"Beneath the town of Aschwald lies an abyss. Nobody knows how deep it goes. Every night its tunnels shift, and yesterday's maps are worthless today. Still, people climb down every morning. Down there lie ore, old weapons and things merchants from all over the land will pay for.",
-"1":"It used to be hardly anyone came back. Thirty years ago an expedition went down, seven people from Aschwald. Only one woman came back, without her arm. She was carrying a black stone.",
+"1":"In the old days, hardly anyone came back. Thirty years ago an expedition went down, seven people from Aschwald. Only one woman came back, without her arm. She was carrying a black stone.",
 "2":"Today the Stone looms over a camp at the edge of the Abyss, taller than any tower. It is growing. The Order lives around it: people who had nothing left to lose. The Anchorbearers.",
 "3":"Brenn, the quartermaster, sits by the rope and writes down everyone who descends. You arrived in Aschwald last night, without money or company. This morning you stand at the edge of the Abyss."
 },
