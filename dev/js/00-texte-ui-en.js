@@ -3343,5 +3343,15 @@ const TX_UI={
 "Leerer Magen: +{0} LP":"Empty Stomach: +{0} HP",
 "<div class=\"pinfo small\"><b>{0}</b> – Wendepunkt, gilt bis zum Ende des Abstiegs.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>":"<div class=\"pinfo small\"><b>{0}</b> – Turning point, holds until the end of the descent.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>",
 "Offene Hand":"Open Hand",
-"1 Treffer doppelt · {0} übrig":"1 hit doubled · {0} left"
+"1 Treffer doppelt · {0} übrig":"1 hit doubled · {0} left",
+"Du gehst den Kampf im Kopf noch einmal durch. Zwei Dinge haben funktioniert. Auf eins davon kannst du bauen, bis du wieder oben bist.":"You go over the fight once more in your head. Two things worked. You can build on one of them until you are back up top.",
+"Dein Weg: {0}. {1}.":"Your path: {0}. {1}.",
+"Weiter wie bisher":"Carry on as before",
+"Deine Fähigkeit bleibt, wie sie ist":"Your skill stays as it is",
+"<div class=\"pinfo small\"><b>{0}</b> – dein Weg in diesem Abstieg.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>":"<div class=\"pinfo small\"><b>{0}</b> – your path for this descent.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>",
+"Du bleibst hinter dem Schild stehen.":"You stay behind your shield.",
+"Runenwall: Dein Schild steht wieder bei {0}.":"Rune Wall: your shield is back at {0}.",
+"Der Blutpakt nimmt sich seinen Teil. −{0} LP":"The Blood Pact takes its share. −{0} HP",
+"Du bist schon nicht mehr da, wo {0} hinschlägt.":"You are no longer where {0} strikes.",
+"Die Mauer schlägt zurück: {0} Schaden.":"The wall strikes back: {0} damage."
 };
