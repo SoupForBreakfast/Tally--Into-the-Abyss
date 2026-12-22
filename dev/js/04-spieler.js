@@ -145,10 +145,13 @@ function linkIn(){try{const q=new URLSearchParams(location.search),v=q.get('v'),
  if(['v','f','riss'].some(k=>q.has(k))){['v','f','riss'].forEach(k=>q.delete(k));const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}}catch(e){}}
 function dayTxt(k){const a=String(k).split('-').map(Number),d=new Date(a[0],a[1]-1,a[2]);return EN?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):a[2]+'.'+a[1]+'.'}
 function dayTally(x){return('|'.repeat(x.floor).match(/.{1,5}/g)||[]).join(' ')+(x.floor>=x.dgoal?' ✦':x.retreat?'':'☠')}
+/* Der Code gilt in Web- und itch-Fassung; im Web steht zusätzlich der Link */
+const runCode=x=>x&&x.seed?x.seed+'-'+x.floor:'';
+const codeWo=()=>T_("Eingeben im Lager unter Abstieg → Herausforderungen, im neuen Spiel unter ▾.");
 function shareTxt(x){const sh=x.sh||{},rc=x.recap,c=CLS[x.cls].name;
 if(x.daily)return T_("TALLY · Riss des Tages {0} · {1}\n{2}\nEtage {3} (Ziel {4})\n{5}",dayTxt(x.daily),RMODS[x.mod].n,dayTally(x),x.floor,x.dgoal,linkTo('riss=tag'));
 const head=sh.esc?T_("✦ Ich bin dem Abgrund entkommen, nach {0} Etagen.",x.floor):sh.won?T_("✦ Ich habe das Namenlose besiegt und bin bis Etage {0} gekommen.",x.floor):x.retreat?T_("⛰ Lebend zurück aus Etage {0}.",x.floor):T_("☠ Gestorben auf Etage {0}{1}.",x.floor,rc&&rc.killer?T_(", getötet von {0}",rc.killer):'');
-return T_("{0}\n{1} · Stufe {2} · {3} Gegner{4}\nSchaffst du es tiefer? TALLY – Into the Abyss\n{5}",head,c,x.lvl,x.kills,x.newBest?T_(" · neuer Rekord"):'',x.seed?PLAT==='itch'?GAMEURL+'\n'+T_("Code für dieselben Türen: {0}",x.seed+'-'+x.floor):linkTo('f='+x.seed+'.'+x.floor):linkTo('v=lauf'))}
+return T_("{0}\n{1} · Stufe {2} · {3} Gegner{4}\nSchaffst du es tiefer? TALLY – Into the Abyss\n{5}",head,c,x.lvl,x.kills,x.newBest?T_(" · neuer Rekord"):'',x.seed?linkTo('f='+x.seed+'.'+x.floor)+'\n'+T_("Code für dieselben Türen: {0}",runCode(x))+'\n'+codeWo():linkTo('v=lauf'))}
 function shareCard(x){return new Promise(res=>{const sh=x.sh||{},rc=x.recap,W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
 const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  if(im){const r=Math.max(W/im.width,IH/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,(W-w)/2,(IH-h)/2,w,h)}
@@ -166,7 +169,7 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  if(x.daily){T(RMODS[x.mod].n,y+10,34,'#d9d6cf');T(x.floor>50?T_("Ziel: Etage {0}",x.dgoal):dayTally(x),y+68,44,'#d9b45a',1,W-120);y+=120}else if(!x.retreat&&rc&&rc.killer){T(T_("Getötet von"),y+10,28,'#77746d');T(nmEN(rc.killer),y+68,54,'#d65a5a',1,W-120);y+=120}
  const G=(sh.gear||[]).slice(0,5);if(G.length){y+=20;c.strokeStyle='#2b2b30';c.lineWidth=2;c.beginPath();c.moveTo(240,y);c.lineTo(W-240,y);c.stroke();y+=50;const lh=G.length>4&&y>1050?40:46;G.forEach(i=>{T(nmEN(i.n),y,lh-12,RAR[i.r||0].c,0,W-160);y+=lh})}
  c.fillStyle='#0c0c0e';c.fillRect(0,H-120,W,120);c.strokeStyle='#2b2b30';c.beginPath();c.moveTo(0,H-120);c.lineTo(W,H-120);c.stroke();
- T(T_("Schaffst du es tiefer?"),H-66,34,'#d9d6cf');T(GAMEURL.replace('https://','').replace(/\/$/,''),H-26,24,'#77746d');
+ T(T_("Schaffst du es tiefer?")+(runCode(x)?' · Code '+runCode(x):''),H-66,34,'#d9d6cf');T(GAMEURL.replace('https://','').replace(/\/$/,''),H-26,24,'#77746d');
  cv.toBlob(b=>res(b),'image/png')};
  const go=im=>{try{draw(im)}catch(e){res(null)}};
  const k=x.daily?'l'+(AREAS.indexOf(areaOf(x.floor))+1):sh.img;if(k&&IMG[k]){const im=new Image();im.onload=()=>go(im);im.onerror=()=>go(null);im.src=`img/${k}.webp`}else go(null)})}
@@ -174,15 +177,15 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
 let SHP=null;
 function shareClose(){const e=$('#shp');if(e)e.remove();if(SHP&&SHP.url)URL.revokeObjectURL(SHP.url);SHP=null}
 function shareSay(t){const e=$('#shp .shm');if(e)e.textContent=t}
-function shareOpen(d){shareClose();const o=SHP=d,e=document.createElement('div');e.id='shp';e.innerHTML=`<div class="shw" role="dialog" aria-label="${T_("Teilen")}">${d.card?`<div class="shi dim small">${T_("Bild wird gemalt …")}</div>`:''}<textarea readonly rows="${d.card?5:3}"></textarea><p class="shm small" role="status">${d.hint||''}</p><div class="shb">${navigator.share?`<button data-a="go">📤 ${T_("Teilen")}</button>`:''}<button data-a="cp">${T_("Text kopieren")}</button>${d.card?`<button data-a="im" disabled>${T_("Bild speichern")}</button>`:''}<button data-a="x">${T_("Schließen")}</button></div></div>`;
- e.querySelector('textarea').value=d.txt;e.onclick=ev=>{const a=ev.target===e?'x':ev.target.dataset&&ev.target.dataset.a;if(a==='x')shareClose();else if(a==='cp')shareCopy();else if(a==='im')shareSave();else if(a==='go')shareNative(o)};document.body.appendChild(e);return o}
+function shareOpen(d){shareClose();const o=SHP=d,e=document.createElement('div');e.id='shp';e.innerHTML=`<div class="shw" role="dialog" aria-label="${T_("Teilen")}">${d.card?`<div class="shi dim small">${T_("Bild wird gemalt …")}</div>`:''}${d.code?`<div class="shc"><span>Code</span><b>${d.code}</b><button data-a="cc">${T_("Code kopieren")}</button></div><p class="small dim shw2">${T_("Dein Freund bekommt damit dieselben Türen.")} ${codeWo()}</p>`:''}<textarea readonly rows="${d.code?3:d.card?5:3}"></textarea><p class="shm small" role="status">${d.hint||''}</p><div class="shb">${navigator.share?`<button data-a="go">📤 ${T_("Teilen")}</button>`:''}<button data-a="cp">${T_("Text kopieren")}</button>${d.card?`<button data-a="im" disabled>${T_("Bild speichern")}</button>`:''}<button data-a="x">${T_("Schließen")}</button></div></div>`;
+ e.querySelector('textarea').value=d.txt;e.onclick=ev=>{const a=ev.target===e?'x':ev.target.dataset&&ev.target.dataset.a;if(a==='x')shareClose();else if(a==='cp')shareCopy();else if(a==='cc')shareCopy(o.code);else if(a==='im')shareSave();else if(a==='go')shareNative(o)};document.body.appendChild(e);return o}
 async function shareNative(o){const base={title:T_("TALLY – Into the Abyss"),text:o.txt};let d=base;try{if(o.blob){const f=new File([o.blob],o.fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))d={...base,files:[f]}}}catch(e){}
  try{await navigator.share(d);if(SHP===o)shareClose()}catch(e){if(SHP===o)shareSay(e&&e.name==='AbortError'?T_("Nicht geteilt. Du kannst den Text auch kopieren."):T_("Das Teilen-Menü geht hier nicht auf. Kopiere den Text und schick ihn selbst."))}}
-async function shareCopy(){const o=SHP,ta=$('#shp textarea');if(!o)return;let ok=false;try{await navigator.clipboard.writeText(o.txt);ok=true}catch(e){try{ta.focus();ta.select();ok=document.execCommand('copy')}catch(x){}}
- if(SHP!==o)return;if(!ok){ta.focus();ta.select()}shareSay(ok?T_("Text kopiert. Schick ihn an deine Freunde."):T_("Markiere den Text und kopiere ihn manuell."))}
+async function shareCopy(code){const o=SHP,ta=$('#shp textarea');if(!o)return;let ok=false;try{await navigator.clipboard.writeText(code||o.txt);ok=true}catch(e){try{if(code)ta.value=code;ta.focus();ta.select();ok=document.execCommand('copy')}catch(x){}}
+ if(SHP!==o)return;if(!ok){ta.focus();ta.select()}else ta.value=o.txt;shareSay(ok?code?T_("Code kopiert."):T_("Text kopiert. Schick ihn an deine Freunde."):T_("Markiere den Text und kopiere ihn manuell."))}
 function shareSave(){const o=SHP;if(!o||!o.url)return;const a=document.createElement('a');a.href=o.url;a.download=o.fn;document.body.appendChild(a);a.click();a.remove();shareSay(T_("Kommt kein Bild an, halte es oben gedrückt und speichere es dort."))}
 function shareGame(){const o=shareOpen({txt:T_("Ein Stein. Ein Abgrund. Wie tief kommst du?")+' '+linkTo('v=spiel')});if(navigator.share)shareNative(o)}
-async function shareRun(){const x=S.end;if(!x)return;const o=shareOpen({txt:shareTxt(x),card:1,hint:x.seed?T_("Dein Freund bekommt dieselben Türen."):'',fn:`tally-${EN?'floor':'etage'}-${x.floor}.png`});
+async function shareRun(){const x=S.end;if(!x)return;const o=shareOpen({txt:shareTxt(x),card:1,code:runCode(x),hint:x.daily?T_("Im Riss des Tages haben alle dieselben Türen, dafür braucht es keinen Code."):'',fn:`tally-${EN?'floor':'etage'}-${x.floor}.png`});
  let b=null;try{b=await Promise.race([shareCard(x),new Promise(r=>setTimeout(r,3000))])}catch(e){}if(SHP!==o)return;
  const i=$('#shp .shi');if(b){o.blob=b;o.url=URL.createObjectURL(b);i.innerHTML=`<img alt="" src="${o.url}">`;$('#shp [data-a=im]').disabled=false}else{i.remove();$('#shp [data-a=im]').remove()}
  if(navigator.share)shareNative(o)}
