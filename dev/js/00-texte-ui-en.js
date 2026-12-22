@@ -2043,6 +2043,7 @@ const TX_UI={
 "Vibration: an":"Vibration: on",
 "Vibration: aus":"Vibration: off",
 "Bei Treffern, nur auf Android":"On hits, Android only",
+"Dieses Gerät meldet keine Vibration":"This device reports no vibration support",
 "Beute":"Loot",
 "Schwächere Funde: sofort verkaufen":"Weaker finds: sell instantly",
 "Schwächere Funde: still einpacken":"Weaker finds: pack quietly",
