@@ -40,7 +40,7 @@ const KERB=[
 {id:'strich',n:'Durchgestrichen',d:'Deinen Namen bei der Sammlerin freigekauft.',h:'Manche Namen stehen nicht freiwillig an der Wand.',r:20},
 {id:'graeber',n:'Totengräber',d:'Fünf offene Gräber zugeschüttet.',h:'Sorvald hat nicht alle zugemacht.',r:20},
 {id:'henker',n:'Henker',d:'Einen Wächter hingerichtet.',h:'Ein sauberer letzter Schlag.',r:25},
-{id:'kammer',n:'Hinter der Tür',d:'Einen Hüter der Drei Kammern besiegt.',h:'Manche Türen brauchen einen größeren Schlüssel.',r:40},
+{id:'kammer',n:'Hinter der Tür',d:'Einen Hüter der Drei Kammern besiegt.',h:'Manche Türen öffnet kein Schlüssel.',r:40},
 {id:'tief50',n:'Am Grund',d:'Etage 50 in einem Abstieg erreicht.',h:'Irgendwo hört der Abgrund auf. Oder nicht.',r:50},
 {id:'kopf5',n:'Steckbriefe',d:'Fünf Kopfgelder kassiert.',h:'Varga hat mehr als einen Steckbrief.',r:30},
 {id:'feuer3',n:'Volles Feuer',d:'In einem Abstieg dreimal Besuch am Feuer gehabt.',h:'Manche Feuer ziehen mehr an als andere.',r:20},
