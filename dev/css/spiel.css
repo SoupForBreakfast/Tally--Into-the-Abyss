@@ -347,3 +347,6 @@ body.rpag .grp{margin-bottom:8px}body.rpag #actions .row{gap:5px}body.rpag.ceng 
 .krs{width:100%;min-height:42px;margin:0 0 6px;padding:6px 10px;background:#17171b;color:#e6e2d8;border:1px solid #4a4650;border-radius:4px;font:inherit}
 .stz{display:flex;align-items:center;gap:14px;margin:4px 0 8px}.stz b{font-size:2.2rem;line-height:1;color:var(--gold)}.stz span{font-size:.9rem}
 .stw{flex:1 0 100%}.stw .gt{margin-top:14px}#scene>.kreide{text-align:center;margin:0 0 8px}
+/* Raunächte: Schnee am Boden des Lagerbilds */
+.rnsn{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(222,230,242,.6) 0%,rgba(214,224,240,.28) 16%,rgba(214,224,240,0) 38%);mix-blend-mode:screen}
+.rnsn~.pt.snow{width:4px;height:4px}

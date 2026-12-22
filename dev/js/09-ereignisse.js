@@ -355,5 +355,5 @@ meta.essence+=tot;meta.best=Math.max(meta.best,P.floor);if(!P.tut){meta.fat=meta
 clearRun();
 S.end={daily:P.daily||null,mod:P.mod,dgoal:P.daily?daily().goal:0,duel,seed:P.seed&&!P.probe&&!P.koop?P.seed:null,rv:rvLines(),retreat,tot,goldHome,goldLost,soulHome,matsLost,packed,armIn,armLost,soulIn,refIn,floor:P.floor,lvl:P.lvl,kills:P.kills,cls:P.cls,newBest:P.floor>(P.startBest||0),rankUp:false,recap,line:retreat?(()=>{const L=pick([[T_("Varga nickt dir zu. „Der Stein hat dich wieder.“"),T_("Der Stein hat dich wieder."),T_("Varga")],[T_("Brenn macht einen Haken in sein Buch. „Der Stein hat dich wieder.“"),T_("Der Stein hat dich wieder."),T_("Brenn")],[T_("Varga nickt dir zu. „Lebend zurück. So mag ich das.“"),T_("Lebend zurück. So mag ich das."),T_("Varga")]]);if(!P.tut)sayQ(L[1],L[2],600);return L[0]})():pick(DEATHV)};S.vline=null;
 {const nr=RANG[(meta.rank||0)+1];if(nr&&!meta.rankPend&&P.floor>=nr.f&&(P.startBest||0)<nr.f)sys(T_("Varga will dich sprechen. Die Prüfung zum {0} wartet auf dich.",nr.n))}
-S.end.sh=SHR;try{S.end.kerb=kerbEnd(retreat);S.end.probe=P.probe||null}catch(e){S.end.kerb=[]}S.screen='end';S.queue=[];E=null;if(!retreat)sayClear()}
+S.end.sh=SHR;try{S.end.eint=eintrag(retreat,E)}catch(e){}try{S.end.kerb=kerbEnd(retreat);S.end.probe=P.probe||null}catch(e){S.end.kerb=[]}S.screen='end';S.queue=[];E=null;if(!retreat)sayClear()}
 

@@ -19,12 +19,13 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
   - 09-tiefe: ruhige Ereignisse ab Etage 41, der Mann ohne Namen (meta.npc.mann), Figuren reagieren auf den Rang (RKT, RKC)
   - 09-raetsel-leute: die Tür mit drei Zeichen (Rätsel über vier Etagen, P.map.z3) und die Leute im Lager (meta.bew, Bitten über bewHit)
+  - 09-raunaechte: Raunächte vom 22. Dezember bis 6. Januar (rnOn, meta.rn): Schnee im Lager, Gäste am Feuer, zwölf Lichter
   - 09-stille: die Stille in der Frostgruft (P.still, Lärm statt Kampf; E.schlaf = was aufwacht)
   - 09-orte: ab Etage 51 je Gebiet ein Ort mit eigener Regel (P.ort), die Waage statt des Händlers (P.wg Schulden, P.wgS) und riesig() für das, was viel zu stark ist
   - 10-reiter-ziele (auch PROLOG), 11-einstellungen-offline, 12-klang, 13-bilder (IMG)
   - 14-koop-netz und 18-koop: Koop-Modus
   - 14-gemein: Kreidebotschaften und gemeinsamer Stein (Einwilligung CFG.gem, Listen KRA/KRW/KRE nur hinten ergänzen, Datenbank in tools/sql/gemein.sql)
-  - 15-anzeige-bausteine, 15-leiste (Abstieg: Leiste oben, ausgeklappte Werte, Symbolzeile unten, Kartenmaße; passt Bilder so an, dass Kampf, Räume und Storyseiten ohne Scrollen passen: artFit, roomFit, storyFit), 15-lager (Lager: Bereiche CAREA, Tätigkeiten campSubs, Wechsel über campGo); 15-seiten (Lager und Menüs ohne Scrollen: campFit kürzt das Bild, setzt enger und verteilt den Rest auf Seiten zum Blättern; Gruppen `group('','pin')` stehen auf jeder Seite; gilt auch für Händler und Rucksack im Abstieg: runPg, Reiter über runTabs), 16-bildschirme (SCR, alle Bildschirme), 17-render
+  - 15-anzeige-bausteine, 15-leiste (Abstieg: Leiste oben, ausgeklappte Werte, Symbolzeile unten, Kartenmaße; passt Bilder so an, dass Kampf, Räume und Storyseiten ohne Scrollen passen: artFit, roomFit, storyFit), 15-lager (Lager: Bereiche CAREA, Tätigkeiten campSubs, Wechsel über campGo); 15-seiten (Lager und Menüs ohne Scrollen: campFit kürzt das Bild, setzt enger und verteilt den Rest auf Seiten zum Blättern; Gruppen `group('','pin')` stehen auf jeder Seite; gilt auch für Händler und Rucksack im Abstieg: runPg, Reiter über runTabs), 16-bildschirme (SCR, alle Bildschirme), 16-eintrag (Brenns Eintrag nach dem Abstieg: S.end.eint aus Textbausteinen und Zahlen des Abstiegs, auch im Teilen-Text; heißt nicht Saga, das ist die Chronik), 17-render
   - 19-start: Start beim Laden
 - Neue Story- oder Prüfungstexte: deutsch in 00-texte-de.js, englisch in 00-texte-en.js nachtragen. Listen nicht umsortieren, die englische Fassung zählt die Stellen mit.
 - Neue Texte im Code: `T_("Deutscher Text {0}", wert)` schreiben und die englische Fassung in 00-texte-ui-en.js eintragen. Neue Namen oder Beschreibungen in Datentabellen (n:, d:, name:) bleiben deutsche Literale (sie dienen als Schlüssel) und kommen englisch nach 00-texte-nm-en.js. Laufbericht, sim.py und balance.py bleiben deutsch.

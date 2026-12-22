@@ -160,7 +160,7 @@ const codeWo=()=>T_("Eingeben im Lager unter Abstieg → Herausforderungen, im n
 function shareTxt(x){const sh=x.sh||{},rc=x.recap,c=CLS[x.cls].name;
 if(x.daily)return T_("TALLY · Riss des Tages {0} · {1}\n{2}\nEtage {3} (Ziel {4})\n{5}",dayTxt(x.daily),RMODS[x.mod].n,dayTally(x),x.floor,x.dgoal,linkTo('riss=tag'));
 const head=sh.esc?T_("✦ Ich bin dem Abgrund entkommen, nach {0} Etagen.",x.floor):sh.won?T_("✦ Ich habe das Namenlose besiegt und bin bis Etage {0} gekommen.",x.floor):x.retreat?T_("⛰ Lebend zurück aus Etage {0}.",x.floor):T_("☠ Gestorben auf Etage {0}{1}.",x.floor,rc&&rc.killer?T_(", getötet von {0}",rc.killer):'');
-return T_("{0}\n{1} · Stufe {2} · {3} Gegner{4}\nSchaffst du es tiefer? TALLY – Into the Abyss\n{5}",head,c,x.lvl,x.kills,x.newBest?T_(" · neuer Rekord"):'',x.seed?linkTo('f='+x.seed+'.'+x.floor)+'\n'+T_("Code für dieselben Türen: {0}",runCode(x))+'\n'+codeWo():linkTo('v=lauf'))}
+return T_("{0}\n{1} · Stufe {2} · {3} Gegner{4}\n{6}Schaffst du es tiefer? TALLY – Into the Abyss\n{5}",head,c,x.lvl,x.kills,x.newBest?T_(" · neuer Rekord"):'',x.seed?linkTo('f='+x.seed+'.'+x.floor)+'\n'+T_("Code für dieselben Türen: {0}",runCode(x))+'\n'+codeWo():linkTo('v=lauf'),x.eint?'📖 '+eintragTxt(x.eint,1)+'\n':'')}
 function shareCard(x){return new Promise(res=>{const sh=x.sh||{},rc=x.recap,W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
 const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  if(im){const r=Math.max(W/im.width,IH/im.height),w=im.width*r,h=im.height*r;c.drawImage(im,(W-w)/2,(IH-h)/2,w,h)}
