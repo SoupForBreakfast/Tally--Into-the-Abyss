@@ -63,6 +63,7 @@ Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren.
 - Feuerstoß: „Fire Crackling“ von AntumDeluge, CC0 – https://opengameart.org/content/fire-crackling
 - Wind: „Storm Arwen 2022“ von Tsorthan Grove, CC0 – https://opengameart.org/content/storm-arwen-2022
 - Höhlenluft: „Loopable Dungeon Ambience“ von JaggedStone, CC0 – https://opengameart.org/content/loopable-dungeon-ambience
+- Bilder: mit KI erzeugt (ChatGPT-Bildgenerator, OpenAI), von Heiko ausgewählt und nachbearbeitet.
 
 ## Datenschutz: Laufberichte (Testphase)
 
