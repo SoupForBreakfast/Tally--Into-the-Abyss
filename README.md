@@ -64,7 +64,6 @@ Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren.
 - Wind: „Storm Arwen 2022“ von Tsorthan Grove, CC0 – https://opengameart.org/content/storm-arwen-2022
 - Höhlenluft: „Loopable Dungeon Ambience“ von JaggedStone, CC0 – https://opengameart.org/content/loopable-dungeon-ambience
 - Bilder: mit KI erzeugt (ChatGPT-Bildgenerator, OpenAI), von Heiko ausgewählt und nachbearbeitet.
-- Sieben Bilder (img/or0, or5–or9, z3): mit KI erzeugt mit [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) von Tongyi-MAI, Modelllizenz [Apache 2.0](https://github.com/Tongyi-MAI/Z-Image/blob/main/LICENSE), über die Hugging-Face-Demo [mcp-tools/Z-Image-Turbo](https://huggingface.co/spaces/mcp-tools/Z-Image-Turbo), 22.12.2026. Mit Claude nachbearbeitet.
 
 ## Datenschutz: Laufberichte (Testphase)
 

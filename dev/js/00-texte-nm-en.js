@@ -1492,7 +1492,6 @@ const TX_NM={
 "dir selbst":"yourself",
 "+4 % Betäubung":"+4 % stun",
 "+4 % Krit":"+4 % crit",
-"Sieben weitere Bilder":"Seven more images",
 "Bilder: mit KI erzeugt (ChatGPT-Bildgenerator, OpenAI), von Heiko ausgewählt und nachbearbeitet":"Images: AI-generated (ChatGPT image generator, OpenAI), selected and edited by Heiko",
 "Spiel, Texte und Code: Heiko Gabrielian mit Claude (Anthropic)":"Game, texts and code: Heiko Gabrielian with Claude (Anthropic)",
 "Der Code ist ungültig oder unvollständig.":"The code is invalid or incomplete.",
