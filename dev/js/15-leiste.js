@@ -18,7 +18,7 @@ function runPanel(){if(!S.hbOpen)return'';const L=[],z=(id,c,n,v)=>L.push(`<div 
  z('crit','fx-crit',T_("Krit-Chance"),`${crit()} %${critOver()?` ×${critMul().toFixed(1).replace('.',EN?'.':',')}`:''}`);
  if(dodge())z('dodge','fx-dodge',T_("Ausweichen"),dodge()+' %');if(lsP())z('ls','fx-ls',T_("Lebensraub"),lsP()+' %');
  z('xp','c-xp',T_("Erfahrung"),`${P.xp} / ${P.xpNext}`);z('gold','c-gold','Gold',P.gold);z('ess','c-ess',T_("Seelensplitter"),P.ess);
- z('pot','c-pot',T_("Heiltränke"),`${P.potions} / ${potMax()}`);z('key','c-key',T_("Schlüssel im Gepäck"),P.keys||0);if(P.gkey)z('gkey','c-key',T_("Große Schlüssel"),P.gkey);
+ z('pot','c-pot',T_("Heiltränke"),`${P.potions} / ${potMax()}`);z('key','c-key',T_("Schlüssel im Gepäck"),P.keys||0);if(P.gkey)z('gkey','c-key',T_("Gnadenbrief"),P.gkey);
  z('fire','c-fire',T_("Zunder"),P.kindling||0);if(P.bells)z('bell','c-key',T_("Händlerglocken"),P.bells);
  if(P.comp)z('comp','good',esc(P.comp.n),`${Math.max(0,P.comp.hp)} / ${P.comp.max||P.comp.hp}`);
  const mt=Object.values(P.mats||{}).reduce((a,b)=>a+b,0);if(mt)z('mat','mat',T_("Material"),mt);
