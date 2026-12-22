@@ -152,6 +152,11 @@ setInterval(()=>{try{koopTick()}catch(e){}},250);
 setInterval(()=>{try{if(K.on&&!koopLive()&&Date.now()-K.lastSt>5000)koopStatus(true)}catch(e){}},1000);
 setInterval(()=>{try{if(K.on&&(K.st==='wait'||K.role==='h'&&!P&&koopPeers().length<KMAX-1)&&(K.joined||K.bc))koopHello()}catch(e){}},3000);
 document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&K.on){if(K.reopen)K.reopen();koopHello()}}catch(e){}});
+/* Verteilte Rätsel: In der Gruppe sieht jeder nur einen Teil der Inschrift. Alle bekommen dasselbe Rätsel. */
+function koopRdIds(){return koopWith()&&K.node?[K.me,...koopMates()].sort():null}
+function koopRdPick(own,gen){const ids=koopRdIds();if(!ids||ids.length<2)return null;const sd=koopSeed()+'#rd',L=own.length&&koopH(sd)%10<7?own:gen;return L[koopH(sd+'#i')%L.length]}
+function koopRdText(rd){const ids=koopRdIds();if(!ids||ids.length<2)return rd.t;const t=nmEN(rd.t),pt=t.match(/[^.!?]+[.!?]+/g)||[t],k=ids.indexOf(K.me),mine=pt.filter((_,i)=>i%ids.length===k).map(x=>x.trim());return mine.length?mine.join(' … '):'…'}
+function koopRdNote(){const ids=koopRdIds();return ids&&ids.length>1?`<br><span class="small dim">${T_("Der Rest der Inschrift ist zerkratzt. Was du nicht lesen kannst, sehen vielleicht die anderen.")}</span>`:''}
 /* Fallen und Aufheben */
 function koopFall(){if(!koopLive())return false;if(!koopUp().length){koopSend({t:'wipe'});return false}
  K.down=true;K.downNode=K.node;P.hp=0;koopSend({t:'down',nk:K.node});log(T_("Alles wird schwarz. Du liegst am Boden, aber der Stein holt dich noch nicht."),'bad');S.screen='kdown';koopStatus(true);setTimeout(()=>{if(!lock)render()},0);return true}
