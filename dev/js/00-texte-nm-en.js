@@ -1656,5 +1656,17 @@ const TX_NM={
 "Gegner ist vergiftet · wirkt nicht bei Spinnen":"Poisons the enemy · no effect on spiders",
 "Der nächste Angriff des Gegners geht fehl · nicht bei Torwächtern":"The enemy's next attack misses · not on gate guardians",
 "Nur für Mutige":"Only for the brave",
-"stärker, doppelte Beute":"stronger, double loot"
+"stärker, doppelte Beute":"stronger, double loot",
+"Zu viert":"As four",
+"Einen Torwächter zu viert besiegt.":"Defeated a warden as four.",
+"Ein Tor, acht Hände.":"One gate, eight hands.",
+"Ungebrochen":"Unbroken",
+"Einen Torwächter zu dritt oder viert besiegt, ohne dass jemand fiel.":"Defeated a warden as three or four without anyone falling.",
+"Wer zusammen steht, fällt nicht.":"Those who stand together don't fall.",
+"Keiner bleibt liegen":"Nobody Stays Down",
+"In einem Abstieg dreimal jemanden aus der Gruppe aufgehoben.":"Lifted up someone from the group three times in one descent.",
+"Manche Hände ziehen öfter als einmal.":"Some hands pull more than once.",
+"Wie ein Schlag":"As One Blow",
+"In einem Abstieg fünfmal gemeinsam zugeschlagen.":"Struck together five times in one descent.",
+"Allein trifft man. Zusammen trifft man härter.":"Alone you hit. Together you hit harder."
 };
