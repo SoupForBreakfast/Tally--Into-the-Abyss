@@ -22,6 +22,41 @@ STRICT = 'strict' in sys.argv
 CONTENT = 'nocontent' not in sys.argv
 EN = 'en' in sys.argv
 
+
+def de_texte():
+    """Englisch-Prüfung: alle deutschen Zeichenketten aus dev/js (ohne die englischen Dateien).
+    Erscheint eine davon unverändert auf dem Bildschirm, fehlt die Übersetzung im Anzeigeweg."""
+    import glob, re
+    d = os.path.join(ROOT, 'dev', 'js')
+    if not os.path.isdir(d):
+        return []
+    # nur englische Werte: in TX_UI/TX_NM steht der deutsche Text als Schlüssel davor
+    en = []
+    for f in glob.glob(os.path.join(d, '*-en.js')):
+        t = open(f, encoding='utf8').read()
+        if os.path.basename(f) == '00-texte-en.js':
+            en.append(t)
+        else:
+            en += re.findall(r'":\s*"((?:[^"\\]|\\.)*)"', t)
+    en = '\n'.join(en)
+    rx = re.compile(r"'((?:[^'\\\n]|\\.){4,})'|\"((?:[^\"\\\n]|\\.){4,})\"")
+    out = set()
+    for f in glob.glob(os.path.join(d, '*.js')):
+        if f.endswith('-en.js'):
+            continue
+        for m in rx.finditer(open(f, encoding='utf8').read()):
+            t = (m.group(1) or m.group(2)).replace("\\'", "'").replace('\\"', '"').replace('\\n', '\n')
+            for x in t.split('\n'):
+                x = x.strip().lstrip('+')
+                if len(x) < 5 or '{' in x or '<' in x or '$' in x or not re.search('[A-Za-zÄÖÜäöü]{3}', x):
+                    continue
+                if not (' ' in x or re.search('[äöüßÄÖÜ]', x) or (x[0].isupper() and len(x) >= 7)):
+                    continue
+                if x in en:  # kommt auch im Englischen so vor (Namen wie Varga, Aschwald)
+                    continue
+                out.add(x)
+    return sorted(out)
+
 BOT_JS = r"""
 () => {
   window.__B = [];
@@ -129,9 +164,11 @@ CONTENT_JS = r"""
   const scan = w => { try { window.__B = []; render() } catch (e) { err(w + ' render', e); return }
     const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`${w}: Text "${m[0]}"`);
     for (const im of document.querySelectorAll('.art img')) { const s = im.getAttribute('src'); if (s && !fs.includes(s)) out.push(`${w}: Bild fehlt ${s}`) }
-    if (window.__EN) deChk(w, t) };
+    if (window.__EN) { deChk(w, t); deNodes(w) } };
   // Englisch: sichtbare Zeilen mit deutschen Wörtern oder Umlauten melden (jede Zeile nur einmal)
   const DE_RX = /(^|[^A-Za-zÄÖÜäöüß])(der|das|und|nicht|mit|dein|deine|du|ist|ein|eine|auf|für|Etage|Gegner|Schaden|Angriff|Runde|Trank|Splitter|Abstieg|zurück|wird|sich|bei|nach|noch|oder|ich|wir|sie|dich|dir|mich|hast|bist|kein|keine|Lager|Weiter|Zurück)([^A-Za-zÄÖÜäöüß]|$)|[äöüßÄÖÜ]/, deSeen = new Set();
+  const DESET = new Set(window.__DESET || []);
+  const deNodes = w => { const tw = document.createTreeWalker(document.body, 4); let n; while ((n = tw.nextNode())) { const el = n.parentElement; if (!el || el.closest('script,style,textarea') || !el.offsetParent && el.tagName !== 'BODY') continue; const x = n.nodeValue.trim().replace(/^[„“”"]|[„“”"]$/g, ''); if (x && DESET.has(x) && !deSeen.has(x)) { deSeen.add(x); out.push(`${w}: deutsch (Quelltext) "${x.slice(0, 120)}"`) } } };
   const deChk = (w, t) => { for (const l of String(t).split('\n')) { const x = l.trim(); if (x.length > 2 && DE_RX.test(x) && !deSeen.has(x)) { deSeen.add(x); out.push(`${w}: deutsch "${x.slice(0, 120)}"`) } } };
   // Lagersprüche (Nicken) im Lager anzeigen, auf frischem Stand
   if (window.__EN) { const _m = JSON.stringify(meta); meta.intro = true; meta.share = false;
@@ -206,7 +243,7 @@ async def main():
         await pg.wait_for_timeout(800)
         await pg.evaluate(f'window.__files={json.dumps(files)}')
         if 'frost' in sys.argv: await pg.evaluate('window.__frost=1')
-        if EN: await pg.evaluate('window.__EN=1')
+        if EN: await pg.evaluate('d => { window.__EN = 1; window.__DESET = d }', de_texte())
         await pg.evaluate(BOT_JS)
 
         print('=== INHALTSTEST ===')
