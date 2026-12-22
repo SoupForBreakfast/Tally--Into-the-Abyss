@@ -19,6 +19,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
   - 09-tiefe: ruhige Ereignisse ab Etage 41, der Mann ohne Namen (meta.npc.mann), Figuren reagieren auf den Rang (RKT, RKC)
   - 09-raetsel-leute: die Tür mit drei Zeichen (Rätsel über vier Etagen, P.map.z3) und die Leute im Lager (meta.bew, Bitten über bewHit)
+  - 09-raunaechte: Raunächte vom 22. Dezember bis 6. Januar (rnOn, meta.rn): Schnee im Lager, Gäste am Feuer, zwölf Lichter
   - 09-stille: die Stille in der Frostgruft (P.still, Lärm statt Kampf; E.schlaf = was aufwacht)
   - 09-orte: ab Etage 51 je Gebiet ein Ort mit eigener Regel (P.ort), die Waage statt des Händlers (P.wg Schulden, P.wgS) und riesig() für das, was viel zu stark ist
   - 10-reiter-ziele (auch PROLOG), 11-einstellungen-offline, 12-klang, 13-bilder (IMG)
