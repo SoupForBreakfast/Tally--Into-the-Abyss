@@ -14,7 +14,7 @@ function campSubs(a){const m=meta,L=[],z=(k,l,on,dot)=>{if(on)L.push([k,l,dot])}
  if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1);z('chal',T_("Herausforderungen"),chalOn()||S.duelIn)}
  if(a==='vorb'){z('anlegen',T_("Anlegen"),la||(m.relics||[]).length||(m.mast||[]).length);z('training',T_("Training"),1);z('vorrat',T_("Vorräte"),(m.gold||0)>0||pk||la);z('begleiter',T_("Begleiter"),(m.pet&&m.pet.own&&m.pet.own.length)>0);z('stile',T_("Kampfstile"),runs>=2&&Object.keys(CLS).some(c=>!m.classes.includes(c)))}
  if(a==='schmiede'){z('schmieden',EN?'Craft':T_("Schmieden"),1);z('veredeln',T_("Veredeln"),1);z('schmelzen',T_("Einschmelzen"),1);z('torvik',T_("Torvik"),m.brutK||(m.mats||{}).wurm||(m.soulOwn||[]).length,!!m.zahnPend)}
- if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('leute',T_("Leute"),bewL().length,bewNew());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1)}
+ if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('leute',T_("Leute"),bewL().length,bewNew());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1);z('stein',T_("Stein"),(m.deaths||0)>0)}
  if(a==='wissen'){z('ueber',T_("Übersicht"),1,kerbOpen()>0||wNewK('chronik'));z('kopf',T_("Kopfgeld"),(m.best||0)>=3||m.bounty.length,wNewK('bounty'));z('auft',T_("Aufträge"),1,wNewK('quests'));z('best',T_("Bestiarium"),(m.kills||0)>0,wNewK('beast'))}
  return L}
 function campSub(a){const L=campSubs(a).map(x=>x[0]),w=(S.sub||{})[a];return L.includes(w)?w:L[0]}
