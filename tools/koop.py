@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""TALLY Koop-Prüfstand: je zwei Bots spielen gemeinsam über eine nachgestellte Verbindung (ohne Supabase).
+"""TALLY Koop-Prüfstand: Gruppen von Bots spielen gemeinsam über eine nachgestellte Verbindung (ohne Supabase).
 
-Aufruf: python3 tools/koop.py [paare=4] [sekunden=60]   (CHROMIUM_PATH wie in sim.py)
-Ungerade Paare verlieren nach 25 s kurz die Verbindung, Paar 2 lädt nach 30 s neu.
+Aufruf: python3 tools/koop.py [gruppen=4] [sekunden=60] [größe=2]   (CHROMIUM_PATH wie in sim.py; größe 2 bis 4)
+Ungerade Gruppen verlieren nach 25 s kurz die Verbindung, Paar 2 lädt nach 30 s neu.
 Gut ist: ungleiche Karte 0 s, keine abweichenden Kämpfe, Leerlauf (idle) unter etwa 20 s, keine Fehler.
 """
 import asyncio,sys,json,os,random,time
 from playwright.async_api import async_playwright
 ROOT=os.environ.get('TALLY_ROOT',os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-NP=int(sys.argv[1]) if len(sys.argv)>1 else 4; DUR=int(sys.argv[2]) if len(sys.argv)>2 else 60
+NP=int(sys.argv[1]) if len(sys.argv)>1 else 4; DUR=int(sys.argv[2]) if len(sys.argv)>2 else 60; GS=int(sys.argv[3]) if len(sys.argv)>3 else 2
 INIT=r"""
 window.WebSocket=class{constructor(u){this.readyState=0;window.__ws=this;setTimeout(()=>{this.readyState=1;this.onopen&&this.onopen()},60)}
  send(s){const m=JSON.parse(s);if(this.readyState!==1)return;if(m.event==='phx_join')setTimeout(()=>this.onmessage&&this.onmessage({data:JSON.stringify({topic:m.topic,event:'phx_reply',ref:m.ref,payload:{status:'ok',response:{}}})}),40);else if(m.event==='broadcast')window.__out(JSON.stringify(m.payload.payload))}
@@ -37,13 +37,13 @@ BOT=r"""
 """
 async def pair(b,k):
   ctxs=[];pgs=[];errs=[]
-  for i in range(2):
+  for i in range(GS):
     c=await b.new_context(viewport={'width':390,'height':844},locale='de-DE',service_workers='block')
     async def r(rt):
       u=rt.request.url;n=u.replace('https://t.test/','').split('?')[0];f=ROOT+'/'+('dev/riss.html' if n=='__game.html' else n)
       await (rt.fulfill(path=f) if u.startswith('https://t.test/') and os.path.isfile(f) and not f.endswith('.mp3') else rt.abort())
     await c.route('**/*',r); pg=await c.new_page(); pg.on('pageerror',lambda e:errs.append('JS '+str(e)[:250])); pg.on('console',lambda m:errs.append('Konsole '+m.text[:200]) if m.type=='error' and 'Failed to load' not in m.text else None)
-    await c.expose_function('__out',(lambda j:(lambda s:asyncio.ensure_future(deliver(1-j,s))))(i)); await pg.add_init_script(INIT); pgs.append(pg)
+    await c.expose_function('__out',(lambda j:(lambda s:None if [asyncio.ensure_future(deliver(o,s)) for o in range(GS) if o!=j] else None))(i)); await pg.add_init_script(INIT); pgs.append(pg)
   async def deliver(j,s):
     await asyncio.sleep(random.uniform(.03,.18))
     try: await pgs[j].evaluate('s=>window.__in&&window.__in(s)',s)
@@ -51,9 +51,12 @@ async def pair(b,k):
   for pg in pgs:
     await pg.goto('https://t.test/__game.html?notitle'); await pg.wait_for_timeout(500)
     await pg.evaluate("""()=>{meta.tut=true;meta.intro=true;meta.share=0;meta.runs=12;meta.best=30;meta.camp=3;meta.up={vit:14,str:15,def:10,crit:6,trank:2};meta.classes=Object.keys(CLS);meta.tabsV=1;meta.tabs={vorb:1,wissen:1,lager:1};S.sagaDone=true;S.story=null;S.screen='hub';render();CFG.anim=false}""")
-  await pgs[0].evaluate("K.name='Anna';koopConnect('ABCD','h')"); await pgs[1].evaluate("K.name='Bo';koopConnect('ABCD','g')"); await asyncio.sleep(4)
+  NM=['Anna','Bo','Cleo','Dag']
+  await pgs[0].evaluate("K.name='Anna';koopConnect('ABCD','h')")
+  for i in range(1,GS): await pgs[i].evaluate("n=>{K.name=n;koopConnect('ABCD','g')}",NM[i])
+  await asyncio.sleep(4)
   st=[await p.evaluate('K.st') for p in pgs]
-  cl=[('krieger','blut'),('klinge','magier'),('magier','krieger'),('blut','klinge')][k%4]
+  C=['krieger','blut','klinge','magier'];cl=tuple(C[(k+i)%4] for i in range(GS))
   for p,c in (list(zip(pgs,cl)) if k<2 else list(zip(pgs,cl))[::-1]): await asyncio.sleep(.6); await p.evaluate("c=>{startRun(c);S.queue=[];goDoors();render()}",c)
   for p in pgs: await p.evaluate(BOT,{'follow':.75})
   t0=time.time();n=0;des=0;worst=0;samples=0;psig=None;pt=0;bad=[];mm=0
@@ -61,18 +64,19 @@ async def pair(b,k):
     await asyncio.sleep(1);n+=1
     a=await asyncio.gather(*[p.evaluate("()=>({d:!!window.__done,f:P?P.floor:0,s:S.screen,n:K.node,j:K.joint,rd:K.rd,h:E?E.hp/E.maxHp:null,e:E?E.name:'',mp:P&&P.map&&!P.map.tmp?P.map.s+JSON.stringify(P.map.rows):''})") for p in pgs])
     if all(x['d'] for x in a): break
-    if a[0]['s']==a[1]['s']=='combat' and a[0]['n']==a[1]['n'] and a[0]['j'] and a[1]['j'] and a[0]['rd']==a[1]['rd']:
-      samples+=1; d=abs(a[0]['h']-a[1]['h']); sg=(a[0]['h'],a[1]['h'],a[0]['e'],a[1]['e'])
-      if d>.02 or a[0]['e']!=a[1]['e']:
+    cg=[x for x in a if x['s']=='combat' and x['j'] and x['n']==a[0]['n'] and x['rd']==a[0]['rd']]
+    if a[0]['s']=='combat' and a[0]['j'] and len(cg)>=2:
+      samples+=1; d=max(x['h'] for x in cg)-min(x['h'] for x in cg); sg=tuple((x['h'],x['e']) for x in cg)
+      if d>.02 or len(set(x['e'] for x in cg))>1:
         if sg==psig:
-          if time.time()-pt>1.6: des+=1; worst=max(worst,d); bad.append((n,a[0]['e'],a[1]['e'],round(d,3)))
+          if time.time()-pt>1.6: des+=1; worst=max(worst,d); bad.append((n,[x['e'] for x in cg],round(d,3)))
         else: psig=sg;pt=time.time()
-    if a[0]['mp'] and a[1]['mp'] and a[0]['mp'].split('[')[0]==a[1]['mp'].split('[')[0] and a[0]['mp']!=a[1]['mp']: mm+=1
+    if any(a[0]['mp'] and x['mp'] and a[0]['mp'].split('[')[0]==x['mp'].split('[')[0] and a[0]['mp']!=x['mp'] for x in a[1:]): mm+=1
     if k%2 and n==25: await pgs[1].evaluate('window.__ws.close()')
     if k==2 and n==30: # Neuladen mitten im Lauf
       await pgs[1].reload(); await pgs[1].wait_for_timeout(700); await pgs[1].evaluate("CFG.anim=false"); await pgs[1].evaluate(BOT,{'follow':.75})
   o=[await p.evaluate("()=>({done:!!window.__done,f:P?P.floor:(S.end||{}).floor,s:S.screen,k:K.st,st:__st,idle:Math.round(__maxIdle/1000),at:__idleAt.slice(0,260),log:[...new Set(__log)].slice(0,6),errs:(meta.errs||[]).slice(-4)})") for p in pgs]
-  print(f'--- Paar {k} {cl} verbunden={st} nach {int(time.time()-t0)} s · Kampfvergleiche {samples}, abweichend {des}, größte Abweichung {worst:.3f} · ungleiche Karte {mm} s {bad[:4]}')
+  print(f'--- Gruppe {k} ({GS}) {cl} verbunden={st} nach {int(time.time()-t0)} s · Kampfvergleiche {samples}, abweichend {des}, größte Abweichung {worst:.3f} · ungleiche Karte {mm} s {bad[:4]}')
   for x in o: print('  ',json.dumps(x,ensure_ascii=False))
   for e in dict.fromkeys(errs): print('   !',e)
 async def main():

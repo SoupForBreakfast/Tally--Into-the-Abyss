@@ -75,7 +75,7 @@ E.shield=false;E.mirror=false;
 if(E.stun>0){if(webE(E)&&!E.stX){E.stX=1;if(!E.wsL){E.wsL=1;knowSet('webs');log(T_("Die Betäubung reißt {0} aus dem eigenen Netz. Es braucht doppelt so lange, sich zu fangen.",enC(E.name,'a')),'good')}}else{E.stun--;E.stX=0}if(!E.stun)E.sImm=1;log(T_("💫 {0} taumelt benommen und setzt aus.",E.name),'stunl');return}if(E.sImm>0)E.sImm--;
 E.turn++;if(E.afx===9&&E.turn%3===0&&(E.cnt||0)<5){E.cnt=(E.cnt||0)+1;E.atk=Math.round(E.atk*1.1);fxL(9,T_("{0} zählt weiter ({1}/5): Angriff +10 %.",E.name,E.cnt))}if(E.stl&&stlTurn())return;if(E.kam&&kamTurn())return;if(E.sig&&sigTurn())return;let mech=null;if(E.mechs&&E.turn%E.mechEvery===0){mech=E.mechs[(E.mi||0)%E.mechs.length];E.mi=(E.mi||0)+1;if(doMech(mech))return}
 const heavy=(E.wpn&&E.wpn.k==='hammer')||(E.mechs?mech==='heavy':E.heavyEvery&&E.turn%E.heavyEvery===0),hits=(E.double||E.dbl1||(E.wpn&&E.wpn.k==='klinge'))&&!heavy?2:1;
-for(let i=0;i<hits;i++){if(K.noHit){if(!i)log(T_("{0} schlägt nach {1}.",E.name,koopPN()),'dim');continue}
+for(let i=0;i<hits;i++){if(K.noHit){if(!i)log(T_("{0} schlägt nach {1}.",E.name,K.noHitN||koopPN()),'dim');continue}
 if(P.comp&&R()<.3){const d=Math.max(1,Math.round(E.atk*(heavy?1.6:1)*(.85+R()*.3)-2));P.comp.hp-=d;log(T_("{0} trifft {1}. −{2} LP",E.name,P.comp.n,d),'dim');if(P.comp.hp<=0){const cn=P.comp.n;log(T_("{0} geht zu Boden und rührt sich nicht mehr.",cn),'bad');P.comp=null;S.flash='bad';compDown(cn)}continue}
 if(P.uBlock){P.uBlock=false;log(T_("Aldrics Wachpanzer fängt den ersten Schlag ab."),'good');continue}
 if(P.smoke>0){P.smoke--;if(R()<.6){log(T_("{0} schlägt in den Rauch und trifft nichts.",E.name),'good');continue}}
