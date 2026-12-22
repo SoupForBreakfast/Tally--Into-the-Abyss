@@ -85,26 +85,28 @@ function mapImg(o,ai){const m={kampf:'m1',ungewiss:'m2',rast:'m3',haendler:'m4',
 function mapPick(r,i){const M=P.map,o=M.rows[r][i],nf=M.s+r;M.pos={r,i};M.path.push([r,i]);
  try{if(P.rl)P.rl.push(T_("Karte Etage {0}: {1} → {2}{3}",nf,M.rows[r].map(x=>mapLbl(x).join(' ')).join(' | '),mapLbl(o).join(' '),o.t==='ungewiss'?` (${o.u})`:''))}catch(e){}
  P.mapNext={f:nf,o};sfx('step');enterDoor({t:o.t==='ungewiss'?(o.u==='amb'?'kampf':o.u):o.t})}
-function mapHTML(M,nf){const r0=nf-M.s,ai=Math.max(0,AREAS.indexOf(areaOf(nf))),reach=mapReach(M,r0),RH=136,H=90+4*RH+112;
- const X=(n,i)=>n===2?[28,72][i]:[16,50,84][i],Y=r=>90+r*RH;
+// Maße der Karte: MAPT/MAPB = Rand oben/unten, mapRH = Zeilenabstand (passt mapSize in 15-leiste.js an den Bildschirm an)
+const MAPT=52,MAPB=84;let mapRH=104;const mapY=r=>MAPT+r*mapRH,mapH=()=>MAPT+4*mapRH+MAPB;
+function mapHTML(M,nf){const r0=nf-M.s,ai=Math.max(0,AREAS.indexOf(areaOf(nf))),reach=mapReach(M,r0),H=mapH();
+ const X=(n,i)=>n===2?[28,72][i]:[16,50,84][i],Y=mapY;
  let h=T_("<div class=\"gmap\"><div class=\"gm1\">Etage {0} bis {1}</div><div class=\"gm2\">{2}</div><div class=\"gmb\" style=\"height:{3}px\"><div class=\"gmi\" style=\"background-image:url(img/{4}.webp)\"></div><div class=\"gmv\"></div><svg class=\"gms\"></svg>",M.s,M.s+4,esc(areaOf(nf).name),H,aKey(nf));
  M.rows.forEach((row,r)=>row.forEach((o,i)=>{const [l1,l2]=mapLbl(o),im=mapImg(o,ai),cur=M.pos&&M.pos.r===r&&M.pos.i===i,go=r===r0&&reach.includes(i),past=r<r0,f=o.t==='kampf';
   h+=`<div class="gmn${f?' f':''}${o.t==='altar'?' alt':''}${go?' go':''}${past?' past':''}${cur?' cur':''}${!go&&!past?' far':''}" data-r="${r}" data-i="${i}" style="left:${X(row.length,i)}%;top:${Y(r)-30}px;width:${row.length===2?42:31}%"><div class="gmc"${im?T_(" style=\"background-image:url(img/{0}.webp)\"",im):''}>${im?'':`<span>${f?'⚔':o.t==='anker'?'⚓':o.t==='altar'?'✦':'?'}</span>`}</div><div class="gl1">${esc(l1)}</div><div class="gl2">${esc(l2||'')}</div></div>`}));
  let gn='Torwächter';try{gn=gName(M.s+4)||gn}catch(e){}
- const gi=IMG.m6?'m6':null;h+=T_("<div class=\"gmn boss far\" style=\"left:50%;top:{0}px\"><div class=\"gmc\"{1}>{2}</div><div class=\"gl1\">Wächter</div><div class=\"gl2\">Etage {3}</div></div>",Y(4)+16-46,gi?T_(" style=\"background-image:url(img/{0}.webp)\"",gi):'',gi?'':'<span>♛</span>',M.s+4);
- if(!M.pos||r0===0)h+=`<div class="gmy" style="top:22px;left:50%"></div>`;
+ const gi=IMG.m6?'m6':null;h+=T_("<div class=\"gmn boss far\" style=\"left:50%;top:{0}px\"><div class=\"gmc\"{1}>{2}</div><div class=\"gl1\">Wächter</div><div class=\"gl2\">Etage {3}</div></div>",Y(4)-30,gi?T_(" style=\"background-image:url(img/{0}.webp)\"",gi):'',gi?'':'<span>♛</span>',M.s+4);
+ if(!M.pos||r0===0)h+=`<div class="gmy" style="top:9px;left:50%"></div>`;
  return h+T_("</div><div class=\"gmt\">Tippe auf einen der leuchtenden Wege.</div></div>")}
 // Linien neu zeichnen, wenn sich die Breite ändert: nach einer Erzählung im Vollbild oder beim Drehen des Handys.
 // Beobachtet wird #scene, weil die Karte darin nach dem Zeichnen noch ersetzt werden kann.
 let mapRO=null;
 function mapFit(M,nf){if(typeof ResizeObserver==='undefined')return;if(mapRO)mapRO.disconnect();
  mapRO=new ResizeObserver(()=>{const b=document.querySelector('#scene .gmb'),v=b&&b.querySelector('.gms');if(!v){mapRO.disconnect();return}if(b.clientWidth&&(v.getAttribute('viewBox')||'').split(' ')[2]!==String(b.clientWidth))mapDraw(b,M,nf)});mapRO.observe($('#scene'))}
-function mapDraw(el,M,nf){const W=el.clientWidth,r0=nf-M.s,RH=136,sv=el.querySelector('.gms');if(!sv||!W)return;const H=90+4*RH+112;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const X=(n,i)=>W*(n===2?[28,72][i]:[16,50,84][i])/100,Y=r=>90+r*RH,cv=(x1,y1,x2,y2)=>{const m=(y1+y2)/2;return`M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`};
+function mapDraw(el,M,nf){const W=el.clientWidth,r0=nf-M.s,sv=el.querySelector('.gms');if(!sv||!W)return;const H=mapH();sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const X=(n,i)=>W*(n===2?[28,72][i]:[16,50,84][i])/100,Y=mapY,cv=(x1,y1,x2,y2)=>{const m=(y1+y2)/2;return`M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`};
  let a='',b='';const used=new Set(M.path.map(p=>p.join(',')));
-  M.rows[0].forEach((_,i)=>{const d=cv(W/2,30,X(M.rows[0].length,i),Y(0)-36);if(r0===0)b+=`<path d="${d}"/>`;else a+=`<path d="${d}"/>`});
- M.ed.forEach((e,r)=>e.forEach((js,i)=>js.forEach(j=>{const d=cv(X(M.rows[r].length,i),Y(r)+76,X(M.rows[r+1].length,j),Y(r+1)-36);const lit=(M.pos&&M.pos.r===r&&M.pos.i===i&&r+1===r0)||(used.has(r+','+i)&&used.has((r+1)+','+j));if(lit)b+=`<path d="${d}"/>`;else a+=`<path d="${d}"/>`})));
- M.rows[3].forEach((_,i)=>{a+=`<path d="${cv(X(M.rows[3].length,i),Y(3)+76,W/2+(i?26:-26),Y(4)-28)}"/>`});
+  M.rows[0].forEach((_,i)=>{const d=cv(W/2,10,X(M.rows[0].length,i),Y(0)-31);if(r0===0)b+=`<path d="${d}"/>`;else a+=`<path d="${d}"/>`});
+ M.ed.forEach((e,r)=>e.forEach((js,i)=>js.forEach(j=>{const d=cv(X(M.rows[r].length,i),Y(r)+57,X(M.rows[r+1].length,j),Y(r+1)-31);const lit=(M.pos&&M.pos.r===r&&M.pos.i===i&&r+1===r0)||(used.has(r+','+i)&&used.has((r+1)+','+j));if(lit)b+=`<path d="${d}"/>`;else a+=`<path d="${d}"/>`})));
+ M.rows[3].forEach((_,i)=>{a+=`<path d="${cv(X(M.rows[3].length,i),Y(3)+57,W/2+(i?26:-26),Y(4)-31)}"/>`});
  sv.innerHTML=`<defs><filter id="gmr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs><g class="gpa" filter="url(#gmr)">${a}</g><g class="gpb" filter="url(#gmr)">${b}</g>`;}
 function roomWurm(){if(!P.tut&&meta.torvik&&P.floor>=25&&!P.bleicheDone&&(P.bait||R()<.15)){P.bait=0;P.bleicheDone=1;return roomBleiche()}const f=P.floor,nest=f>=6&&f<=9&&!P.nestDone&&(f===9||R()<.45);if(nest)return roomNest();P.wgN=(P.wgN||0)+1;
 if(R()<.3){const g=goldAmt(5);P.gold+=g;const trap=R()<.35;let t=T_("Der Gang weitet sich zu einer Höhle, in der Vurm seine Beute verdaut hat. Zwischen Knochen glänzt es.");if(trap){const d=Math.round(maxHp()*.15);P.hp-=d;t+=T_(" Beim Graben bricht der Boden unter dir ein. −{0} LP.",d);if(checkDeath())return}log(T_("+{0} Gold aus dem Wurmhort",g),'goldt');const it=genItem(3,1);it.src='Wurmhort';S.queue.push({k:'loot',it});room(t,()=>[{l:T_("Weiter"),fn:()=>next()}],'wurm');return}
