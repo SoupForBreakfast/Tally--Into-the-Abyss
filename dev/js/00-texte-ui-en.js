@@ -3332,5 +3332,16 @@ const TX_UI={
 "Lauffeuer: {0} brennt schon.":"Wildfire: {0} is already burning.",
 "Freikaufen: {0} Gold":"Buy off: {0} gold",
 "Der Kampf endet sofort · keine Beute":"The fight ends at once · no loot",
-"Du wirfst {0} Gold auf den Boden. {1} sieht es an, dann dich, und lässt es gut sein.":"You throw {0} gold on the ground. {1} looks at it, then at you, and lets it go."
+"Du wirfst {0} Gold auf den Boden. {1} sieht es an, dann dich, und lässt es gut sein.":"You throw {0} gold on the ground. {1} looks at it, then at you, and lets it go.",
+"Hinter dem Tor sind drei Sätze in die Wand geritzt, jeder in einer anderen Handschrift. Darunter steht: „Nimm einen mit oder keinen. Er gilt, bis du wieder oben bist.“":"Behind the gate, three sentences are scratched into the wall, each in a different hand. Below them it says: “Take one with you, or none. It holds until you are back up top.”",
+"Wendepunkt: {0}. {1}. {2}.":"Turning point: {0}. {1}. {2}.",
+"Keinen mitnehmen":"Take none",
+"Alles bleibt, wie es ist":"Everything stays as it is",
+"Der erste Schlag sitzt dreifach.":"The first strike lands threefold.",
+"Der Trank brennt in deinen Armen: doppelter Schaden.":"The potion burns in your arms: double damage.",
+"Dein nächster Treffer zählt doppelt.":"Your next hit counts double.",
+"Leerer Magen: +{0} LP":"Empty Stomach: +{0} HP",
+"<div class=\"pinfo small\"><b>{0}</b> – Wendepunkt, gilt bis zum Ende des Abstiegs.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>":"<div class=\"pinfo small\"><b>{0}</b> – Turning point, holds until the end of the descent.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>",
+"Offene Hand":"Open Hand",
+"1 Treffer doppelt · {0} übrig":"1 hit doubled · {0} left"
 };
