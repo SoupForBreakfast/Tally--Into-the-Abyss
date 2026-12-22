@@ -58,7 +58,7 @@ Auf dem Handy über „Zum Startbildschirm hinzufügen“ als App installieren.
 - Stürze: „75 CC0 breaking, falling, hit SFX“ von rubberduck, CC0 – https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
 - Gong: „100 CC0 SFX“ von rubberduck, CC0 – https://opengameart.org/content/100-cc0-sfx
 - Horn der Wächter: „Scary echoey horn-esque sound“ von Kat, CC-BY 4.0 – https://opengameart.org/content/scary-echoey-horn-esque-sound (Lautstärke angeglichen, MP3)
-- Legendäre Funde: „10 Shamanic & Tribal Ritual Drum Hits“ von Tera Mangala (Didier Poglio, store.teramangala.com), CC-BY 4.0 – https://opengameart.org/content/10-shamanic-tribal-ritual-drum-hits-100-acoustic-one-shots-wav (gemischt, gekürzt, MP3)
+- Seltene Funde und Stufenaufstieg: „10 Shamanic & Tribal Ritual Drum Hits“ von Tera Mangala (Didier Poglio, store.teramangala.com), CC-BY 4.0 – https://opengameart.org/content/10-shamanic-tribal-ritual-drum-hits-100-acoustic-one-shots-wav (gemischt, gekürzt, MP3)
 - Zündung: „Catching fire“ von TheMightyGlider, CC0 – https://opengameart.org/content/catching-fire
 - Feuerstoß: „Fire Crackling“ von AntumDeluge, CC0 – https://opengameart.org/content/fire-crackling
 - Wind: „Storm Arwen 2022“ von Tsorthan Grove, CC0 – https://opengameart.org/content/storm-arwen-2022
