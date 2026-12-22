@@ -36,3 +36,12 @@ function dockTop(){const d=document.getElementById('dock');return d&&d.children.
 /* Zeilenabstand der Karte so wählen, dass sie möglichst ganz über die Symbolzeile passt */
 function mapSize(){const b=document.querySelector('#scene .gmb');if(!b||!P||!P.map)return;const free=dockTop()-(b.getBoundingClientRect().top+window.scrollY)-20;mapRH=Math.max(92,Math.min(104,Math.floor((free-MAPT-MAPB)/4)));
  b.style.height=mapH()+'px';b.querySelectorAll('.gmn').forEach(n=>{n.style.top=(n.classList.contains('boss')?mapY(4)-30:mapY(+n.dataset.r)-30)+'px'});mapDraw(b,P.map,P.floor+1)}
+/* Kampf: Gegnerbild nur so hoch, dass alle Knöpfe ohne Scrollen sichtbar sind. Innerhalb eines Kampfes wird es nur kleiner, damit nichts springt.
+   Der Bildinhalt behält sein 16:9-Maß in .artw, sonst säßen die Leuchtpunkte falsch. */
+const ARTMIN=52;
+function artFit(){const a=document.querySelector('#scene>.art.img');document.body.classList.toggle('kampf',S.screen==='combat');if(!a||S.screen!=='combat'||!E)return;
+ a.style.height='';a.style.aspectRatio='';const full=a.offsetHeight,W=window.innerWidth+'x'+window.innerHeight,o=S._artF,bs=[...document.querySelectorAll('#actions .btn')];if(!full||!bs.length)return;
+ const over=Math.max(...bs.map(b=>b.getBoundingClientRect().bottom))+10-$('#stage').getBoundingClientRect().top+barEl('hb').offsetHeight+10-window.innerHeight;
+ let h=Math.min(full,Math.max(ARTMIN,Math.floor(full-over)));if(o&&o.e===E&&o.w===W)h=Math.min(h,o.h);S._artF={e:E,w:W,h};if(h>=full)return;
+ let w=a.querySelector('.artw');if(!w){w=document.createElement('div');w.className='artw';[...a.children].forEach(c=>{if(!c.matches('.edge,.btitle,.stunov'))w.appendChild(c)});a.prepend(w)}
+ w.style.top=-Math.round(Math.max(0,Math.min(full-h,full*.34-h/2)))+'px';w.style.height=full+'px';a.style.aspectRatio='auto';a.style.height=h+'px'}

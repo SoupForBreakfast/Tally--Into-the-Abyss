@@ -30,3 +30,5 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
 - Bauen: `python3 dev/build.py` (Pages, nach `_site`) oder `--itch`. Setzt CSS und JS wieder zu einer `index.html` zusammen.
 - Testen: `TALLY_GAME=dev/riss.html python3 tools/sim.py 3 mid` (lokal `pip install playwright`, `CHROMIUM_PATH=/opt/pw-browsers/chromium`).
 - Lokal im Browser: im Repo-Ordner `python3 -m http.server` und `http://localhost:8000/dev/riss.html` öffnen (Pfade beginnen mit `/dev/`).
+- Speichern nur über `saveMeta()` und `lsPut()` (01-grund), nie direkt mit `localStorage.setItem` für Lauf oder Fortschritt: Sie prüfen die Tab-Sperre (nur der zuletzt geöffnete Tab schreibt) und melden vollen Speicher.
+- Neuladen darf nichts ändern: Was ein Raum auswürfelt oder verbraucht, gehört nach `P` (Lauf), offene Lagerszenen und Auswahl nach `campSave()` (17-render). `S` allein geht beim Neuladen verloren.

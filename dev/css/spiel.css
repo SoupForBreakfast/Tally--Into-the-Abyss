@@ -264,6 +264,9 @@ body.nolog #loghead,body.nolog #log{display:none}
 /* Handy: Tippfläche der kleinen Knöpfe oben auf rund 44 px vergrößern, sichtbar bleiben sie klein */
 #snd::after,#cfgb::after,#shrb::after{content:'';position:absolute;inset:-10px -5px}
 @media(max-width:350px){.top h1{letter-spacing:.22em;padding-left:14px}}
+
+#tablk{position:fixed;inset:0;z-index:400;background:#060608;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}#tablk>div{max-width:26rem}#tablk .btn{display:inline-block;width:auto;margin:14px auto 0;text-align:center}
+#svw{position:fixed;bottom:0;left:0;right:0;z-index:300;background:#5a1d18;color:#f6e9e2;font-size:.85em;line-height:1.35;padding:8px 14px;text-align:center;pointer-events:none}body.run #svw{bottom:auto;top:66px}
 /* Abstieg: Leiste oben, ausgeklappte Werte, Symbolzeile unten (15-leiste.js) */
 #hb,#hbd,#dock,#dpop{display:none}body.run .top{display:none}
 .ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
@@ -294,3 +297,11 @@ body.camp #stage .art.img{aspect-ratio:auto;height:118px;margin:-10px -10px 10px
 .btn.tk,.btn.tk:disabled{border-color:#c9a86a;background:#1f1c16!important}.btn.tkd:disabled{color:var(--fg)}body.camp .grp{margin-top:0;margin-bottom:12px}body.camp #actions .row{gap:6px}body.camp #actions .btn{border-radius:6px}body.dockon #armfab{bottom:calc(124px + env(safe-area-inset-bottom))}
 body.camp.dockon::after{content:'';position:fixed;left:0;right:0;bottom:0;height:78px;z-index:50;pointer-events:none;background:linear-gradient(transparent,var(--bg) 22px)}body.camp.subon::after{height:134px}
 body.camp #actions .btn{padding-top:6px;padding-bottom:6px}body.camp #actions .btn.rw{padding-top:4px;padding-bottom:4px;min-height:46px}body.camp #actions .btn.big.go .pz{border:1px solid #c9a86a;color:#f0d79a;border-radius:5px;padding:4px 12px}body.camp .foot{margin-top:0}
+/* Kampf kompakt */
+.artw{position:absolute;left:0;right:0}
+body.kampf .enemy{padding:7px 10px;margin:0 0 4px}body.kampf .enemy .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;margin-bottom:4px}.elp{margin-left:auto;font-size:.82rem;color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}body.kampf .enemy .srow{margin:3px 0 0}body.kampf .intent{margin-top:2px}
+body.kampf #scene{margin-bottom:6px}body.kampf #scene>p.small{display:inline;margin:0;font-size:.8rem;line-height:1.35}body.kampf #scene>p.small::after{content:'  ';white-space:pre-wrap}
+body.kampf #actions .grp{margin:0 0 8px}body.kampf #actions .gt{margin-bottom:4px;font-size:.7rem}body.kampf #actions .row{gap:6px}
+body.kampf #actions .btn{padding:5px 10px 6px;min-height:42px;line-height:1.3}body.kampf #actions .btn small{margin-top:0;line-height:1.3}body.kampf #actions .btn.c3{flex:1 1 28%;padding-left:8px;padding-right:6px}body.kampf #actions .btn.last{order:9}
+body.kampf #scene{line-height:1.25}body.kampf .enemy .srow.small{gap:0 5px}
+body.camp #svw{top:41px}

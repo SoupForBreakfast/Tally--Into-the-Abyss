@@ -3,14 +3,30 @@ const $=s=>document.querySelector(s);
 let _rng=Math.random;const R=()=>_rng(), ri=(a,b)=>Math.floor(R()*(b-a+1))+a, pick=a=>a[Math.floor(R()*a.length)];
 const BAL={xpB:16,xpE:1.4,lh:3,laEvery:1,ia:.55,id:.25,ih:1.6,eh:1.042,ea:1.031,ed:.4,bb:3.6,bs:2.8};
 const HC=(()=>{try{return localStorage.getItem('tally_slot')==='hc'}catch(e){return false}})(),SAVE=HC?'riss_meta_hc':'riss_meta_v1',RUNSAVE=HC?'riss_run_hc':'riss_run_v1',HCL=3;
+/* Nur ein Tab spielt: Der zuletzt geöffnete trägt seine Nummer in TABK ein, alle anderen schreiben nichts mehr und zeigen einen Hinweis.
+   TABX: 0 = dieser Tab spielt, 1 = gesperrt, 2 = Seite wird vom Browser nur vorgeladen. */
+const TABK='tally_tab',TABID=Math.random().toString(36).slice(2,10);let TABX=0;
+try{if(document.prerendering){TABX=2;document.addEventListener('prerenderingchange',()=>location.reload())}else{localStorage.removeItem(TABK);localStorage.setItem(TABK,TABID)}}catch(e){}
+function tabOk(){if(TABX)return false;let v=null;try{v=localStorage.getItem(TABK)}catch(e){}if(!v||v===TABID)return true;tabLock();return false}
+function tabLock(){if(TABX)return;TABX=1;try{clearInterval(window.QTI)}catch(e){}try{if(AU.ctx)AU.ctx.suspend()}catch(e){}try{if(K.on)koopClose(true)}catch(e){}
+ const d=document.createElement('div');d.id='tablk';d.innerHTML=`<div><p class="gt">${T_("Das Spiel ist in einem anderen Tab offen")}</p><p>${T_("Damit sich die Spielstände nicht überschreiben, spielt immer nur ein Tab.")}</p><button class="btn big">${T_("Hier weiterspielen")}</button></div>`;d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)}
+addEventListener('storage',e=>{if(e.key===TABK)tabOk()});addEventListener('pageshow',tabOk);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tabOk()});
+/* Speichern: mk liefert den Text. Ist der Gerätespeicher voll, fliegen erst alte Laufberichte raus, dann die Sicherungskopie. Hilft das nicht, steht oben ein Hinweis. */
+const LSFREE=[()=>localStorage.removeItem('tally_rq'),()=>{meta.lastRun=null;if(P&&P.rl&&P.rl.length>320)P.rl.splice(20,P.rl.length-320)},()=>localStorage.removeItem(BAKK)];
+function lsPut(k,mk){if(!tabOk())return false;for(let i=0;i<=LSFREE.length;i++){try{localStorage.setItem(k,mk());lsWarn(0);return true}catch(e){try{if(LSFREE[i])LSFREE[i]()}catch(x){}}}lsWarn(1);return false}
+function lsWarn(on){let d=document.getElementById('svw');if(!on){if(d)d.remove();return}if(d||!document.body)return;d=document.createElement('div');d.id='svw';d.textContent=T_("⚠ Der Speicher ist voll. Dein Spielstand wird gerade nicht gesichert. Kopiere den Spielstand-Code in den Einstellungen, dann schaffe Platz auf dem Gerät.");document.body.appendChild(d)}
 function slotSet(hc){try{if(hc)localStorage.setItem('tally_slot','hc');else localStorage.removeItem('tally_slot')}catch(e){}location.reload()}
 
 /* ---------- Meta-Fortschritt ---------- */
 function defMeta(){return {essence:0,up:{},classes:['krieger'],best:0,runs:0,kills:0,bosses:0,intro:false,tut:false,lore:[],elites:0,vaults:0,maxLvl:0,legend:0,bounty:[],quests:[],gold:0,pack:{},cbest:{},uniq:[],vq:0,vqPend:null,weekDone:null,mats:{},troph:{},armory:[],take:[],uqLvl:{},beast:{},deaths:0,scars:[],scarOffer:null,_ts:0}}
-function metaMig(m){try{const b=m.beast||{};if(b['Joren, der Seilmann']!=null){b['Orm, der Knüpfer']=(b['Orm, der Knüpfer']||0)+b['Joren, der Seilmann'];delete b['Joren, der Seilmann']}}catch(e){}return m}
-function loadMeta(){try{const s=localStorage.getItem(SAVE);if(s)return metaMig(Object.assign(defMeta(),JSON.parse(s)))}catch(e){}return defMeta()}
-function saveMeta(){meta._ts=Date.now();try{localStorage.setItem(SAVE,JSON.stringify(meta))}catch(e){}cloudSave()}
-let meta=loadMeta();
+function metaMig(m){try{const b=m.beast||{};if(b['Joren, der Seilmann']!=null){b['Orm, der Knüpfer']=(b['Orm, der Knüpfer']||0)+b['Joren, der Seilmann'];delete b['Joren, der Seilmann']}}catch(e){}try{const q=m.npc&&m.npc.mott;if(q&&q.ask==='badge'){q.ask=[];q.badgeQ=1}}catch(e){}return m}
+/* Sicherungskopie des Fortschritts: beim Laden und nach jedem Abstieg. Ist der Fortschritt nicht lesbar, wird sie geladen, die kaputte Fassung bleibt unter _bad liegen. */
+const BAKK=SAVE+'_bak';let METAR=0;
+function metaBak(){if(TABX||!meta.intro)return;try{localStorage.setItem(BAKK,JSON.stringify(Object.assign({},meta,{lastRun:null})))}catch(e){}}
+function loadMeta(){let s=null;try{s=localStorage.getItem(SAVE);if(s)return metaMig(Object.assign(defMeta(),JSON.parse(s)))}catch(e){}
+ if(s){METAR=1;try{localStorage.setItem(SAVE+'_bad',s)}catch(e){}try{const b=localStorage.getItem(BAKK);if(b){const m=metaMig(Object.assign(defMeta(),JSON.parse(b)));METAR=2;return m}}catch(e){}}return defMeta()}
+function saveMeta(){meta._ts=Date.now();if(!lsPut(SAVE,()=>JSON.stringify(meta))&&TABX)return;cloudSave()}
+let meta=loadMeta();if(!METAR)metaBak();
 const ul=id=>meta.up[id]||0;
 
 const UPG=[
