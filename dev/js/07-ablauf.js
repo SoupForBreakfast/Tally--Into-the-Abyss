@@ -37,11 +37,10 @@ const GUESTS=[
 {n:'Ein Kind mit Kreide',img:'f5',deep:1,ghost:1,q:['Ich mal dich. Halt still.','Alle, die hier vorbeikommen, mal ich. Dann sind sie nicht ganz weg.','Du hast ganz viele Striche um dich rum. Soll ich einen wegwischen?'],o:()=>[
  {l:T_("„Ja. Wisch einen weg.“"),sub:T_("Was dann passiert, weißt du nicht"),fn:()=>{P.chalk=1;return T_("Es wischt mit dem Ärmel über den Boden. Als du wieder hinsiehst, ist da nur die Zeichnung. Das Kind hatte keinen Schatten.")}},
  {l:T_("„Nein. Lass sie.“"),sub:T_("+15 Seelensplitter"),fn:()=>{P.ess+=15;return T_("Es nickt und malt weiter. Als du wieder hinsiehst, ist da nur die Zeichnung, mit allen Strichen. Das Kind hatte keinen Schatten.")}}]},
-{n:'Ein Mann, der seinen Namen sucht',deep:1,ghost:1,q:['Entschuldige. Weißt du, wie ich heiße?','Ich hatte ihn eben noch. Er war kurz. Mit einem R am Ende, glaube ich.','Wenn du ihn findest, sag ihn mir. Ich warte hier.'],f:()=>{gainPot();return T_("Er gibt dir das Einzige, was er noch hat: einen Heiltrank. Auf dem Etikett stand einmal ein Name. Er ist verwischt.")}},
 {n:'Ein Kind mit Laterne',q:['Bist du der, der bis ganz unten will?','Mein Papa wollte auch bis ganz unten.','Er hat mir das hier gegeben. Ich glaub, du brauchst es mehr.'],f:()=>{P.kindling++;P.bells=Math.min(3,P.bells+1);return T_("Es drückt dir ein Bündel Zunder und eine kleine Glocke in die Hand. Als du dich bedanken willst, ist es fort.")}}];
 function fireGuest(){if(P.tut||R()>.3)return;const pool=GUESTS.filter(g=>(P.floor>40?g.deep:!g.ghost||P.floor>=15)&&(!g.c||g.c()));if(!pool.length)return;const G=pick(pool);P.gst={f:P.floor,n:G.n};P.guests=(P.guests||0)+1;kF('gast');try{sfx('step')}catch(e){}guestRoom(G)}
 /* Auch nach dem Neuladen (P.gst): derselbe Gast, ohne neu zu zählen */
-function guestRoom(G){S.gImg=G.img||null;const done=r=>{P.gst=null;log(T_("{0} saß mit dir am Feuer.",G.n),'dim');if(r)log(r,/weg\. Und/.test(r)?'bad':'good');next()};room(`${nmEN(G.n)} ${G.ghost?T_("sitzt auf einmal mit dir am Feuer. Du hast niemanden kommen hören."):T_("tritt aus dem Dunkel und setzt sich zu dir ans Feuer.")}<br><br><i>${G.q.map(q=>EN?`“${nmEN(typeof q==='function'?q():q)}”`:`„${typeof q==='function'?q():q}“`).join('<br>')}</i>`,()=>G.o?G.o().map(x=>Object.assign({},x,{fn:()=>done(x.fn())})):[{l:T_("Weiter"),fn:()=>done(G.f())}],'gast')}
+function guestRoom(G){S.gImg=G.img||null;const done=r=>{P.gst=null;log(T_("{0} saß mit dir am Feuer.",G.n),'dim');if(r)log(r,/weg\. Und/.test(r)?'bad':'good');next()};room(`${nmEN(G.n)} ${G.ghost?T_("sitzt auf einmal mit dir am Feuer. Du hast niemanden kommen hören."):T_("tritt aus dem Dunkel und setzt sich zu dir ans Feuer.")}<br><br><i>${G.q.map(q=>EN?`“${nmEN(typeof q==='function'?q():q)}”`:`„${typeof q==='function'?q():q}“`).join('<br>')}</i>`+rkLine({'Ein junger Ankerträger':'jung','Ein alter Ordensbruder':'alt'}[G.n]),()=>G.o?G.o().map(x=>Object.assign({},x,{fn:()=>done(x.fn())})):[{l:T_("Weiter"),fn:()=>done(G.f())}],'gast')}
 function guestRe(){const G=P.gst&&P.gst.f===P.floor&&GUESTS.find(g=>g.n===P.gst.n);if(G)guestRoom(G);else room(T_("Der Gast ist in der Dunkelheit verschwunden, so leise, wie er gekommen ist."),()=>[{l:T_("Weitergehen"),fn:next}])}
 // Neues Gebiet: Das Banner kommt vor der Karte, nicht erst nach der ersten Raumwahl. P.acN merkt sich die Etage, damit es nur einmal erscheint.
 function goDoors(){if(P&&P.rush&&!P.tut)return rushNext();S.screen='doors';S.doors=[];if(P&&!P.tut&&P.floor>0&&P.acN!==P.floor+1&&areaOf(P.floor+1)!==areaOf(P.floor)){P.acN=P.floor+1;S.acard={nf:P.acN};S.screen='acard';try{if(!smp('stone',.55,.8))sfx('door')}catch(e){}return}try{huntNear()}catch(e){}try{if(P&&!P.tut&&(P.bells||0)>0&&!(meta.kamW||[]).includes(2)&&R()<.06)log(T_("Die Händlerglocke an deinem Gürtel klingt von selbst. Von unten antwortet niemand."),'dim')}catch(x){}}
@@ -58,16 +57,16 @@ function mapSec(nf){return nf-((nf-1)%5)}
 function mapGen(s){const rows=[],tw=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);let hd=0,rs=0,ts=0,al=0;
  const lern=!P.daily&&!P.probe&&s<10&&(P.seed?P.seed[0]==='a':!(meta.gwin||[]).includes(10)),lr=r=>lern&&(r===0||r===2);
  for(let r=0;r<4;r++){const f=s+r,n=r===0||r===3?2:(R()<.55?3:2),row=[];
-  for(let i=0;i<n;i++){const w=[['kampf',50],['ungewiss',32],['rast',f<3||rs?0:9],['haendler',f<3||hd||f>40?0:f<10?9:f<30?7:4],['altar',f>=4&&!al&&!lr(r)?(f>50?8:5):0]].filter(x=>x[1]>0);
+  for(let i=0;i<n;i++){const w=[['kampf',50],['ungewiss',f>40?44:32],['rast',f<3||rs?0:9],['haendler',f<3||hd||f>40?0:f<10?9:f<30?7:4],['altar',f>=4&&!al&&!lr(r)?(f>50?8:5):0]].filter(x=>x[1]>0);
    let t=(s===1&&r===0)||lr(r)?'kampf':wpick(w);
    if(i===n-1&&row.length&&row.every(x=>x.t==='kampf')&&t==='kampf'&&!(s===1&&r===0)&&!lr(r))t='ungewiss';
    if(i===n-1&&row.length&&row.every(x=>x.t!=='kampf')&&t!=='kampf')t='kampf';
    if(t==='rast')rs=1;if(t==='haendler')hd=1;if(t==='altar')al=1;if(!(s===1&&r===0)&&!lr(r))tw.push([r,i,w.reduce((a,x)=>a+x[1],0)]);
    const o={t};if(t==='kampf'){const rwL=[['waffe',22],['ruest',22],['gold',24],['splitter',20],['trank',12]].filter(x=>!lr(r)||!row.some(y=>y.rw===x[0]));o.rw=wpick(rwL)}
-   if(t==='ungewiss'){o.u=wpick([['ereignis',50],['schatz',16],['geheim',10],['hinterhalt',f>=6?9:0],['amb',7],['schacht',r<=1?8:0]].filter(x=>x[1]>0));o.h=MAPS[o.u]?pick(MAPS[o.u]):pick(MAPG)}
+   if(t==='ungewiss'){o.u=wpick([['ereignis',f>40?75:50],['schatz',16],['geheim',10],['hinterhalt',f>=6?9:0],['amb',7],['schacht',r<=1?8:0]].filter(x=>x[1]>0));o.h=MAPS[o.u]?pick(MAPS[o.u]):pick(MAPG)}
    row.push(o)}
   if(s>40&&(r===1||r===3))row[Math.floor(R()*row.length)]={t:'anker'};
-  if(s>50&&r===2&&!row.some(o=>o.t==='haendler')){const k=row.findIndex(o=>o.t!=='kampf');row[k>=0?k:0]={t:'haendler',deep:1}}
+  if(s>50&&r===2&&!row.some(o=>o.t==='haendler')&&R()<.75){const k=row.findIndex(o=>o.t!=='kampf');row[k>=0?k:0]={t:'haendler',deep:1}}
   rows.push(row)}
  const ed=[];for(let r=0;r<3;r++){const a=rows[r].length,b=rows[r+1].length,e=Array.from({length:a},()=>[]);
   for(let i=0;i<a;i++){const j=Math.round(i*(b-1)/Math.max(1,a-1));e[i].push(j);const k=j+(R()<.5?1:-1);if(k>=0&&k<b&&R()<.6&&!e[i].includes(k))e[i].push(k)}

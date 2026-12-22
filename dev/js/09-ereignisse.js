@@ -3,7 +3,7 @@ const EVC={};
 const aIdx=()=>AREAS.indexOf(areaOf(P.floor));
 function evHurt(f,t){const d=Math.max(1,Math.round(maxHp()*f));P.hp=Math.max(1,P.hp-d);log(T_("{0} −{1} LP",t,d),'bad');return d}
 const EVIMG={};function addEv(cond,f,img){EVENTS.push(f);EVC[EVENTS.length-1]=cond;if(img)EVIMG['ev'+(EVENTS.length-1)]=img}
-const inA=(...a)=>()=>a.includes(aIdx());
+const inA=(...a)=>{const f=()=>a.includes(aIdx());f.a=a;return f};
 const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
 
 /* Tropfende Höhlen */
@@ -60,15 +60,20 @@ const RIDDLES=[
  {a:1,s:['Sarg','Glocke','Kerze'],t:'Erst, was den Toten ruft. Dann, was bei ihm wacht. Zuletzt, was ihn behält.',o:[1,2,0]},
  {a:2,s:['Funke','Flamme','Asche'],t:'Was am Ende bleibt, beginnt. Was nie lange bleibt, schließt.',o:[2,1,0]},
  {a:3,s:['Wasser','Schnee','Eis'],t:'Zuerst, was hier fällt, obwohl es keinen Himmel gibt. Dann, was es wird, wenn es lange liegt. Zuletzt, was es in deiner Hand wird.',o:[1,2,0]},
- {a:4,s:['Schatten','Stimme','Spiegel'],t:'Was dich zeigt, beginnt. Was dir folgt, ohne dich zu zeigen, folgt. Was ohne Mund spricht, schließt.',o:[2,0,1]}];
-function riddleRoom(){const own=RIDDLES.filter(r=>r.a!=null&&r.a===aIdx()),re=S.rdRe&&RIDDLES[S.rdI],rd=re||koopRdPick(own,RIDDLES.filter(r=>r.a==null))||pick(own.length&&R()<.7?own:RIDDLES.filter(r=>r.a==null));S.rdRe=0;S.rdI=RIDDLES.indexOf(rd);S.rdK=rd.a!=null?'e29'+'abcde'[rd.a]:null;const old=re&&P.rdSt&&P.rdSt.f===P.floor?P.rdSt:{};let seq=old.seq||[],fails=old.fails||0;const show=()=>{P.rdSt={f:P.floor,seq,fails};room(T_("Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: {0}. Darüber ist eingeritzt: <i>„{1}“</i>{2}",rd.s.join(', '),koopRdText(rd),seq.length?T_("<br><span class=\"small\">Gezogen: {0}</span>",seq.map(i=>rd.s[i]).join(' → ')):'')+koopRdNote(),()=>[
+ {a:4,s:['Schatten','Stimme','Spiegel'],t:'Was dich zeigt, beginnt. Was dir folgt, ohne dich zu zeigen, folgt. Was ohne Mund spricht, schließt.',o:[2,0,1]},
+ {a:5,s:['Knoten','Nadel','Faden'],t:'Zuerst, was den Weg sticht. Dann, was ihm folgt. Zuletzt, was beides festhält.',o:[1,2,0]},
+ {a:6,s:['Krone','Maske','Münze'],t:'Zuerst, womit man zahlt. Dann, was man trägt, um niemand zu sein. Zuletzt, was man trägt, um der Einzige zu sein.',o:[2,1,0]},
+ {a:7,s:['Docht','Stern','Laterne'],t:'Zuerst, was brennt und dabei kürzer wird. Dann, was es trägt. Zuletzt, was leuchtet und von niemandem getragen wird.',o:[0,2,1]},
+ {a:8,s:['Kette','Anker','Narbe'],t:'Zuerst, was unten liegt und hält. Dann, was daran zieht. Zuletzt, was davon auf der Hand bleibt.',o:[1,0,2]},
+ {a:9,s:['Stille','Echo','Zahl'],t:'Zuerst, was nach dem letzten Wort noch kommt. Dann, was immer eine Nächste hat. Zuletzt, was bleibt, wenn beides aufhört.',o:[1,2,0]}];
+function riddleRoom(){const own=RIDDLES.filter(r=>r.a!=null&&r.a===aIdx()),re=S.rdRe&&RIDDLES[S.rdI],rd=re||koopRdPick(own,RIDDLES.filter(r=>r.a==null))||pick(own.length&&R()<.7?own:RIDDLES.filter(r=>r.a==null));S.rdRe=0;S.rdI=RIDDLES.indexOf(rd);S.rdK=rd.a!=null&&rd.a<5?'e29'+'abcde'[rd.a]:null;const old=re&&P.rdSt&&P.rdSt.f===P.floor?P.rdSt:{};let seq=old.seq||[],fails=old.fails||0;const show=()=>{P.rdSt={f:P.floor,seq,fails};room(T_("Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: {0}. Darüber ist eingeritzt: <i>„{1}“</i>{2}",rd.s.join(', '),koopRdText(rd),seq.length?T_("<br><span class=\"small\">Gezogen: {0}</span>",seq.map(i=>rd.s[i]).join(' → ')):'')+koopRdNote(),()=>[
  ...rd.s.map((n,i)=>({l:n,dis:seq.includes(i),fn:()=>{if(rd.o[seq.length]===i){seq.push(i);if(seq.length===3){log(T_("Ein tiefes Klicken. Die Tür schwingt auf."),'good');const it=genItem(3,R()<.3?3:2);it.src='einer Rätseltür';S.queue.unshift({k:'loot',it});const g=goldAmt(2);P.gold+=g;log(T_("Dahinter: {0} Gold.",g),'goldt');if(!P.tut){meta.riddles=(meta.riddles||0)+1;saveMeta()}next()}else show()}else{fails++;seq=[];evHurt(.08,T_("Falsch. Aus der Wand schnellt ein Pfeil."));if(fails>=3){log(T_("Die Hebel klemmen jetzt. Die Tür bleibt zu."),'dim');next()}else show()}}})),
  {l:T_("Aufgeben"),fn:next}])};show();if(S.screen==='room')S.roomKey='ev'+EV_RD}
 const EV_RD=EVENTS.length;addEv(()=>P.floor>=3,riddleRoom,'e29');
 
 /* Gespräche */
 /* asked wird mitgespeichert, sonst ließen sich Geschenke durch Neuladen mehrfach abholen */
-function talk(text,qs,done){const asked=new Set(S.rdRe&&P.talkF===P.floor?P.talkA||[]:[]),ask=l=>{asked.add(deOf(l));P.talkA=[...asked]};P.talkF=P.floor;P.talkA=[...asked];const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(deOf(q.l))&&(!q.c||q.c())).map(q=>({l:q.l,sub:typeof q.sub==='function'?q.sub():q.sub,fn:()=>{ask(q.l);if(q.once)qs.forEach(x=>{if(x.grp&&x.grp===q.grp)ask(x.l)});const r=q.fn?q.fn():null;if(r===false)return;show(typeof q.a==='function'?q.a():q.a)}})),...done()]);show(text)}
+function talk(text,qs,done){const asked=new Set(S.rdRe&&P.talkF===P.floor?P.talkA||[]:[]),ask=l=>{asked.add(deOf(l));P.talkA=[...asked]};P.talkF=P.floor;P.talkA=[...asked];const show=(t)=>room(t,()=>[...qs.filter(q=>!asked.has(deOf(q.l))&&(!q.c||q.c())).map(q=>({l:q.l,sub:typeof q.sub==='function'?q.sub():q.sub,fn:()=>{ask(q.l);if(q.once)qs.forEach(x=>{if(x.grp&&x.grp===q.grp)ask(x.l)});const r=q.fn?q.fn():null;if(r===false)return;show(typeof q.a==='function'?q.a():q.a)}})),...done()]);show(text+(P.npcV&&P.npcV.f===P.floor&&P.npcV.mood>-2?rkLine(P.npcV.k):''))}
 const moodW=m=>(m.mood||0)>=3?'mag dich':(m.mood||0)>=1?'kennt dich':(m.mood||0)<=-2?'ist sauer auf dich':'';
 /* Stand bei der Ankunft (Laune, gestellte Auswahl): Neuladen setzt denselben Besuch fort, statt einen neuen zu beginnen. */
 function npcV(k,m){if(!(S.rdRe&&P.npcV&&P.npcV.k===k&&P.npcV.f===P.floor))P.npcV={k,f:P.floor,mood:m.mood||0};return P.npcV}
