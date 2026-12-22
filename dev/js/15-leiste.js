@@ -1,0 +1,36 @@
+// Ansicht im Abstieg: Leiste oben (#hb), ausklappbare Werte (#stats), schwebende Symbolzeile unten (#dock) und Maße der Gebietskarte.
+const ICO={bag:'<path d="M7 9a5 5 0 0 1 10 0v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM9.500 5V3h5v2M7 14h10"/>',pot:'<path d="M9 3h6M10 3v5l-5 9a3 3 0 0 0 3 4h8a3 3 0 0 0 3-4l-5-9V3M7.500 14h9"/>',fire:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3.500 4C12.500 9 12.500 6 12 3z"/>',bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10.500 21h3M12 5V3"/>',wall:'<path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/>',key:'<circle cx="8" cy="8" r="4.500"/><path d="M11.500 11.500L20 20M17 17l2.500-2.500M14 14l2-2"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+function barOn(){return!!P&&!['hub','end','story','chronik','settings','save','consent'].includes(S.screen)}
+function barEl(id){let e=document.getElementById(id);if(!e){e=document.createElement('div');e.id=id;document.body.appendChild(e)}return e}
+function hbToggle(on){S.hbOpen=on===undefined?!S.hbOpen:on;S.info=null;render()}
+function hbDraw(){const on=barOn(),hb=barEl('hb'),bd=barEl('hbd');document.body.classList.toggle('run',on);
+ if(!on||S._hbS!==S.screen)S.hbOpen=false;S._hbS=S.screen;document.body.classList.toggle('hbopen',!!S.hbOpen);bd.onclick=()=>hbToggle(false);
+ if(!on){hb.innerHTML='';return}
+ const g=P.gold||0,c=P.comp;
+ hb.innerHTML=`<div class="hbm" role="button" tabindex="0" aria-expanded="${!!S.hbOpen}" aria-label="${T_("Alle Werte anzeigen")}"><div class="hba"><span class="c-hp">LP</span><span>${Math.max(0,P.hp)}/${maxHp()}</span>${bar(P.hp,maxHp(),'var(--red)')}${c?`<span class="hbc">${esc(String(c.n).split(' ')[0])}</span><span>${Math.max(0,c.hp)}</span>${bar(c.hp,c.max||c.hp,'#3fa98a')}`:`<span class="dim">${T_("Etage {0}",P.floor)}</span>`}</div>
+<div class="hbb"><span class="c-atk">⚔ ${atk()}</span><span class="c-def">⛨ ${def()}</span>${T_("<span class=\"c-gold\">{0} Gold</span>",g>99999?Math.floor(g/1000)+'k':g)}<span class="c-pot">${P.potions}/${potMax()} ${T_("Tränke")}</span><span class="c-key" aria-label="${T_("Schlüssel")}: ${P.keys||0}">${ico('key')} ${P.keys||0}</span><span class="hbp">${S.hbOpen?'▴':'▾'}</span></div></div>${E&&S.screen==='combat'?`<div class="hbe"><span class="mE">${E.name.split(' ·')[0]}</span> ${Math.max(0,Math.ceil(E.hp))}${bar(E.hp,E.maxHp,'var(--orange)')}</div>`:''}`;
+ const m=hb.querySelector('.hbm');m.onclick=()=>hbToggle();m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hbToggle()}}}
+/* Ausgeklappte Werte: jede Zeile öffnet ihre Herkunft samt Summe (infoHTML) */
+function runPanel(){if(!S.hbOpen)return'';const L=[],z=(id,c,n,v)=>L.push(`<div class="hz${S.info==='s:'+id?' on':''}" data-i="s:${id}"><span class="${c}">${n}</span><span class="r">${v} <i>${S.info==='s:'+id?'▾':'▸'}</i></span></div>${S.info==='s:'+id?infoHTML(S.info):''}`);
+ const wd=T_("Lebenspunkte"),ct=P.contract;
+ z('hp','c-hp',wd,`${Math.max(0,P.hp)} / ${maxHp()}`);z('atk','c-atk',T_("Angriff"),atk());z('def','c-def',T_("Verteidigung"),def());
+ z('crit','fx-crit',T_("Krit-Chance"),`${crit()} %${critOver()?` ×${critMul().toFixed(1).replace('.',EN?'.':',')}`:''}`);
+ if(dodge())z('dodge','fx-dodge',T_("Ausweichen"),dodge()+' %');if(lsP())z('ls','fx-ls',T_("Lebensraub"),lsP()+' %');
+ z('xp','c-xp',T_("Erfahrung"),`${P.xp} / ${P.xpNext}`);z('gold','c-gold','Gold',P.gold);z('ess','c-ess',T_("Seelensplitter"),P.ess);
+ z('pot','c-pot',T_("Heiltränke"),`${P.potions} / ${potMax()}`);z('key','c-key',T_("Schlüssel im Gepäck"),P.keys||0);if(P.gkey)z('gkey','c-key',T_("Große Schlüssel"),P.gkey);
+ z('fire','c-fire',T_("Zunder"),P.kindling||0);if(P.bells)z('bell','c-key',T_("Händlerglocken"),P.bells);
+ if(P.comp)z('comp','good',esc(P.comp.n),`${Math.max(0,P.comp.hp)} / ${P.comp.max||P.comp.hp}`);
+ const mt=Object.values(P.mats||{}).reduce((a,b)=>a+b,0);if(mt)z('mat','mat',T_("Material"),mt);
+ if(P.mod&&P.mod!=='ruhig'&&RMODS[P.mod])z('mod','',P.daily?T_("Riss des Tages"):P.weekly?T_("Riss der Woche"):T_("Besonderheit"),RMODS[P.mod].n);
+ return `<div class="hzh"><span><b>${CLS[P.cls].name}</b> · ${T_("Stufe {0}",P.lvl)}</span><span class="dim">${T_("Etage {0}",P.floor)} · ${areaOf(P.floor).name}${!P.tut&&(P.startBest||0)>=2&&P.floor>(P.startBest||0)?T_(" · <span class=\"neu\">Neuland</span>"):''}</span></div>${ct&&!P.tut?`<div class="small contract">${ct.done?'✓':'◆'} ${ct.w?T_("Wette"):T_("Auftrag")}: ${CON[ct.id].t(ct.n)} <span class="c-ess">${ct.r} ✧</span></div>`:''}${P.tmap?`<div class="small c-gold">🗺 ${T_("Etage {0}",P.tmap)}</div>`:''}${!P.weapon?T_("<div class=\"srow small\"><span class=\"bad\">Unbewaffnet · −40 % Angriff</span></div>"):''}${L.join('')}${gearHTML()}${S.info&&S.info[0]!=='s'?infoHTML(S.info):''}<div class="hzb"><button onclick="S.logOpen=true;render()">${T_("Verlauf ansehen")}</button><button onclick="openCfg()">⚙ ${T_("Einstellungen öffnen")}</button><button onclick="sndToggle();render()">${($('#snd')||{}).textContent||'♪'}</button></div>`}
+/* Knöpfe mit o.dock wandern aus #actions in die Zeile unten, Gruppen mit .pop klappen darüber auf */
+function dockUp(){const dk=barEl('dock'),pp=barEl('dpop');dk.innerHTML='';pp.innerHTML='';
+ [...document.querySelectorAll('#actions .dk')].sort((a,b)=>a.dataset.o-b.dataset.o).forEach(b=>dk.appendChild(b));document.querySelectorAll('#actions .grp.pop').forEach(g=>pp.appendChild(g));
+ if(dk.children.length)document.querySelectorAll('#actions .grp').forEach(g=>{if(!g.querySelector('.btn'))g.remove()});
+ dk.style.display=dk.children.length?'':'none';pp.style.display=pp.children.length?'':'none';document.body.classList.toggle('dockon',!!dk.children.length);
+ document.body.classList.toggle('mapon',S.screen==='doors'&&!!document.querySelector('#scene .gmap'));document.body.classList.toggle('mapneu',(meta.runs||0)<2);mapSize()}
+function dockTop(){const d=document.getElementById('dock');return d&&d.children.length?d.getBoundingClientRect().top:window.innerHeight}
+/* Zeilenabstand der Karte so wählen, dass sie möglichst ganz über die Symbolzeile passt */
+function mapSize(){const b=document.querySelector('#scene .gmb');if(!b||!P||!P.map)return;const free=dockTop()-(b.getBoundingClientRect().top+window.scrollY)-20;mapRH=Math.max(92,Math.min(104,Math.floor((free-MAPT-MAPB)/4)));
+ b.style.height=mapH()+'px';b.querySelectorAll('.gmn').forEach(n=>{n.style.top=(n.classList.contains('boss')?mapY(4)-30:mapY(+n.dataset.r)-30)+'px'});mapDraw(b,P.map,P.floor+1)}
