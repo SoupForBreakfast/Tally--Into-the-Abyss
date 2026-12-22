@@ -6,8 +6,8 @@ brecher:{cls:'krieger',n:'Brecher',sk:'125 % Schaden, betäubt 1 Runde (Bosse: 7
 sturm:{cls:'klinge',n:'Klingensturm',sk:'5 Hiebe à 55 %, jeder mit +15 % Krit-Chance',pro:'Wirbelklinge schlägt fünfmal zu, je 55 % Schaden',con:'−10 % Ausweichen'},
 schatten:{cls:'klinge',n:'Schatten',sk:'Ein Hieb mit 135 %, immer kritisch, danach weichst du einmal aus',pro:'Wirbelklinge wird ein einziger Hieb, immer kritisch, und dem nächsten Angriff weichst du aus',con:'Nur noch 135 % Schaden statt dreimal 80 %'},
 brand:{cls:'magier',n:'Flächenbrand',sk:'140 %, ignoriert Rüstung, brennt doppelt so stark',pro:'Was du mit Runenfeuer anzündest, brennt doppelt so stark und eine Runde länger',con:'Runenfeuer selbst trifft nur noch mit 140 %'},
-wall:{cls:'magier',n:'Runenwall',sk:'190 %, ignoriert Rüstung, erneuert deinen Schild',pro:'Runenfeuer gibt dir einen Runenschild in Höhe von 18 % deiner LP',con:'Runenfeuer trifft nur noch mit 190 % und verbrennt nicht mehr'},
-opfer:{cls:'blut',n:'Opfer',sk:'360 % Schaden, kostet 5 % deiner LP',pro:'Blutpakt trifft mit 360 %',con:'Er heilt nicht mehr, sondern kostet dich 5 % deiner LP'},
+wall:{cls:'magier',n:'Runenwall',sk:'190 %, ignoriert Rüstung, erneuert deinen Schild',pro:'Runenfeuer gibt dir einen Runenschild in Höhe von 13 % deiner LP, höchstens 30 %',con:'Runenfeuer trifft nur noch mit 190 % und verbrennt nicht mehr'},
+opfer:{cls:'blut',n:'Opfer',sk:'450 % Schaden, kostet 2 % deiner LP',pro:'Blutpakt trifft mit 450 %',con:'Er heilt nicht mehr, sondern kostet dich 2 % deiner LP'},
 sauger:{cls:'blut',n:'Aderlasser',sk:'150 % Schaden, heilt um 80 % davon',pro:'Blutpakt heilt dich um 80 % des Schadens, dazu +4 % Lebensraub',con:'Blutpakt trifft nur noch mit 150 %'}
 };
 const hasG=id=>!!P&&P.weg===id;
