@@ -2,8 +2,8 @@
 const CAMPSC=['vows','hub','forge','armory','beast','guild','brut','bounty','quests','chronik','settings','credits','ranks','save'];
 let S={screen:'hub',queue:[]}, P=null, E=null, lock=false, logs=[], resetArm=false, giveArm=false;
 let backT=0;function goBack(){try{const w=document.getElementById('warn');if(w){w.click();return}const sc=S.screen;const camp={forge:'hub',armory:'hub',brut:'hub',bounty:'hub',quests:'hub',beast:'hub',chronik:'hub',ranks:'hub',guild:'hub',settings:S.prevScreen&&S.prevScreen!=='settings'&&S.prevScreen!=='save'&&S.prevScreen!=='credits'?S.prevScreen:'hub',save:'settings',credits:'settings',inv:'doors'};
-if(camp[sc]){if(sc==='inv'){S.invSel=null;S.gSel=null}if(sc==='forge'){S.fSlot=S.fType=S.refSel=null}if(sc==='armory'){S.armMulti=false;S.armPick=[]}S.screen=camp[sc];render();return}
-if(sc==='hub'&&(S.hubTab||'abstieg')!=='abstieg'){S.hubTab='abstieg';render();return}
+if(camp[sc]){if(sc==='inv'){S.invSel=null;S.gSel=null}if(sc==='forge'){S.fSlot=S.fType=S.refSel=null}if(sc==='armory'){S.armMulti=false;S.armPick=[]}if(['forge','armory','brut'].includes(sc))S.hubTab='abstieg';if(['bounty','quests','beast'].includes(sc)){S.hubTab='wissen';(S.sub=S.sub||{}).wissen='ueber'}S.campTop=1;S.screen=camp[sc];render();return}
+if(sc==='hub'&&(S.hubTab||'abstieg')!=='abstieg'){S.hubTab='abstieg';S.campTop=1;render();return}
 if(sc==='hub'||sc==='doors'){const n=Date.now();if(n-backT<2000){backT=0;history.back();return true}backT=n;log(T_("Nochmal Zurück zum Schließen."),'dim');render();return}}catch(e){}}
 try{if(typeof window!=='undefined'&&window.history&&history.pushState){history.pushState({riss:1},'');window.addEventListener('popstate',()=>{const ex=goBack();if(!ex)history.pushState({riss:1},'')})}}catch(e){}
 function winImp(t,c){if(!['goldt','good','mat','','dim'].includes(c||''))return false;if(c==='dim'&&!/Erinnerung/.test(t))return false;return !/^\+\d+ Gold · |ist besiegt\.$|^Bestiarium|Torwächter bezwungen|^Prüfung bestanden\.$|^Sieg/.test(t)}

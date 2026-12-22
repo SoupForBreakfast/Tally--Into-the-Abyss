@@ -16,6 +16,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
   - 10-reiter-ziele (auch PROLOG), 11-einstellungen-offline, 12-klang, 13-bilder (IMG)
   - 14-koop-netz und 18-koop: Koop-Modus
+  - 15-leiste (Leiste oben, Symbolzeile unten im Abstieg), 15-lager (Lager: Bereiche CAREA, Tätigkeiten campSubs, Wechsel über campGo)
   - 15-anzeige-bausteine, 15-leiste (Abstieg: Leiste oben, ausgeklappte Werte, Symbolzeile unten, Kartenmaße), 16-bildschirme (SCR, alle Bildschirme), 17-render
   - 19-start: Start beim Laden
 - Neue Story- oder Prüfungstexte: deutsch in 00-texte-de.js, englisch in 00-texte-en.js nachtragen. Listen nicht umsortieren, die englische Fassung zählt die Stellen mit.

@@ -17,7 +17,7 @@ if(run&&run.P){try{P=run.P;P.bag=P.bag||[];for(const k of ['kindling','keys']){i
  }else{S.doors=run.doors;S.screen='doors';S.queue=[]}
  sys(T_("Run fortgesetzt."))}catch(e){P=null;E=null;S={screen:'hub',queue:[]};clearRun()}}
 else if(!meta.intro)storyPages('prolog');
-else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}}
+else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.sb&&typeof u.sb==='object')S.sub=u.sb;if(u.s==='armory')S.armMulti=u.t==='schmiede';if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}}
 try{addEventListener('pagehide',()=>{try{sessionStorage.setItem('riss_y',String(Math.round(window.scrollY||0)))}catch(e){}})}catch(e){}
 const st=$('#stats');if(st&&st.addEventListener)st.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-i]');if(!c)return;S.info=S.info===c.dataset.i?null:c.dataset.i;render()});
 linkIn();netInit();
