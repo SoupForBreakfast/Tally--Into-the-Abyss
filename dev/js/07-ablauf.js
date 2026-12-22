@@ -49,7 +49,7 @@ function wgOpen(nf){if(!meta.vurm||P.tut||nf%5===0||nf<2)return false;if(!P.wg||
 const MAPRW={waffe:'um eine Waffe',schliff:'um einen Schliff',ruest:'um ein Rüstungsteil',gold:'um Gold',splitter:'um Splitter',trank:'um einen Heiltrank'};
 const MAPG=['Kein Laut dahinter','Kalte Luft','Fackelschein','Kratzen im Stein','Tropfendes Wasser','Ein leises Klirren','Staub, der sich bewegt','Ein Geruch nach Asche','Schritte, dann nichts'];
 const MAPS={schacht:['Ein Luftzug von unten','Ein Seil hängt ins Dunkel'],geheim:['Eingeritzte Zeichen','Drei Hebel im Fels','Eine Tür ohne Griff'],hinterhalt:['Leises Schnarchen','Glut eines fremden Feuers','Ein Lager, verlassen?'],schatz:['Ein Funkeln im Staub','Eine Kiste unter Geröll'],amb:['Zu still','Frische Kratzspuren'],ereignis:['Ein Seitengang','Etwas ist anders hier','Spuren im Staub','Eine Nische im Fels']};
-const MAPL={kampf:['Kampf'],rast:['Lagerfeuer','ausruhen oder üben'],haendler:['Händler','kaufen und verkaufen'],tresorTuer:['Versiegelte Tür','braucht einen Schlüssel'],versteck:['Das Kreuz','aus deiner Schatzkarte'],kammern:['Drei Kammern','braucht einen Gnadenbrief'],anker:['Ankerstein','einen Anker setzen'],altar:['Ein alter Altar','verlangt viel, gibt viel']};
+const MAPL={kampf:['Kampf'],rast:['Lagerfeuer','ausruhen oder üben'],haendler:['Händler','kaufen und verkaufen'],tresorTuer:['Versiegelte Tür','braucht einen Schlüssel'],versteck:['Das Kreuz','aus deiner Schatzkarte'],kammern:['Drei Kammern','braucht einen Gnadenbrief'],anker:['Ankerstein','einen Anker setzen'],risiko:['Nur für Mutige','stärker, doppelte Beute'],altar:['Ein alter Altar','verlangt viel, gibt viel']};
 document.addEventListener('click',ev=>{const n=ev.target&&ev.target.closest&&ev.target.closest('.gmn.go');if(!n||!P||S.screen!=='doors'||!P.map)return;if(lock)return;const r=+n.dataset.r,i=+n.dataset.i;try{auInit()}catch(e){}lock=true;setTimeout(()=>{lock=false;try{mapPick(r,i)}catch(e){console.error(e)}render()},260)});
 function mapOn(nf){return!!P&&!P.tut&&!(P.side>0)&&nf>=1&&nf%5!==0}
 function mapSec(nf){return nf-((nf-1)%5)}
@@ -76,6 +76,7 @@ function mapGen(s){const rows=[],tw=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);l
  for(const r of [1,3]){const ai=rows[r].findIndex(o=>o.t==='anker');if(ai>=0)ed[r-1].forEach(e=>{if(!e.includes(ai))e.push(ai)})}
  if((P.keys||0)>0){const kw=Math.min(16,6+4*P.keys);for(const [r,i,W] of tw){if(ts||R()>=kw/(W+kw))continue;const row=rows[r];if(row[i].t==='anker'||row[i].deep||!row.some((o,j)=>j!==i&&o.t==='kampf'))continue;row[i]={t:'tresorTuer'};ts=1}}
  const npc=P.daily||P.duel?null:s===6&&!P.mottD&&!P.mottX&&mottTile()?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?(lern?pick([1,3]):ri(0,3)):-1;
+ if(!lern&&!P.daily&&!P.duel&&!koopSeed()&&s>=6&&R()<.3){const rr=[1,2].filter(r=>rows[r].filter(o=>o.t==='kampf').length&&rows[r].length>1);if(rr.length){const r=pick(rr),ks=rows[r].map((o,i)=>o.t==='kampf'?i:-1).filter(i=>i>=0),i=pick(ks);rows[r][i]={t:'risiko'}}}
  rows.forEach((row,r)=>{const f=s+r;
   if(P.tmap===f){row[row.length-1]={t:'versteck'}}
   else if(r>=2&&(P.gkey||0)>0&&s>=16&&!kA.includes(ar)&&(R()<.35||r===3||P.tmap===s+3)){/* mit Gnadenbrief sicher da und von überall erreichbar, ein Ankerstein bleibt stehen */kA.push(ar);P.kamA=kA;const ki=row[0].t==='anker'?1:0;row[ki]={t:'kammern'};ed[r-1].forEach(e=>{if(!e.includes(ki))e.push(ki)})}
@@ -84,7 +85,7 @@ function mapGen(s){const rows=[],tw=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);l
 function mapGet(nf){const s=mapSec(nf);if(!P.map||P.map.s!==s){const r0=_rng,k=P.daily||P.seed;if(k)seedRng(k+'#map#'+s);try{P.map=mapGen(s)}finally{if(k)_rng=r0}}return P.map}
 function mapReach(M,r){if(r===0)return M.rows[0].map((_,i)=>i);const p=M.pos;if(p&&p.r===r-1)return M.ed[r-1][p.i].slice();return M.rows[r].map((_,i)=>i)}
 function mapLbl(o){if(o.t==='kampf')return[T_("Kampf"),MAPRW[o.rw]];if(o.t==='haendler'&&o.deep)return[T_("Händler"),T_("an der Kette, Ware aus der Tiefe")];if(o.t==='ungewiss')return[o.h,'ungewiss'];return MAPL[o.t]||[o.t,'']}
-function mapImg(o,ai){const m={kampf:'m1',ungewiss:'m2',rast:'m3',haendler:'m4',tresorTuer:'m5',versteck:'m7',kammern:'m8'}[o.t];if(m&&IMG[m])return m;
+function mapImg(o,ai){const m={kampf:'m1',risiko:'m1',ungewiss:'m2',rast:'m3',haendler:'m4',tresorTuer:'m5',versteck:'m7',kammern:'m8'}[o.t];if(m&&IMG[m])return m;
  if(o.t==='rast')return IMG['r'+(ai+1)]?'r'+(ai+1):'o8';if(o.t==='haendler')return IMG['h'+(ai+1)]?'h'+(ai+1):'o9';if(o.t==='tresorTuer')return'x3';if(o.t==='versteck')return IMG.x23?'x23':null;if(o.t==='kammern')return IMG.x22?'x22':null;return null}
 function mapPick(r,i){const M=P.map,o=M.rows[r][i],nf=M.s+r;M.pos={r,i};M.path.push([r,i]);
  try{if(P.rl)P.rl.push(T_("Karte Etage {0}: {1} → {2}{3}",nf,M.rows[r].map(x=>mapLbl(x).join(' ')).join(' | '),mapLbl(o).join(' '),o.t==='ungewiss'?` (${o.u})`:''))}catch(e){}

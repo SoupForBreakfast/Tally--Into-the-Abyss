@@ -1630,5 +1630,13 @@ const TX_NM={
 "Ghul":"Ghoul",
 "Fluch":"Curse",
 "+1 Angriff und +2 % Angriff · alle 5 Stufen zusätzlich +3 % · die Prozente wachsen mit Waffe und Stufen mit":"+1 attack and +2 % attack · every 5 levels an extra +3 % · the percentages grow with weapon and levels",
-"+10 % Angriff, wächst mit allem späteren Angriff mit":"+10 % attack, grows with all later attack"
+"+10 % Angriff, wächst mit allem späteren Angriff mit":"+10 % attack, grows with all later attack",
+"Wurfmesser":"Throwing Knife",
+"Giftphiole":"Poison Vial",
+"Blendpulver":"Blinding Powder",
+"Sicherer Schaden, trifft auch Ausweichende, ignoriert Rüstung":"Reliable damage, hits even evasive foes, ignores armor",
+"Gegner ist vergiftet · wirkt nicht bei Spinnen":"Poisons the enemy · no effect on spiders",
+"Der nächste Angriff des Gegners geht fehl · nicht bei Torwächtern":"The enemy's next attack misses · not on gate guardians",
+"Nur für Mutige":"Only for the brave",
+"stärker, doppelte Beute":"stronger, double loot"
 };
