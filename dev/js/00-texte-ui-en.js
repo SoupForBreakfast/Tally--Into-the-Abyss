@@ -1165,6 +1165,7 @@ const TX_UI={
 "Im Rucksack":"In the pack",
 "Verkaufen · <span class=\"c-gold\">+{0} Gold</span>":"Sell · <span class=\"c-gold\">+{0} gold</span>",
 "{0} verkauft. +{1} Gold":"{0} sold. +{1} gold",
+"Angelegt {0}/{1}":"Equipped {0}/{1}",
 "Angelegt":"Equipped",
 "Ausziehen und verkaufen · <span class=\"c-gold\">+{0} Gold</span>":"Take off and sell · <span class=\"c-gold\">+{0} gold</span>",
 "<span class=\"bad\">Danach bist du unbewaffnet</span>":"<span class=\"bad\">You'll be unarmed afterward</span>",
