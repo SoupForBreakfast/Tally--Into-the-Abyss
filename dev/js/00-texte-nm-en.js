@@ -619,7 +619,7 @@ const TX_NM={
 "Gute Waffe":"Good weapon",
 "Hab Schlüssel. Von Toten. Die brauchen keine Türen mehr.":"Got keys. From dead ones. They don't need doors anymore.",
 "Haken":"Hook",
-"Haken, kein Strich. Mehr will ich gar nicht.":"Hook, not a stroke. That's all I want.",
+"Haken, kein Strich. Mehr will ich gar nicht.":"Hook, no stroke. That's all I want.",
 "Haltet einen Schlüssel bereit.":"Keep a key ready.",
 "Handschuhe":"Gloves",
 "Harrek lässt den Hammer sinken. Er tastet nach dem letzten Glied auf dem Amboss und legt es dir in die Hand. Es ist kalt, zum ersten Mal. „Für ihn ist es zu spät. Bring es dem, der jetzt oben Ketten schmiedet.“":"Harrek lowers the hammer. He feels for the last link on the anvil and places it in your hand. It's cold, for the first time. “For him it's too late. Take it to the one who forges chains up top now.”",

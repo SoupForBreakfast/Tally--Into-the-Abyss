@@ -243,7 +243,7 @@ SAGA:{
 "k5.l.0":"Varga waits at the rope and holds you by the arm. “Below the ice, the rock ends. We call it the Void. And at the very bottom lies what the Stone broke off from.”",
 "k5.l.1":"“We call it the Nameless. Not because it has no name. Because it takes them. The Bone King's. The Twelve's. Someday yours.”",
 "k5.l.2":"“The Stone isn't an anchor. It's a hook. And at the other end of the line, something pulls.”",
-"k5.l.3":"She lets go of you. “A hook, not a stroke.”"
+"k5.l.3":"She lets go of you. “A hook, no stroke.”"
 },
 BOUNTIES:{
 "0.t":"Rat King of the Caves",
@@ -382,7 +382,7 @@ HUBL:{
 "8":"The wind comes up from the Abyss and smells of wet stone. Soup is being handed out by the fire.",
 "9":"Two Anchorbearers haul a wounded one from the rope to the tents. Nobody says much.",
 "10":"From the forge: “Cracks and ashes!” Then hammering again.",
-"11":"At the rope, a new one says goodbye. “A hook, not a stroke,” someone calls after her. “A hook,” she calls back.",
+"11":"At the rope, a new one says goodbye. “A hook, no stroke,” someone calls after her. “A hook,” she calls back.",
 "12":"Brenn sits over his ledger, staring at a stroke he didn't make. Then he closes it."
 },
 STONEL:{
@@ -414,7 +414,7 @@ VARGA:{
 "7":"“If you meet a merchant down there, don't ask what he's doing there.”",
 "8":"“How long were you down this time? Doesn't matter. You're up.”",
 "9":"“Three rope lengths below the crypt it gets hot. Remember that.”",
-"10":"“A hook, not a stroke. Now go.”"
+"10":"“A hook, no stroke. Now go.”"
 },
 DEATHV:{
 "0":"You wake up at the Stone, naked and freezing. Varga throws a blanket over you. “Back again. Put something on.”",
@@ -484,8 +484,8 @@ RPOOL:{
 "1.h":"On the wall, a faded chalk mark: XII. Next to it, a crudely drawn stone with a broken edge.",
 "2.q":"How big was the Stone when it was found?","2.a.0":"No bigger than a loaf of bread","2.a.1":"As big as an oxcart","2.a.2":"As tall as a tower","2.a.3":"As big as a house",
 "2.h":"A charcoal sketch in the tunnel: a figure with only one arm, carrying the Stone under it. Someone has added an arrow pointing up.",
-"3.q":"What does the camp call after those who descend?","3.a.0":"“A hook, not a stroke.”","3.a.1":"“Come back safe.”","3.a.2":"“It's in the ledger.”","3.a.3":"“All the way down.”",
-"3.h":"Someone has cut a word into the rock: HOOK. Below it, smaller and crooked: not a stroke.",
+"3.q":"What does the camp call after those who descend?","3.a.0":"“A hook, no stroke.”","3.a.1":"“Come back safe.”","3.a.2":"“It's in the ledger.”","3.a.3":"“All the way down.”",
+"3.h":"Someone has cut a word into the rock: HOOK. Below it, smaller and crooked: no stroke.",
 "4.q":"Which arm is Varga missing?","4.a.0":"The left","4.a.1":"The right","4.a.2":"Neither","4.a.3":"Both",
 "4.h":"An old glove lies in the dust. A left one, never worn. A V is burned into the leather.",
 "5.q":"Who did Varga go down with thirty years ago?","5.a.0":"Kaelen","5.a.1":"Brenn","5.a.2":"Hild","5.a.3":"Mott",
