@@ -707,6 +707,8 @@ const TX_NM={
 "Isgards Glut":"Isgard's Embers",
 "Jagdspuren":"Hunting Tracks",
 "Jagt im Rudel und wartet, bis du müde wirst.":"Hunts in packs and waits until you tire.",
+"Griffel der Sammlerin":"The Collector's Stylus",
+"Jeder Sieg in diesem Abstieg macht dich stärker: +1 % Schaden (bis +25 %) · seelengebunden":"Every victory in this descent makes you stronger: +1 % damage (up to +25 %) · soulbound",
 "Je weniger LP du hast, desto härter schlägst du":"The less HP you have, the harder you hit",
 "Jede Fähigkeit facht den Erloschenen wieder an. Schlag ihn lieber normal.":"Every ability fans the Extinguished One back to life. Better hit it normally.",
 "Jede dritte Runde zählen sie weiter, und ihr Angriff steigt um 10 % (bis zu 5×).":"Every third turn they count on, and their attack rises by 10 % (up to 5×).",

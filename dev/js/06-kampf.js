@@ -15,7 +15,7 @@ if(E.sig){if(E.away){log(E.sig==='kaldra'?T_("Du schlägst ins schwarze Wasser. 
 if(P.bonus.exec&&E.hp/E.maxHp<.3)mult*=1+P.bonus.exec/100;
 if(o.skill)mult*=1+skillP()/100;
 if(P.frozen)mult*=.5;
-if(hasU('kaelen'))mult*=1+(1-P.hp/maxHp())*.6;
+if(hasU('kaelen'))mult*=1+(1-P.hp/maxHp())*.6;if(hasU('griffel'))mult*=1+grifP()/100;
 if(P.cls==='krieger')mult*=1+wucht()/100;mult*=1+bb(E.base);if(P.bulw){mult*=1.4;P.bulw=false}if(P.cls==='blut'&&P.hp<maxHp()*.5)mult*=1.25+(P.bonus.rdurst||0)/100;
 if(P.bonus.berserk&&P.hp<maxHp()*.5)mult*=1+P.bonus.berserk/100;
 if(E.bleed>0&&(hasU('wurmkiefer')||(hasU('brutstab')&&E.burn>0)))mult*=1.25;P.hits=(P.hits||0)+1;if(hasU('mott'))heal(Math.max(1,Math.round(maxHp()*.02)));if(hasU('zaehlende')&&P.hits%5===0){mult*=3;log(T_("Der fünfte Schnitt!"),'crit')}if(hasU('harrek')){mult*=1+Math.min(.5,(P.hits-1)*.05);if(P.hits%10===0){mult*=2;log(T_("Das Glied schließt sich. Der Schlag geht durch."),'crit')}}
@@ -36,7 +36,7 @@ if(E.hp>0&&(P.bonus.sfunke||mp('burn'))&&!o.skill&&!(E.burn>0)&&R()*100<(P.bonus
 const l=lsP();if(l>0){const h=heal(Math.ceil(d*l/100));if(h>0)log(T_("+{0} LP (Lebensraub)",h),'good')}
 return d}
 const wucht=()=>P&&P.cls==='krieger'?Math.min(60,def()):0;
-function atkPrev(e){let m=1;if(P.cls==='krieger')m*=1+wucht()/100;if(P.bonus.exec&&e.hp/e.maxHp<.3)m*=1+P.bonus.exec/100;if(P.frozen)m*=.5;if(hasU('kaelen'))m*=1+(1-P.hp/maxHp())*.6;m*=1+bb(e.base);if(P.bulw)m*=1.4;if(P.cls==='blut'&&P.hp<maxHp()*.5)m*=1.25+(P.bonus.rdurst||0)/100;if(P.bonus.berserk&&P.hp<maxHp()*.5)m*=1+P.bonus.berserk/100;let d=Math.max(1,atk()*m-e.def*(1-wp('pierce')/100));if(e.shield)d*=.25;return Math.max(1,Math.round(d))}
+function atkPrev(e){let m=1;if(P.cls==='krieger')m*=1+wucht()/100;if(P.bonus.exec&&e.hp/e.maxHp<.3)m*=1+P.bonus.exec/100;if(P.frozen)m*=.5;if(hasU('kaelen'))m*=1+(1-P.hp/maxHp())*.6;if(hasU('griffel'))m*=1+grifP()/100;m*=1+bb(e.base);if(P.bulw)m*=1.4;if(P.cls==='blut'&&P.hp<maxHp()*.5)m*=1.25+(P.bonus.rdurst||0)/100;if(P.bonus.berserk&&P.hp<maxHp()*.5)m*=1+P.bonus.berserk/100;let d=Math.max(1,atk()*m-e.def*(1-wp('pierce')/100));if(e.shield)d*=.25;return Math.max(1,Math.round(d))}
 function stunOk(){if(E&&E.sImm>0){log(T_("{0} ist noch wachsam und lässt sich nicht gleich wieder betäuben.",E.name),'dim');return false}if(E&&E.type==='boss'&&R()<.3){log(T_("{0} schüttelt die Betäubung ab.",E.name),'bad');return false}return true}
 function useSkill(){const c=P.cls;log(`» ${CLS[c].skill.name}`,'sys');
 if(c==='krieger'){const hd=dealDmg(1.25*(1+(P.bonus.kskill||0)/100),{skill:1});if(E.hp>0&&hd===0)log(T_("{0} ist nicht getroffen, keine Betäubung.",E.name),'dim');else if(E.hp>0&&stunOk()){E.stun=1;log(T_("💫 {0} ist betäubt!",E.name),'stunl')}}
