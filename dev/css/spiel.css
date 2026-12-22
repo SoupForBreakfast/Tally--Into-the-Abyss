@@ -342,3 +342,6 @@ body.rpag.dockon #app{padding-bottom:0;min-height:0!important}body.rpag #stage{m
 body.rpag .grp{margin-bottom:8px}body.rpag #actions .row{gap:5px}body.rpag.ceng #actions .btn{padding-top:5px;padding-bottom:5px;line-height:1.28}body.rpag.ceng #actions .btn small{margin-top:0;line-height:1.25}body.rpag.ceng #scene{margin-bottom:6px}
 
 .lrm{display:flex;align-items:center;gap:8px;margin:2px 0 10px}.lrm span{font-size:.75em;letter-spacing:2px;text-transform:uppercase;opacity:.55}.lrm i{flex:1;border-radius:3px;background:#24262e}.lrm i.on{background:#8fb8d8}.lrm i.hot{background:#d0604c}
+/* Raunächte: Schnee am Boden des Lagerbilds */
+.rnsn{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(222,230,242,.6) 0%,rgba(214,224,240,.28) 16%,rgba(214,224,240,0) 38%);mix-blend-mode:screen}
+.rnsn~.pt.snow{width:4px;height:4px}

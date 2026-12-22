@@ -140,7 +140,7 @@ const g=group(T_("Tagesaufgaben · neu um Mitternacht"));for(const id of q.ids){
 function introDone(){meta.intro=true;['riss','stein','orden','varga','expedition'].forEach(unlock);saveMeta()}
 function clearRun(){if(!tabOk())return;try{localStorage.removeItem(RUNSAVE)}catch(e){}}
 function storyPages(id){S.screen='story';S.story={id,i:0}}
-function stLbl(id){const L=[[/^bq/,'Brenns Buch'],[/^vq/,'Varga'],[/^narbe/,'Die Narbe'],[/^gp_/,'Vor dem Tor'],[/^gw_/,'Nach dem Kampf'],[/^nl_/,'Die Leere'],[/^mott/,'Mott'],[/^ruf/,'Nach dem Kampf'],[/^erwacht/,'Im Lager'],[/^gb_/,'Im Lager'],[/^probe_/,'Probeabstieg'],[/^kaelen/,'Kaelen'],[/^kette/,'Die Ankerkette'],[/^epilog/,'Epilog'],[/^(intro|prolog)/,'Der Abgrund']];for(const [r,t] of L)if(r.test(id))return t;return''}
+function stLbl(id){const L=[[/^bq/,'Brenns Buch'],[/^rn_/,'Raunächte'],[/^vq/,'Varga'],[/^narbe/,'Die Narbe'],[/^gp_/,'Vor dem Tor'],[/^gw_/,'Nach dem Kampf'],[/^nl_/,'Die Leere'],[/^mott/,'Mott'],[/^ruf/,'Nach dem Kampf'],[/^erwacht/,'Im Lager'],[/^gb_/,'Im Lager'],[/^probe_/,'Probeabstieg'],[/^kaelen/,'Kaelen'],[/^kette/,'Die Ankerkette'],[/^epilog/,'Epilog'],[/^(intro|prolog)/,'Der Abgrund']];for(const [r,t] of L)if(r.test(id))return t;return''}
 // Weiterblättern nur bei einem Tipp auf die Geschichte selbst, nicht auf etwas, das darüber liegt (Banner, Fenster).
 document.addEventListener('click',e=>{try{const w=e.composedPath();if(S.screen!=='story'||e.target.closest('button,a,input')||!w.includes($('#app'))&&e.target!==document.body&&e.target!==document.documentElement)return;const b=document.querySelector('#actions .stnext');if(b)b.click()}catch(x){}});
 function startTutorial(){newRun('krieger');P.tut=true;S.queue=[];logs=[];
