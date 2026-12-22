@@ -1716,5 +1716,11 @@ const TX_NM={
 "Der Schläfer unter dem Eis":"The Sleeper beneath the Ice",
 "Nie getautes Eis":"Never-Thawed Ice",
 "40 % Chance, den Gegner zu unterkühlen: Er trifft schwächer · seelengebunden":"40% chance to chill the enemy: its hits are weaker · soulbound",
-"dem stillen Gang":"the silent passage"
+"dem stillen Gang":"the silent passage",
+"Was an den Fäden zieht":"What Pulls the Threads",
+"Der Hof ohne Gesicht":"The Faceless Court",
+"Was das Licht gesehen hat":"What Saw the Light",
+"Das Gewicht der Namen":"The Weight of Names",
+"Die nächste Zahl":"The Next Number",
+"einem Ort mit eigenen Regeln":"a place with its own rules"
 };
