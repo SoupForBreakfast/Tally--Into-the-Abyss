@@ -53,7 +53,7 @@ const STLAP=.1875;
 function storyFit(){const B=document.body,st=$('#stage'),set=(h,t)=>{B.style.setProperty('--sth',h+'px');B.classList.toggle('steng',!!t)};
  if(S.screen!=='story'||!S.story){B.style.removeProperty('--sth');B.classList.remove('steng');return}
  const H=window.innerHeight,W=st.clientWidth,k=[S.story.id,W,H,LANG].join(),full=Math.round(H*.64),min=Math.min(full,Math.ceil(W*9/16));
- if(!S._stF||S._stF.k!==k){const D=STORIES[S.story.id],pg=D.p(),sw=l=>l.split(/(?<=[.!?…“”])\s+(?=[„“A-ZÄÖÜ])/).map(x=>`<span class="sr">${x} </span>`).join(''),esc=t=>`<div class="story" style="margin-top:0">${t.split('\n').map(l=>`<p${l.startsWith('+')?' class="sys"':''}>${sw(l)}</p>`).join('')}</div>`;
+ if(!S._stF||S._stF.k!==k){const D=STORIES[S.story.id],pg=stPages(S.story.id),sw=l=>l.split(/(?<=[.!?…“”])\s+(?=[„“A-ZÄÖÜ])/).map(x=>`<span class="sr">${x} </span>`).join(''),esc=t=>`<div class="story" style="margin-top:0">${t.split('\n').map(l=>`<p${l.startsWith('+')?' class="sys"':''}>${sw(l.startsWith('+')?l.slice(1):l)}</p>`).join('')}</div>`;
   const pr=document.createElement('div');pr.className='stprobe';
   pr.innerHTML=pg.map((t,i)=>`<div class="stp">${esc(t)}<div class="stdots"><i></i></div>${i<pg.length-1?T_("<div class=\"sttap\">Tippen zum Weiterlesen</div>")+'<div class="stpa"><div class="grp"></div></div>':`<div class="stpa"><div class="grp"><div class="row">${D.end().map(o=>`<button class="btn big"><span>${nmAll(o.l)}</span>${o.sub?`<small>${fxc(o.sub)}</small>`:''}</button>`).join('')}</div></div></div>`}</div>`).join('');
   st.appendChild(pr);const need=()=>Math.max(...[...pr.children].map(e=>e.offsetHeight)),fit=()=>Math.floor((H-28-need())/(1-STLAP));
