@@ -1,5 +1,5 @@
 /* ---------- Koop: gemeinsam hinab (zwei bis vier Ankerträger) ---------- */
-const KCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',KMAX=4,KCOV=.25,KREV=.35,KCOST=.2;
+const KCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',KMAX=4,KCOV=.25,KCOMBO=.3,KCNT=.6,KREV=.35,KCOST=.2;
 /* Gegnerstärke nach Gruppengröße (Index = Anzahl im Kampf). Der Gegner schlägt pro Runde nach einem. */
 const KFAC_=[1,1,2,2.8,3.5],KATK_=[1,1,1.3,1.5,1.7];
 const K={on:false,st:'off',code:'',role:'',me:(()=>{try{let x=sessionStorage.getItem('tally_kme');if(!x){x=Math.random().toString(36).slice(2,10);sessionStorage.setItem('tally_kme',x)}return x}catch(e){return Math.random().toString(36).slice(2,10)}})(),name:'',ps:{},pp:{},node:null,maps:{},eObj:null,lastF:1,joint:false,down:false,downNode:null,myGate:0,gates:{},gate:0,ws:null,bc:null,hb:null,ref:1,lastSt:0,stTimer:null,vote:null,pvs:{},vT:0,rd:0,myPick:null,picks:{},ex:'',shopNk:null,soldN:0,kc:null,kcs:{},grp:null,grpIds:[],fn:1};
@@ -108,7 +108,7 @@ function koopPV(){const x=koopPVs()[0];return x?x.v:null}
 function koopVK(v){return v.r+':'+v.i}
 function koopVoteCheck(){const a=K.vote;if(!a||S.screen!=='doors'||!koopLive())return;const gm=koopGM(),vs=koopPVs();if(!gm.length)return;if(vs.length<gm.length){K.vT=0;return}
  const same=vs.filter(x=>koopVK(x.v)===koopVK(a));if(same.length===vs.length)return koopGo(a,0,vs.map(x=>x.id));
- if(a.r===2&&vs.every(x=>x.v.r===2)){log(same.length?T_("Ihr teilt euch an der Gabelung auf. Eine Etage weiter trefft ihr euch wieder."):T_("Ihr trennt euch an der Gabelung. Eine Etage weiter trefft ihr euch wieder."),'sys');return koopGo(a,1,same.map(x=>x.id))}if(!K.vT)K.vT=Date.now()}
+ if(a.r===2&&vs.every(x=>x.v.r===2)){log(same.length?T_("Ihr teilt euch am Scheideweg auf. Eine Etage weiter trefft ihr euch wieder."):T_("Ihr trennt euch am Scheideweg. Eine Etage weiter trefft ihr euch wieder."),'sys');return koopGo(a,1,same.map(x=>x.id))}if(!K.vT)K.vT=Date.now()}
 /* Los: die meisten Stimmen gewinnen, bei Gleichstand der Zufall. Es entscheidet der Anführer der Gruppe. */
 function koopLos(){const vs=[{v:K.vote},...koopPVs()],c={};for(const x of vs)c[koopVK(x.v)]=(c[koopVK(x.v)]||0)+1;const mx=Math.max(...Object.values(c)),top=vs.filter(x=>c[koopVK(x.v)]===mx);return top[Math.floor(Math.random()*top.length)].v}
 function koopGo(v,split,ids){if(lock)return setTimeout(()=>koopGo(v,split,ids),200);K.vote=null;K.pvs={};K.vT=0;if(split)K.fork=P.map.s;const nd=`${P.map.s}:${v.r}:${v.i}`;K.grp=(ids||[]).length?nd:null;K.grpIds=ids||[];K.goNow=1;try{mapPick(v.r,v.i)}catch(e){console.error(e)}K.goNow=0;render()}
@@ -142,7 +142,12 @@ function koopRes(force){const m=K.myPick;if(!m)return;if(lock)return setTimeout(
  const ps=all?fp.map(p=>Object.assign({id:p.id},K.picks[p.id])):[],rd=Math.max(m.rd,...ps.map(p=>p.rd||0)),ids=[K.me,...ps.map(p=>p.id)],cl=[...(m.ex?[K.me]:[]),...ps.filter(p=>p.ex).map(p=>p.id)];
  const t=ps.length?koopTgt(rd,ids,cl):K.me;for(const p of ps)delete K.picks[p.id];K.myPick=null;K.rd=rd+1;K.noHit=t!==K.me;K.noHitN=koopNm(t);
  const tp=ps.find(p=>p.id===t);if(tp&&tp.ex==='cov')log(T_("{0} stellt sich vor dich.",koopNm(t)),'good');if(m.ex&&t===K.me)log(m.ex==='cov'?(ps.length>1?T_("Du stellst dich vor die anderen."):T_("Du stellst dich vor {0}.",koopNm(ps[0]?ps[0].id:''))):T_("Du ziehst den Blick auf dich."),'good');
- K.resolving=1;try{_kAct(m.kind)}catch(e){console.error(e)}finally{K.resolving=0;K.noHit=false}koopStatus(true);render()}
+ const combo=ps.length>0&&m.kind==='atk'&&ps.every(p=>p.kind==='atk'),cnt=ps.length>0&&m.kind==='def'&&ps.some(p=>p.kind==='atk'),h0=E?E.hp:0;
+ K.resolving=1;try{_kAct(m.kind)}catch(e){console.error(e)}finally{K.resolving=0;K.noHit=false}
+ /* Gemeinsame Züge: greifen alle an, sitzt jeder Treffer tiefer; wehrt einer ab, während andere angreifen, kontert er */
+ try{if(E&&E.hp>0&&S.screen==='combat'&&K.eObj===E){if(combo){const d=h0-E.hp;if(d>0){const x=Math.max(1,Math.round(d*KCOMBO));E.hp=Math.max(0,E.hp-x);log(T_("Gemeinsamer Schlag: Ihr trefft alle zugleich. +{0} Schaden.",x),'crit')}}
+  else if(cnt){const x=Math.max(1,Math.round(atk()*KCNT-E.def*.5));E.hp=Math.max(0,E.hp-x);log(T_("Rückendeckung: Du hältst stand, während die anderen angreifen, und stößt nach. {0} Schaden.",x),'good')}}}catch(e){}
+ koopStatus(true);render()}
 setInterval(()=>{try{koopTick()}catch(e){}},250);
 setInterval(()=>{try{if(K.on&&!koopLive()&&Date.now()-K.lastSt>5000)koopStatus(true)}catch(e){}},1000);
 setInterval(()=>{try{if(K.on&&(K.st==='wait'||K.role==='h'&&!P&&koopPeers().length<KMAX-1)&&(K.joined||K.bc))koopHello()}catch(e){}},3000);
@@ -181,7 +186,7 @@ SCR.kgate=function(){const miss=koopGateMiss(),dn=koopDownP();scene(T_("<p>Du wa
  const g=group('');if(!koopAlone())for(const p of dn)koopRevBtn(g,false,p);if(!miss.length&&koopUp().length)btn(g,T_("♛ Zusammen zum Torwächter"),koopGateGo,{cls:'big danger',delay:500});
  btn(g,T_("Nicht warten, allein hinein"),()=>{K.gate=K.myGate;K.node='b'+K.myGate;K.joint=false;K.grp=null;K.grpIds=[];_kAdv()},{delay:500,sub:T_("Der Wächter ist dann nur für dich")})};
 SCR.koop=function(){const cn=K.st==='ok',ps=koopPeers(),full=ps.length>=KMAX-1;
- scene(T_("<h2 style=\"font-weight:normal\">Gemeinsam hinab</h2><p class=\"dim small\">Zwei bis vier Ankerträger, ein Abstieg. Ihr geht als Gruppe über die Karte und stimmt ab, wohin. Nur an Gabelungen könnt ihr euch für eine Etage aufteilen. Im Kampf wählt jeder seinen Zug, dann läuft die Runde gemeinsam. Der Gegner schlägt pro Runde nach einem von euch. Wer fällt, kann aufgehoben werden. Splitter, Beute und Freischaltungen bleiben bei jedem selbst.</p><p class=\"dim small\">Die Verbindung läuft über einen Server in Frankfurt. Gesendet werden nur Name, Klasse, LP, Etage, Kartenwahl und Kampfzüge, gespeichert wird nichts.</p>{0}{1}{2}{3}{4}",
+ scene(T_("<h2 style=\"font-weight:normal\">Gemeinsam hinab</h2><p class=\"dim small\">Zwei bis vier Ankerträger, ein Abstieg. Ihr geht als Gruppe über die Karte: Jede Etage stimmt ihr ab, welches Feld ihr gemeinsam betretet. Nur einmal pro Kartenabschnitt, am Scheideweg (⑂), dürft ihr verschiedene Felder wählen und teilt euch für eine Etage auf. Im Kampf wählt jeder seinen Zug, dann läuft die Runde gemeinsam. Greift ihr alle an, trefft ihr härter. Wehrt einer ab, während die anderen angreifen, kontert er. Der Gegner schlägt pro Runde nach einem von euch. Wer fällt, kann aufgehoben werden. Splitter, Beute und Freischaltungen bleiben bei jedem selbst.</p><p class=\"dim small\">Die Verbindung läuft über einen Server in Frankfurt. Gesendet werden nur Name, Klasse, LP, Etage, Kartenwahl und Kampfzüge, gespeichert wird nichts.</p>{0}{1}{2}{3}{4}",
   K.on&&K.role==='h'&&!full?T_("<p class=\"dim small\">Dein Code</p><div class=\"kcode\">{0}</div><p class=\"dim small\" style=\"text-align:center\">{1}</p>",K.code,cn?T_("Bis zu {0} weitere können noch beitreten.",KMAX-1-ps.length):T_("Gib ihn weiter. Warte auf die zweite Person …")):'',
   K.on&&K.st==='wait'&&K.role==='g'?T_("<p>Code <b>{0}</b> · {1}</p><p class=\"dim small\">Die Person mit der Gruppe muss das Spiel dafür offen haben.</p>",K.code,K.joined?T_("Server erreicht, warte auf die Gruppe …"):T_("Verbinde mit dem Server …")):'',
   K.on&&K.st==='wait'&&K.role==='h'?`<p class="dim small" style="text-align:center">${K.joined?T_("Server erreicht."):T_("Verbinde mit dem Server …")}</p>`:'',
@@ -206,7 +211,7 @@ function koopLine(p){if(Date.now()-(p.t||0)>30000||!p.run)return`<b>${koopNm(p.i
 function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc=$('#scene');if(!sc)return;const ps=Object.values(K.ps).filter(p=>p.run||Date.now()-(p.t||0)<30000);
  const h=K.st==='ok'?ps.map(koopLine).join('<br>'):'';
  let x='';const rnd=S.screen==='combat'&&koopRound();
- if(rnd){const fp=koopFP(),ids=[K.me,...fp.map(p=>p.id)],cl=fp.filter(p=>K.picks[p.id]&&K.picks[p.id].ex).map(p=>p.id),t=koopTgt(K.rd,ids,cl),st=fp.map(p=>K.picks[p.id]?T_("✓ {0} hat gewählt",koopNm(p.id)):T_("{0} wählt noch …",koopNm(p.id))).join(' · ');
+ if(rnd){const fp=koopFP(),ids=[K.me,...fp.map(p=>p.id)],cl=fp.filter(p=>K.picks[p.id]&&K.picks[p.id].ex).map(p=>p.id),t=koopTgt(K.rd,ids,cl),st=fp.map(p=>K.picks[p.id]?T_("✓ {0}: {1}",koopNm(p.id),koopKN(K.picks[p.id].kind)):T_("{0} wählt noch …",koopNm(p.id))).join(' · ');
   x+=T_("<div class=\"kvl\">{0} · Der nächste Schlag gilt <b>{1}</b>{2}</div>",st,t===K.me?T_("dir"):koopNm(t),cl.includes(t)?T_(" (zieht ihn auf sich)"):'')}
  const grp=S.screen==='doors'&&P.map&&koopGroup(),M=P.map,r0=M?P.floor+1-M.s:-1;
  if(grp&&r0>=0&&r0<4){const gm=koopGM(),vs=koopPVs(),open=gm.filter(p=>!vs.some(v=>v.id===p.id));let t;
@@ -214,7 +219,7 @@ function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc
   else if(K.vote)t=T_("Du hast gewählt. Warte auf {0} …",open.map(p=>koopNm(p.id)+(!p.run?T_(" (noch im Lager)"):p.scr!=='doors'?T_(" (noch beschäftigt)"):'')).join(', '));
   else if(vs.length)t=vs.length===1?T_("{0} will zum markierten Ziel. Tippe es an, um mitzugehen.",koopNm(vs[0].id)):T_("{0} haben Ziele markiert. Tippe eins an, um mitzugehen.",vs.map(v=>koopNm(v.id)).join(', '));
   else t=gm.length>1?T_("Ihr geht als Gruppe. Tippt alle auf dasselbe Ziel."):T_("Ihr geht als Gruppe. Tippt beide auf dasselbe Ziel.");
-  if(r0===2)t+=T_(" ⑂ Gabelung: Wählt ihr verschiedene Ziele, teilt ihr euch für eine Etage auf.");x+=`<div class="kvl">${t}</div>`}
+  if(r0===2)t+=T_(" ⑂ Scheideweg: Nur hier dürft ihr verschiedene Felder wählen. Dann teilt ihr euch für eine Etage auf.");x+=`<div class="kvl">${t}</div>`}
  if(!koopAlone()&&['doors','kgate','room','loot'].includes(S.screen))x+=`<div>${KQM.map((q,i)=>`<span class="kq" data-q="${i}">${q}</span>`).join('')}</div>`;
  if(h||x)sc.insertAdjacentHTML('afterbegin',`<div class="kchip">${h?'👥 '+h:''}${x}</div>`);
  sc.querySelectorAll('.kq').forEach(el=>el.onclick=()=>{const i=+el.dataset.q;koopSend({t:'q',x:i});log(T_("Du: „{0}“",KQM[i]),'dim');el.style.opacity=.4});
