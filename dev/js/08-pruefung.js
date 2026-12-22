@@ -208,7 +208,7 @@ if(R()<.3)findNote();
 room(T_("Eine verlassene Schatzkammer. Die meisten Truhen sind offen und voller Spinnweben, aber ein paar sind noch zu."),()=>[{l:T_("Weitergehen"),fn:next}],'schatz')}
 function roomRast(){if(P.wound){P.wound=0;log(T_("Am Feuer schließt sich die alte Wunde. Deine max. LP sind wieder voll da."),'good')}const mL=npcM('mott').fate==='lager',kT=koopTog(),h=Math.round(maxHp()*((mL?.45:.3)+(kT?.1:0)));P.rests=(P.rests||0)+1;
 room((mL?T_("Das Feuer knistert. Du schichtest die Glut so, wie Mott es dir im Lager gezeigt hat. Sie hält länger."):T_("Das Feuer knistert. Für einen Moment hörst du sonst nichts."))+(kT?T_(" {0} sitzt dir gegenüber. Zu zweit hält die Wärme länger.",koopPN()):''),()=>[
-{l:T_("Ausruhen"),sub:`+${h} LP`,fn:()=>{const x=heal(h);log(T_("Du ruhst dich aus. +{0} LP",x),'good');next()}},
+{l:T_("Ausruhen"),sub:T_("+{0} LP",h),fn:()=>{const x=heal(h);log(T_("Du ruhst dich aus. +{0} LP",x),'good');next()}},
 {l:T_("Trainieren"),sub:T_("+{0} Angriff",Math.round(trainV()*(mL?1.5:1))),fn:()=>{const v=Math.round(trainV()*(mL?1.5:1));P.bonus.atk+=v;log(T_("Du übst ein paar Schläge am Feuer. +{0} Angriff.",v),'good');next()}}],'rast')}
 function roomAnker(){P.ankUsed=0;
 room(T_("Aus dem Boden ragt ein schwarzer Splitter, glatt und kalt wie der Stein im Lager. Er summt im selben Ton. Was du auf ihn legst, sinkt hinein und ist fort. Oben, am Stein, kommt es wieder an."),()=>{const tax=Math.ceil(P.gold*.1),mats=Object.keys(P.mats||{}).length,its=P.bag.map((b,i)=>[b,i]).filter(([b])=>!b.soul&&!b.lock);return[

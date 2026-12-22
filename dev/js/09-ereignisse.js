@@ -1,7 +1,7 @@
 /* ---------- Gebietsereignisse, Gespräche, Rätsel ---------- */
 const EVC={};
 const aIdx=()=>AREAS.indexOf(areaOf(P.floor));
-function evHurt(f,t){const d=Math.max(1,Math.round(maxHp()*f));P.hp=Math.max(1,P.hp-d);log(`${t} −${d} LP`,'bad');return d}
+function evHurt(f,t){const d=Math.max(1,Math.round(maxHp()*f));P.hp=Math.max(1,P.hp-d);log(T_("{0} −{1} LP",t,d),'bad');return d}
 const EVIMG={};function addEv(cond,f,img){EVENTS.push(f);EVC[EVENTS.length-1]=cond;if(img)EVIMG['ev'+(EVENTS.length-1)]=img}
 const inA=(...a)=>()=>a.includes(aIdx());
 const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
@@ -49,12 +49,12 @@ addEv(inA(4),()=>room(T_("In einer schwarzen Pfütze siehst du dein Spiegelbild.
  {l:T_("Weitergehen"),fn:next}]),'e28');
 /* Rätseltür: zufälliges Rätsel, drei Hebel in der richtigen Reihenfolge */
 const RIDDLES=[
- {s:['Sonne','Mond','Berg'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nur auffängt und Schatten wirft.',o:[0,1,2]},
- {s:['Sonne','Mond','Berg'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer jeden Tag dasselbe zeigt, folgt. Wer gar keins hat, endet.',o:[1,0,2]},
- {s:['Sonne','Mond','Berg'],t:'Zuerst, was sich nie von der Stelle rührt. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
- {s:['Sonne','Mond','Berg'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
- {s:['Sonne','Mond','Berg'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenragt.',o:[0,2,1]},
- {s:['Sonne','Mond','Berg'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter weiß wird und doch nie friert, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
+ {s:['Sonne','Mond','Baum'],t:'Zuerst, wer Licht gibt. Dann, wer es nur weitergibt. Zuletzt, wer es nimmt und daraus wächst.',o:[0,1,2]},
+ {s:['Sonne','Mond','Baum'],t:'Wer jede Nacht ein anderes Gesicht hat, beginnt. Wer jeden Tag dasselbe zeigt, folgt. Wer gar keins hat, endet.',o:[1,0,2]},
+ {s:['Sonne','Mond','Baum'],t:'Zuerst, was zugleich nach oben und nach unten wächst. Zuletzt, was sein Licht nur borgt.',o:[2,0,1]},
+ {s:['Sonne','Mond','Baum'],t:'Was nicht wandert, beginnt. Was wandert und sich wandelt, folgt. Was wandert und gleich bleibt, schließt.',o:[2,1,0]},
+ {s:['Sonne','Mond','Baum'],t:'Zuletzt, wer ohne den Ersten dunkel wäre. In der Mitte, wer dem Ersten entgegenwächst.',o:[0,2,1]},
+ {s:['Sonne','Mond','Baum'],t:'Wer jeden Monat stirbt und wiederkommt, beginnt. Wer jeden Winter kahl wird und doch stehen bleibt, folgt. Wer jeden Abend stirbt, schließt.',o:[1,2,0]},
  /* Gebietsrätsel: a = Gebiet (0 Höhlen … 4 Leere), Zeichen bewusst nicht in Lösungsreihenfolge */
  {a:0,s:['Kreide','Beutel','Seil'],t:'Zuerst, was dich hält. Dann, was dich zählt. Zuletzt, was du unten zurücklässt.',o:[2,0,1]},
  {a:1,s:['Sarg','Glocke','Kerze'],t:'Erst, was den Toten ruft. Dann, was bei ihm wacht. Zuletzt, was ihn behält.',o:[1,2,0]},
@@ -220,7 +220,7 @@ function roomHinterhalt(){room(T_("Ein fremdes Lager im Halbdunkel. Die Glut ist
 function wayEnc(){if(P.tut||P.daily||P.probe||P.floor<3||P.floor%5===0||R()>=.14)return;const [t,c]=pick(WAY)();log(t,c)}
 function ueberOk(e){try{if(!e||P.tut||e.type==='boss'||e.hp<=0)return false;const rg=e.regen?(e.regen<1?e.maxHp*e.regen:e.regen):0,d=Math.max(1,atkPrev(e)-rg),mine=Math.ceil(e.hp/d),inc=Math.max(1,Math.round(e.atk*(e.double?2:1)*(1-drP()/100)-def()*.5)),his=Math.ceil(P.hp/inc);return his<mine}catch(x){return false}}
 function durchOk(e){try{if(CFG.durch===0||!e||P.tut||e.type!=='kampf'||e.turn>0||e.bounty||e.kam||e.ev||e.side||e.shade||e.awk||e.wg||e.trial||e.hp<=0||P.frozen)return null;const d=atkPrev(e),hits=Math.ceil(e.hp/Math.max(1,d));if(hits>3)return null;const inc=Math.max(1,Math.round(e.atk*(1-drP()/100)-def()*.5));if(inc>maxHp()*.03)return null;return{l:(hits-1)*inc,h:hits}}catch(x){return null}}
-function durch(dz){if(!E||E.hp<=0)return;if(dz.l)P.hp=Math.max(1,P.hp-dz.l);P.durchN=(P.durchN||0)+1;P.fR=dz.h||1;E.durch=1;log(T_("{0} hatte keine Chance.{1}",E.name,dz.l?` −${dz.l} LP`:''),'dim');E.hp=0;try{sfx('hit')}catch(e){}win()}
+function durch(dz){if(!E||E.hp<=0)return;if(dz.l)P.hp=Math.max(1,P.hp-dz.l);P.durchN=(P.durchN||0)+1;P.fR=dz.h||1;E.durch=1;log(T_("{0} hatte keine Chance.{1}",E.name,dz.l?T_(" −{0} LP",dz.l):''),'dim');E.hp=0;try{sfx('hit')}catch(e){}win()}
 function altReward(e){const ai=Math.min(4,AREAS.indexOf(areaOf(P.floor))),r=R();
 if(r<.35){const v=2+Math.floor(P.floor/8);P.ess+=v;log(T_("{0} trug einen Beutel mit Splittern. +{1} ✧",e.name,v),'goldt')}
 else if(r<.65){const n=ri(1,2);addMat('m'+ai,n);log(T_("Statt Ausrüstung: brauchbarer Rohstoff für Hild. {0}× {1}",n,MATS['m'+ai].n),'mat')}
@@ -230,7 +230,7 @@ else{const g=goldAmt(1.5);P.gold+=g;log(T_("Statt Ausrüstung: ein paar Münzen.
 function lfSell(it,cur){if(!it||!cur||it.curse||it.set||it.uq||it.soul||it.memento||it.forged||it.lock||(it.r||0)>2)return false;try{return lfWeak(it,cur)||powDelta(it)<.98}catch(e){return false}}
 function lfWeak(it,cur){if(!it||!cur||it.curse||it.set||it.uq||it.soul||it.memento||it.forged||it.lock||(it.r||0)>1||it.type!==cur.type)return false;return LFK.every(k=>(+it[k]||0)<=(+cur[k]||0))}
 function lootFx(it,auto){try{if(!P||P.tut)return;const r=it.r||0;if(r<2)return;S.revIt=it;S.revT=Date.now();
- if(r===2){smp('ring',.3,1.3,.45)}else{smp('hum',.4,1,0);if(!smp('magic',.45,1,.45))sfx('level');smp('ring',.4,.8,.5);try{if(CFG.vib&&navigator.vibrate)navigator.vibrate([30,60,30,60,160])}catch(e){}
+ if(r===2){smp('ring',.3,1.3,.45)}else{smp('legend',.6);try{if(CFG.vib&&navigator.vibrate)navigator.vibrate([30,60,30,60,160])}catch(e){}
   log(r>=4?T_("Etwas im Staub glüht golden."):T_("Etwas im Staub glüht orange."),'lr'+Math.min(4,r));if(!P.legM){P.legM=1;moment('leg')}}}catch(e){}}
 const rvC=it=>CFG.anim&&S.revIt===it&&Date.now()-(S.revT||0)<1200?((it.r||0)>=3?' rvL':' rvE'):'';
 const MOM={one:[['Ein Schlag. Mehr hatte der nicht verdient.','Varga'],['Das schreib ich nicht mal auf. War zu kurz.','Brenn'],['So hab ich es dir beigebracht. Genau so.','Varga'],['Der kriegt nicht mal einen Strich.','Brenn']],

@@ -42,7 +42,7 @@ function useSkill(){const c=P.cls;log(`» ${CLS[c].skill.name}`,'sys');
 if(c==='krieger'){const hd=dealDmg(1.25*(1+(P.bonus.kskill||0)/100),{skill:1});if(E.hp>0&&hd===0)log(T_("{0} ist nicht getroffen, keine Betäubung.",E.name),'dim');else if(E.hp>0&&stunOk()){E.stun=1;log(T_("💫 {0} ist betäubt!",E.name),'stunl')}}
 else if(c==='klinge'){for(let i=0;i<3&&E.hp>0;i++)dealDmg(.8,{skill:1,cb:15})}
 else if(c==='magier'){const ov=1+(P.ovl||0)*.2;if(P.ovl)log(T_("Die Überladung entlädt sich (+{0} %).",P.ovl*20),'crit');P.ovl=0;dealDmg(2.1*ov,{pierce:1,skill:1});if(E.hp>0&&P.bonus.mecho){log(T_("Runenecho!"),'crit');dealDmg((P.bonus.mecho>1?P.bonus.mecho/100:.85)*ov,{pierce:1,skill:1})}if(E.hp>0){E.burn=3;log(T_("{0} brennt.",E.name),'crit')}}
-else if(c==='blut'){const d=dealDmg(2,{skill:1});const h=heal(Math.round(d*(.5+(P.bonus.rpakt||0)/100)));if(h)log(`+${h} LP`,'good')}
+else if(c==='blut'){const d=dealDmg(2,{skill:1});const h=heal(Math.round(d*(.5+(P.bonus.rpakt||0)/100)));if(h)log(T_("+{0} LP",h),'good')}
 if(hasU('weinende')&&E.hp>0){if(webE(E)){if(!E.npL){E.npL=1;knowSet('web');log(T_("{0} schüttelt das Gift ab. Wer in den Fäden lebt, ist daran gewöhnt.",E.name),'bad')}}else{E.pdot=3;log(T_("{0} ist vergiftet.",E.name),'dim')}}
 P.cd=cdNow()+1}
 function drink(){P.potions--;P.sip=1;try{if(smp('drink',.5))smp('bubble',.4,1,.3)}catch(e){}const h=heal(potHeal());log(T_("Du trinkst einen Heiltrank. +{0} LP",h),'good')}
