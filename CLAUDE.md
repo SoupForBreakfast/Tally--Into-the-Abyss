@@ -16,6 +16,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
   - 09-tiefe: ruhige Ereignisse ab Etage 41, der Mann ohne Namen (meta.npc.mann), Figuren reagieren auf den Rang (RKT, RKC)
   - 09-raetsel-leute: die Tür mit drei Zeichen (Rätsel über vier Etagen, P.map.z3) und die Leute im Lager (meta.bew, Bitten über bewHit)
+  - 09-stille: die Stille in der Frostgruft (P.still, Lärm statt Kampf; E.schlaf = was aufwacht)
   - 10-reiter-ziele (auch PROLOG), 11-einstellungen-offline, 12-klang, 13-bilder (IMG)
   - 14-koop-netz und 18-koop: Koop-Modus
   - 15-anzeige-bausteine, 15-leiste (Abstieg: Leiste oben, ausgeklappte Werte, Symbolzeile unten, Kartenmaße; passt Bilder so an, dass Kampf, Räume und Storyseiten ohne Scrollen passen: artFit, roomFit, storyFit), 15-lager (Lager: Bereiche CAREA, Tätigkeiten campSubs, Wechsel über campGo); 15-seiten (Lager und Menüs ohne Scrollen: campFit kürzt das Bild, setzt enger und verteilt den Rest auf Seiten zum Blättern; Gruppen `group('','pin')` stehen auf jeder Seite; gilt auch für Händler und Rucksack im Abstieg: runPg, Reiter über runTabs), 16-bildschirme (SCR, alle Bildschirme), 17-render

@@ -197,6 +197,7 @@ abdruck:{n:'Schwarzer Abdruck',slot:'w',type:'schwert',d:'Deine Fähigkeit macht
 mott:{n:'Motts Rattenmesser',slot:'w',type:'dolch',d:'Jeder Treffer heilt dich um 2 % deiner max. LP'},
 zaehlende:{n:'Der fünfte Schnitt',slot:'w',type:'dolch',d:'Jeder fünfte Treffer macht dreifachen Schaden'},
 griffel:{n:'Griffel der Sammlerin',slot:'w',type:'dolch',r4:1,d:'Jeder Sieg in diesem Abstieg macht dich stärker: +1 % Schaden (bis +25 %) · seelengebunden'},
+ewigeis:{n:'Nie getautes Eis',slot:'w',type:'speer',r4:1,d:'40 % Chance, den Gegner zu unterkühlen: Er trifft schwächer · seelengebunden'},
 kaelen:{n:'Kaelens Klinge',slot:'w',type:'schwert',d:'Je weniger LP du hast, desto härter schlägst du'},
 varga:{n:'Vargas Klinge',slot:'w',type:'schwert',r4:1,d:'+20 % Schaden gegen Torwächter · wächst mit der Tiefe'},
 harrek:{n:'Harreks letztes Glied',slot:'w',type:'hammer',r4:1,d:'Jeder Treffer im Kampf schmiedet nach: +5 % Schaden pro Treffer (bis +50 %) · jeder zehnte Treffer schlägt doppelt · wächst mit der Tiefe'},

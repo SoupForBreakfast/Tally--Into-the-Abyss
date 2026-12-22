@@ -1712,5 +1712,9 @@ const TX_NM={
 "Rabe":"Raven",
 "Findet Gold und manchmal einen Wurfgegenstand · lenkt Angriffe ab":"Finds gold and sometimes a throwing item · distracts attacks",
 "Beißt bei jedem Angriff mit · fängt manchmal einen Schlag ab":"Bites along with every attack · sometimes catches a blow",
-"Stürzt sich auf Gegner, der erste Schlag geht oft fehl":"Dives at enemies, the first blow often misses"
+"Stürzt sich auf Gegner, der erste Schlag geht oft fehl":"Dives at enemies, the first blow often misses",
+"Der Schläfer unter dem Eis":"The Sleeper beneath the Ice",
+"Nie getautes Eis":"Never-Thawed Ice",
+"40 % Chance, den Gegner zu unterkühlen: Er trifft schwächer · seelengebunden":"40% chance to chill the enemy: its hits are weaker · soulbound",
+"dem stillen Gang":"the silent passage"
 };
