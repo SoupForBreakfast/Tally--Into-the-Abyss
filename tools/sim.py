@@ -148,6 +148,8 @@ CONTENT_JS = r"""
   for (let f = 5; f <= 45; f += 5) { const mb = meta.beast, me = meta.evk; try { fresh('krieger', f); meta.beast = {}; meta.evk = {}; /* ohne Ersatz-Wächter, sonst vergleicht der Test zwei verschiedene */ startCombat('boss'); const n = {hp: E.maxHp, at: E.atk}; fresh('krieger', f); meta.beast = {}; meta.evk = {}; P.awake = f; startCombat('boss'); scan(`Erwacht Etage ${f}`);
     if (!E.awkSelf || E.maxHp < n.hp * 1.5 || E.atk <= n.at) out.push(`Erwacht Etage ${f}: kaum stärker (LP ${n.hp} → ${E.maxHp}, Angriff ${n.at} → ${E.atk})`);
     E.hp = Math.round(E.maxHp * .4); P.hp = maxHp(); enemyTurn(); if (!E.awk2) out.push(`Erwacht Etage ${f}: zweite Phase fehlt`); scan(`Erwacht Etage ${f}, zweite Phase`) } catch (e) { out.push(`Erwacht Etage ${f}: ${e.message}`) } meta.beast = mb; meta.evk = me }
+  for (const f of [5, 10, 20, 40]) { try { fresh('krieger', f); P.baseAtk = 5000; P.baseHp = 900; startCombat('boss'); const pct = E.atk / maxHp(); scan(`Überlegener Spieler Etage ${f}`);
+    if (!E.adapt || pct < .2) out.push(`Boss Etage ${f}: passt sich nicht an (Angriff ${Math.round(pct * 100)} % der LP)`) } catch (e) { out.push(`Boss-Anpassung Etage ${f}: ${e.message}`) } }
   // Elites und normale Gegner pro Gebiet
   for (const f of [3, 13, 23, 33, 43]) for (const t of ['kampf', 'elite']) { fresh('krieger', f); try { startCombat(t); scan(`${t} Etage ${f}`); for (let i = 0; i < 6 && E; i++) act(i % 3 ? 'atk' : 'skill'); } catch (e) { err(`${t} Etage ${f}`, e) } }
   // Fähigkeiten in allen Seltenheiten

@@ -1,8 +1,12 @@
 // Lager und Menüs ohne Scrollen: Was nicht auf den Bildschirm passt, wird auf Seiten verteilt (Leiste #pgr zum Blättern).
 // Reihenfolge: Bild kürzen, enger setzen, Bild weglassen, erst dann blättern. Gruppen mit Klasse pin (Zurück-Knöpfe, Gebietsauswahl) stehen auf jeder Seite.
 const PGMENU=['settings','save','credits','vows','guild'],PGART=64;
-function pgOn(){return campOn()||PGMENU.includes(S.screen)}
-function pgKey(){return[S.screen,campOn()?campCur():'',S.screen==='chronik'?[S.chrC,S.chrI,S.sketch?1:0].join('.'):S.screen==='beast'?S.bsA:''].join('|')}
+// Händler und Rucksack im Abstieg: Reiter und Zurück/Weiter unten wie im Lager
+function shopOn(){return!!P&&S.screen==='room'&&S.roomKey==='haendler'}
+function runPg(){return!!P&&(shopOn()||S.screen==='inv')}
+function runTabs(L,cur,go){const g=group('','subn');for(const [k,l,x] of L)btn(g,l,()=>go(k),{cls:'pl'+(k===cur?' on':'')+(x==='sg1'?' hl':''),delay:40})}
+function pgOn(){return campOn()||runPg()||PGMENU.includes(S.screen)}
+function pgKey(){return[S.screen,runPg()?[P.floor,shopOn()?S.room&&S.room.tab:S.invT].join('.'):'',campOn()?campCur():'',S.screen==='chronik'?[S.chrC,S.chrI,S.sketch?1:0].join('.'):S.screen==='beast'?S.bsA:''].join('|')}
 /* Kleinste Stücke, die zusammenbleiben: {els, top, bot, g: Gruppe, head: Überschrift, open: gehört zu einem aufgeklappten Eintrag} */
 function pgUnits(max){const U=[],add=(el,g,x)=>{const r=el.getBoundingClientRect();if(!r.height)return;const l=U[U.length-1];
   if(l&&l.g===g&&l.par===el.parentElement&&r.top<l.bot-2&&!x.head){l.els.push(el);l.top=Math.min(l.top,r.top);l.bot=Math.max(l.bot,r.bottom);l.open=l.open||x.open;return}
@@ -30,13 +34,18 @@ function pgSplit(U,over,room){const P_=[];let a=0;
   while(b<U.length&&b>a+1&&U[b-1].head)b--;
   P_.push([a,b]);a=b}
  return P_}
-function campFit(){const B=document.body,el=barEl('pgr');B.classList.remove('cfit','ceng','cpag');el.innerHTML='';document.querySelectorAll('.pgx').forEach(e=>e.classList.remove('pgx'));
+function campFit(){const B=document.body,el=barEl('pgr');B.classList.toggle('rpag',runPg());B.classList.remove('cfit','ceng','cpag');el.innerHTML='';document.querySelectorAll('.pgx').forEach(e=>e.classList.remove('pgx'));
  if(!pgOn())return;const app=$('#app'),st=$('#stage');B.classList.add('cfit');const art=document.querySelector('#scene>.art.img');if(art)art.style.height='';
  const lim=()=>{const d=[...['pgr','dsub','dock'].map(i=>document.getElementById(i))].filter(e=>e&&e.offsetHeight).map(e=>e.getBoundingClientRect().top);return Math.min(window.innerHeight,...d)-6},
  over=()=>Math.ceil(st.getBoundingClientRect().bottom+window.scrollY-lim());
+ if(shopOn()&&art)art.classList.add('pin');
+ // Händler: beim ersten Blick großes Bild und Begrüßung, ab dem ersten Tippen nur noch ein Bildstreifen, damit beim Einkaufen nichts springt
+ if(shopOn()&&art){const f=art.offsetHeight,o=over(),slim=S.shopSlim===P.floor||f-o<PGART;if(!slim){if(o>0)artCut(art,f,f-o);return}
+  S.shopSlim=P.floor;document.querySelectorAll('#scene>p').forEach(p=>p.remove());if(window.innerHeight<700)art.remove();else artCut(art,f,PGART+8);
+  if(over()<=0)return}
  let o=over();if(o<=0)return;
- if(art){const f=art.offsetHeight;art.style.height=Math.max(PGART,f-o)+'px';o=over();if(o<=0)return}
- B.classList.add('ceng');if(over()<=0)return;if(art){art.remove();if(over()<=0)return}
+ if(art&&!shopOn()){const f=art.offsetHeight;art.style.height=Math.max(PGART,f-o)+'px';o=over();if(o<=0)return}
+ B.classList.add('ceng');if(over()<=0)return;if(art&&!shopOn()){art.remove();if(over()<=0)return}
  B.classList.add('cpag');el.innerHTML='<button></button><span></span><button></button>';
  const pin=[...document.querySelectorAll('#actions .grp.pin,#scene>.pin')].reduce((s,g)=>s+g.offsetHeight+12,0),top=$('#scene').getBoundingClientRect().top+window.scrollY,room=lim()-top-pin-8,U=pgUnits(room);if(!U.length)return;
  const L=pgSplit(U,over,room),k=pgKey(),c=S.cpg&&S.cpg.k===k?S.cpg:S.cpg={k,i:0};
@@ -46,6 +55,6 @@ function campFit(){const B=document.body,el=barEl('pgr');B.classList.remove('cfi
  const go=d=>{c.i=(c.i+d+L.length)%L.length;draw()},[p,n]=el.querySelectorAll('button'),
  draw=()=>{pgShow(U,...L[c.i]);el.querySelector('span').textContent=`${c.i+1} / ${L.length}`;window.scrollTo(0,0);pgSave()};
  p.innerHTML='‹';n.innerHTML='›';p.setAttribute('aria-label',T_("Vorige Seite"));n.setAttribute('aria-label',T_("Nächste Seite"));p.onclick=()=>go(-1);n.onclick=()=>go(1);draw()}
-function pgSave(){try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&!TABX){u.pg=S.cpg;localStorage.setItem('riss_ui',JSON.stringify(u))}}catch(e){}}
+function pgSave(){try{if(P){if(runPg()&&!TABX){const r=JSON.parse(localStorage.getItem(RUNSAVE)||'null');if(r&&r.S&&r.S.screen===S.screen){r.S.cpg=S.cpg;lsPut(RUNSAVE,()=>JSON.stringify(r))}}return}const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&!TABX){u.pg=S.cpg;localStorage.setItem('riss_ui',JSON.stringify(u))}}catch(e){}}
 /* Neu verteilen, wenn sich die Bildschirmgröße ändert (Drehen, Adressleiste), aber nicht beim Tippen in ein Feld */
 let pgT=0;addEventListener('resize',()=>{clearTimeout(pgT);pgT=setTimeout(()=>{const a=document.activeElement;if(!pgOn()||a&&a.matches('input:not([type=range]),textarea'))return;try{render()}catch(e){}},150)});
