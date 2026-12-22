@@ -146,6 +146,11 @@ CONTENT_JS = r"""
   for (const k in IMG) if (!fs.includes('img/' + k + '.webp')) out.push('IMG-Eintrag ohne Datei: ' + k);
   // Lagerbildschirme
   for (const sc of ['hub','forge','guild','bounty','quests','chronik','settings','ranks','beast']) { P = null; S.screen = sc; try { window.__B = []; render() } catch (e) { err('Lager ' + sc, e) } const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`Lager ${sc}: Text "${m[0]}"`) }
+  // Alle Bereiche und Tätigkeiten im Lager, mit weit fortgeschrittenem Spielstand (Unikate, Trophäen, Ankerkette offen)
+  { const keep = meta; meta = JSON.parse(JSON.stringify(meta)); Object.assign(meta, {tut: true, intro: true, share: false, runs: 40, best: 52, rank: 4, bosses: 20, kills: 90, camp: 3, gold: 9000, essence: 900, endWon: 1, chain: 0, brutK: 1, torvik: 1, tabsV: 1, tabs: {vorb: 1, lager: 1, wissen: 1}, classes: ['krieger'], mats: {m0: 20, m1: 20, m2: 20, m3: 20, m4: 20, kern: 9, wurm: 9, glied: 1}, uniq: ['grinna'], troph: {grinna: 2}, relics: Object.keys(RELIC).slice(0, 2)});
+    P = null; const it = forgeItem('w', 'schwert', 2, 3); it.aid = 'x1'; it.tier = 2; const a2 = forgeItem('a', Object.keys(AT)[0], 1, 1); a2.aid = 'x2'; a2.tier = 1; meta.armory = [it, a2]; meta.take = ['x1'];
+    for (const [a] of CAREA) for (const [u] of campSubs(a)) for (const v of [0, 1]) { try { campGo(a, u); if (v) { S.refSel = u === 'veredeln' ? 'x1' : null; S.armSel = 'x1'; S.armPick = u === 'schmelzen' ? ['x2'] : []; S.relO = 1; S.upInfo = S.clsInfo = true } SCR[S.screen](); campNav(); document.querySelector('#actions').innerHTML = '' } catch (e) { err(`Lager ${a}/${u}`, e) } }
+    S.relO = 0; S.upInfo = S.clsInfo = false; S.refSel = S.armSel = null; S.armMulti = false; S.armPick = []; S.sub = {}; meta = keep; }
   return out;
 }
 """

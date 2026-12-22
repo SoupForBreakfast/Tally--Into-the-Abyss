@@ -40,7 +40,7 @@ KAR_JS = r"""
   const itemVal = it => ((it.atk || 0) * 3 + (it.def || 0) * 3 + (it.hp || 0) * .6 + (it.crit || 0) + (it.ls || 0) * 2) * (1 + it.r * .1);
   window.__camp = (cls) => {
     for (let i = 0; i < 500; i++) {   // Erzählseiten, Ränge und Narben wegklicken
-      S.hubTab = 'abstieg'; draw(); if (S.screen === 'hub') break;
+      S.hubTab = 'abstieg'; S.sub = {}; draw(); if (S.screen === 'hub') break;
       const b = has(/./); if (!b) return 'Lager hängt: ' + S.screen; (S.screen === 'story' && has(/^Heute nicht/) || b).fn();
     }
     if (S.screen !== 'hub') return 'Lager hängt: ' + S.screen;
@@ -54,8 +54,8 @@ KAR_JS = r"""
       for (const [sl, ty] of [['w', CLS[cls].fav[0]], ['a', Object.keys(AT)[0]]]) {
         const own = Math.max(0, ...(meta.armory || []).filter(i => i.slot === sl).map(i => (i.tier != null ? i.tier : Math.floor((i.ilv || 0) / 10)) * 10 + i.r * 4));
         const t = Math.min(4, Math.floor((meta.best || 0) / 10));
-        for (const q of [3, 2, 1]) { if (t * 10 + q * 4 <= own) break; S.screen = 'forge'; S.fSlot = sl; S.fType = ty; draw();
-          const bs = window.__B.filter(b => ['Einfach', 'Mit Wächterkern', 'Meisterarbeit'][q - 1] === b.label), b = bs[bs.length - 1]; if (b && !b.dis) { b.fn(); break } }
+        for (const q of [3, 2, 1]) { if (t * 10 + q * 4 <= own) break; S.screen = 'forge'; S.fSlot = sl; S.fType = ty; S.fMat = t; S.refSel = null; draw();
+          const bs = window.__B.filter(b => ['Einfach', 'Mit Wächterkern', 'Meisterarbeit'][q - 1] === b.label.replace(/\d+ Gold$/, '').trim()), b = bs[bs.length - 1]; if (b && !b.dis) { b.fn(); break } }
       }
       S.fSlot = S.fType = null;
       // Waffenkammer: schwächste Teile einschmelzen, damit Platz bleibt; die zwei stärksten Plätze anlegen
@@ -63,19 +63,20 @@ KAR_JS = r"""
       const best = []; for (const it of A) if (best.length < 2 && !best.some(x => x.slot === it.slot)) best.push(it);
       const w = A.find(i => i.slot === 'w'); if (w && !best.includes(w)) best[1] = w;
       const junk = A.filter(i => !best.includes(i) && !i.soul && !i.uq && !i.memento).slice(1);
+      meta.take = best.map(i => i.aid);
       if (junk.length) { S.screen = 'armory'; S.armMulti = true; S.armPick = junk.map(i => i.aid); click(/^Markierte einschmelzen/); S.armMulti = false; S.armPick = [] }
       meta.take = best.map(i => i.aid);
       if (!spar) for (const it of best) for (let i = 0; i < 3; i++) { S.screen = 'forge'; S.refSel = it.aid; if (!click(it.slot === 'a' ? /^Veredeln: \+\d+ LP/ : /^Veredeln: \+4 % Krit/)) break }
-      S.refSel = null; S.screen = 'forge'; draw(); for (const b of window.__B.slice()) if (!b.dis && (typeof HILDB !== 'undefined') && HILDB.some(h => h.t === b.label)) { const h = HILDB.find(h => h.t === b.label), cn = CAMP[c] && CAMP[c].m && CAMP[c].m[h.m]; if (!cn || (meta.mats[h.m] || 0) - h.n >= cn) b.fn() }
+      S.refSel = null; S.screen = 'hub'; S.hubTab = 'vorb'; S.sub = {vorb: 'vorrat'}; draw(); for (const b of window.__B.slice()) if (!b.dis && (typeof HILDB !== 'undefined') && HILDB.some(h => h.t === b.label)) { const h = HILDB.find(h => h.t === b.label), cn = CAMP[c] && CAMP[c].m && CAMP[c].m[h.m]; if (!cn || (meta.mats[h.m] || 0) - h.n >= cn) b.fn() }
     }
     if (tabOn('vorb')) {
       const W = {str: .35, vit: .8, def: 1, crit: .7, trank: 1.2, seele: 1.5, gier: 1.6, glueck: 1.8, wahl: 2};
       for (let i = 0; i < 60; i++) { const c = UPG.filter(u => ul(u.id) < u.max && u.cost(ul(u.id)) <= meta.essence).sort((a, b) => a.cost(ul(a.id)) * W[a.id] - b.cost(ul(b.id)) * W[b.id])[0]; if (!c) break;
-        S.screen = 'hub'; S.hubTab = 'vorb'; if (!click(new RegExp('^' + c.name + ' \\d'))) break }
-      for (const re of [/^Heiltrank \d/, /^Heiltrank \d/, /^Zunder \d/, /^Zunder \d/, /^Segen des Ordens/, /^Schleifstein/]) { S.screen = 'hub'; S.hubTab = 'vorb'; click(re) }
+        S.screen = 'hub'; S.hubTab = 'vorb'; S.sub = {vorb: 'training'}; if (!click(new RegExp('^' + c.name + ' \\d'))) break }
+      for (const re of [/^Heiltrank \d/, /^Heiltrank \d/, /^Zunder \d/, /^Zunder \d/, /^Segen des Ordens/, /^Schleifstein/]) { S.screen = 'hub'; S.hubTab = 'vorb'; S.sub = {vorb: 'vorrat'}; click(re) }
       if (unl('start') && !meta.sg) meta.sg = 'perk';
     }
-    S.screen = 'hub'; S.hubTab = 'abstieg'; draw();
+    S.screen = 'hub'; S.hubTab = 'abstieg'; S.sub = {abstieg: 'ziele'}; draw();
     const nx = RANG[(meta.rank || 0) + 1]; if (nx && meta.best >= nx.f && nx.f < 50 && has(/^Rangprüfung/)) S.trial = true;   // die letzte Prüfung (Namenloses als Prüfer) erst nach dem ersten Sieg
     return null;
   };

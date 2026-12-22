@@ -1,5 +1,5 @@
-function armFab(){let el=document.getElementById('armfab');if(!el){el=document.createElement('button');el.id='armfab';el.onclick=()=>{S.forgedN=0;S.forged=null;S.screen='armory';render();try{window.scrollTo(0,0)}catch(e){}};document.body.appendChild(el)}if(S.screen!=='forge')S.forgedN=0;const n=S.forgedN||0;el.style.display=n?'':'none';if(n)el.textContent=T_("⚒ Zur Waffenkammer · {0} neu",n)}
-function goldFab(){let el=document.getElementById('goldfab');if(!el){el=document.createElement('div');el.id='goldfab';document.body.appendChild(el)}const on=['hub','forge','guild','bounty','quests'].includes(S.screen)&&(meta.gold||0)>0;el.style.display=on?'':'none';if(on)el.textContent=(meta.gold||0).toLocaleString(EN?'en-US':'de-DE')+T_(" Gold")}
+function armFab(){let el=document.getElementById('armfab');if(!el){el=document.createElement('button');el.id='armfab';el.onclick=()=>{S.forgedN=0;S.forged=null;campGo('vorb','anlegen');render();try{window.scrollTo(0,0)}catch(e){}};document.body.appendChild(el)}if(S.screen!=='forge')S.forgedN=0;const n=S.forgedN||0;el.style.display=n?'':'none';if(n)el.textContent=T_("⚒ Zur Waffenkammer · {0} neu",n)}
+function goldFab(){let el=document.getElementById('goldfab');if(!el){el=document.createElement('div');el.id='goldfab';document.body.appendChild(el)}const on=['hub','forge','guild','bounty','quests'].includes(S.screen)&&!campOn()&&(meta.gold||0)>0;el.style.display=on?'':'none';if(on)el.textContent=(meta.gold||0).toLocaleString(EN?'en-US':'de-DE')+T_(" Gold")}
 document.addEventListener('pointerdown',()=>{try{if(P&&S.screen==='room'&&S.roomKey==='haendler')S.shopSlim=P.floor}catch(e){}},true);
 ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{try{auInit()}catch(e){}},{capture:true,passive:true}));setTimeout(()=>{try{auInit()}catch(e){}},50);
 // Bildausschnitt beim Weitergehen: ohne Animation, im selben Zug wie das Zeichnen, und nur wenn sonst etwas Wichtiges verdeckt wäre.
@@ -11,7 +11,7 @@ app.style.minHeight=`${window.innerHeight+Math.max(0,Math.round(top))}px`;
 if(k!==old&&old!==undefined){const b=S._scrBk;if(b&&b.k===k)go(b.y);else{go(y0);const w=[...document.querySelectorAll(S.screen==='doors'&&document.querySelector('.gmn.go')?'.gmn.go':'#actions .btn')],r=sc.getBoundingClientRect().top;if(r<off-1||w.some(e=>e.getBoundingClientRect().bottom>lim))go(top);if(S.screen==='doors'&&w.length){const d=Math.max(...w.map(e=>e.getBoundingClientRect().bottom))-lim+8;if(d>0&&document.querySelector('.gmn.go'))go(window.scrollY+d)}}}
 S._scrBk=null}
 else{app.style.minHeight='';if(P&&SCRTOP.includes(S.screen)&&S.screen!==S._lastScr&&old!==undefined&&SCRRUN.includes(old.split('|')[0]))S._scrBk={k:old,y:y0}}
-if(S.screen!==S._lastScr){if(SCRTOP.includes(S.screen)&&S._lastScr!==undefined)go(0);S._lastScr=S.screen}S._scrK=k}
+if(S.screen!==S._lastScr){if(SCRTOP.includes(S.screen)&&S._lastScr!==undefined)go(0);S._lastScr=S.screen}if(S.campTop){S.campTop=0;go(0)}S._scrK=k}
 /* Lagerzustand außerhalb eines Laufs: offene Szene samt Seite, laufende Saga, gewählte Prüfung/Sprung/Herausforderung, Endbildschirm. */
 const CAMPK=HC?'riss_camp_hc':'riss_camp_v1';
 function campSave(){if(TABX)return;const s=S.screen;try{if(P&&s!=='end'){if(!['settings','chronik','save','credits'].includes(s))localStorage.removeItem(CAMPK);return}
@@ -20,9 +20,9 @@ localStorage.setItem(CAMPK,JSON.stringify({st:s==='story'?S.story:null,sg:S.saga
 function render(){if(TABX)return;const y0=window.scrollY||0;aggFlush();try{$('#shrb').style.display=(!P&&CAMPSC.includes(S.screen))?'':'none'}catch(e){}try{capItems()}catch(e){}try{wSeen()}catch(e){}setTimeout(()=>{try{goldFab()}catch(e){}try{armFab()}catch(e){}try{if(P&&P.winB&&P.winB.length&&['doors','loot','gate','room'].includes(S.screen)){const w=P.winB;P.winB=[];for(const [t,c] of w)warnB(t,c==='bad'?'bad':'good')}}catch(e){}},0);BAG=BAG0+((meta.camp||0)>=3?1:0);
 checkQuests();playTick();
 if(S.screen!=='settings'){giveArm=false;resetArm=false}
-try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,fs:S.fSlot||null,ft:S.fType||null}))}catch(e){}
+try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,sb:S.sub||null,fs:S.fSlot||null,ft:S.fType||null}))}catch(e){}
 try{rankInit();contractTick()}catch(e){}
-const spY=$('#stats').scrollTop;hbDraw();$('#stats').innerHTML=statsHTML();if(S.hbOpen)$('#stats').scrollTop=spY;$('#actions').innerHTML='';SCR[S.screen]();
+const spY=$('#stats').scrollTop;hbDraw();$('#stats').innerHTML=statsHTML();if(S.hbOpen)$('#stats').scrollTop=spY;$('#actions').innerHTML='';SCR[S.screen]();if(campOn())campNav();if(S._camp!==campOn()){hbDraw();$('#stats').innerHTML=statsHTML()}
 // Erst nach dem Zeichnen speichern: Karte, Wurmgang und Siegel werden dabei ausgewürfelt und sollen beim Neuladen gleich bleiben.
 if(P&&!['hub','end','chronik','settings','save'].includes(S.screen))lsPut(RUNSAVE,()=>JSON.stringify({v:2,P,E,S:{screen:S.screen,queue:S.queue,doors:S.doors,ptitle:S.ptitle,choices:S.choices,item:S.item,lootAuto:S.lootAuto,lootDelta:S.lootDelta,lootOn:S.screen==='loot'&&!!S.item&&P[SK[S.item.slot]]===S.item,story:S.story,acard:S.acard,roomKey:S.roomKey,rdI:S.rdI,rdK:S.rdK,invSel:S.invSel,fireOpen:S.fireOpen,shopTab:S.roomKey==='haendler'&&S.room?S.room.tab:null,shopO:S.shopO,sg:S.sagaOn?S.sagaId:null},logs:logs.slice(0,15)}));
 campSave();
@@ -31,7 +31,7 @@ if(S.flash){const st=$('#stage'),f=S.flash;S.flash=null;if(st){st.classList.remo
 if(S.tabFix){S.tabFix=0;try{const t=document.querySelector('#actions .tabrow'),gp=t&&t.parentElement;if(gp){const y=gp.getBoundingClientRect().top+window.scrollY-(barOn()?barEl('hb').offsetHeight:6);if(window.scrollY>y)window.scrollTo({top:y,behavior:'auto'})}}catch(e){}}
 try{const shop=P&&S.screen==='room'&&S.roomKey==='haendler';document.body.classList.toggle('nolog',!!(shop||!['combat','room','doors','loot','gate','acard','story','end','perks','fire'].includes(S.screen)));if(shop&&S.shopSlim===P.floor){const a=document.querySelector('#scene .art');if(a&&!a.classList.contains('slim')){const h0=a.offsetHeight;a.classList.add('slim');if(S._slimF!==P.floor){S._slimF=P.floor;const d=h0-a.offsetHeight;if(d>0&&window.scrollY>0)window.scrollBy(0,-d)}}}}catch(e){}
 const th=tutHint();if(th)$('#scene').innerHTML=th+$('#scene').innerHTML;
-let ah='';try{ah=artFor()}catch(e){}if(ah){const hit=S.screen==='combat'&&E&&S.lastE===E&&E.hp<S.lastEhp;if(hit)ah=ah.replace('class="art','class="art hitfx ');try{ah=artOv(ah)}catch(e){}if(S.screen==='doors'&&document.querySelector('#scene .gmap'))ah='';$('#scene').innerHTML=ah+$('#scene').innerHTML}
+let ah='';try{ah=artFor()}catch(e){}if(ah){const hit=S.screen==='combat'&&E&&S.lastE===E&&E.hp<S.lastEhp;if(hit)ah=ah.replace('class="art','class="art hitfx ');try{ah=artOv(ah)}catch(e){}if(S.screen==='doors'&&document.querySelector('#scene .gmap'))ah='';if(campOn()&&!(S.screen==='brut'||S.screen==='hub'&&(campCur()==='los'||campCur()==='ausbau')))ah='';$('#scene').innerHTML=ah+$('#scene').innerHTML}
 S.lastE=E;S.lastEhp=E?E.hp:null;try{npathUp();dockUp()}catch(e){}
 {const st=$('#stage');if(st&&st.classList&&st.classList.remove){const hurt=P&&S.lastPhp!=null&&P.hp<S.lastPhp&&S.screen==='combat';st.classList.remove('hurtfx');if(hurt){void st.offsetWidth;st.classList.add('hurtfx')}}S.lastPhp=P?P.hp:null}
 try{audioScene()}catch(e){}
