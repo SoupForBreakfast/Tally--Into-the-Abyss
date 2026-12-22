@@ -3,7 +3,7 @@
 const LANG=(()=>{try{const s=localStorage.getItem('tally_lang');if(s==='de'||s==='en')return s}catch(e){}try{const L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'de'];return /^de/i.test(L[0]||'de')?'de':'en'}catch(e){return 'de'}})();
 const EN=LANG==='en';
 // Wörtliche Rede in den Anführungszeichen der Sprache
-const quo=t=>EN?`“${t}”`:`„${t}“`;
+const quo=t=>EN?`“${nmAll(t)}”`:`„${t}“`;
 try{document.documentElement.lang=LANG}catch(e){}
 function langSet(l){try{localStorage.setItem('tally_lang',l)}catch(e){}}
 // Schreibt die englischen Texte in die deutschen Tabellen. Schlüssel: Pfad mit Punkten, z. B. 'win.1'.
