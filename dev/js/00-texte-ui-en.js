@@ -2819,5 +2819,20 @@ const TX_UI={
 "Du wirfst {0} einen Trank zu.":"You throw {0} a potion.",
 "Kostet deinen Zug · {0} hat {1}/{2} LP":"Costs your turn · {0} has {1}/{2} HP",
 "<h2 style=\"font-weight:normal\">Gemeinsam hinab</h2><p class=\"dim small\">Zwei bis vier Ankerträger, ein Abstieg. Ihr geht als Gruppe über die Karte: Jede Etage stimmt ihr ab, welches Feld ihr gemeinsam betretet. Nur einmal pro Kartenabschnitt, am Scheideweg (⑂), dürft ihr verschiedene Felder wählen und teilt euch für eine Etage auf. Im Kampf wählt jeder seinen Zug, dann läuft die Runde gemeinsam. Greift ihr alle an, trefft ihr härter. Wehrt einer ab, während die anderen angreifen, kontert er. Eure Fähigkeiten helfen auch den anderen, und Tränke könnt ihr euch zuwerfen. In gemeinsamen Kämpfen gibt es mehr Splitter. Der Gegner schlägt pro Runde nach einem von euch. Wer fällt, kann aufgehoben werden. Splitter, Beute und Freischaltungen bleiben bei jedem selbst.</p><p class=\"dim small\">Die Verbindung läuft über einen Server in Frankfurt. Gesendet werden nur Name, Klasse, LP, Etage, Kartenwahl und Kampfzüge, gespeichert wird nichts.</p>{0}{1}{2}{3}{4}":"<h2 style=\"font-weight:normal\">Down Together</h2><p class=\"dim small\">Two to four Anchorbearers, one descent. You move across the map as a group: on every floor you vote on which field to enter together. Only once per map section, at the crossroads (⑂), may you pick different fields and split up for one floor. In combat each of you picks a move, then the round plays out together. If you all attack, you hit harder. If one defends while the others attack, they counter. Your skills help the others too, and you can throw potions to each other. Fights together give more shards. Each round the enemy strikes at one of you. If someone falls, the others can lift them up. Shards, loot and unlocks stay with each player.</p><p class=\"dim small\">The connection runs through a server in Frankfurt. Only name, class, HP, floor, map choice and combat moves are sent, nothing is stored.</p>{0}{1}{2}{3}{4}",
-"Gemeinsam: +{0} ✧":"Together: +{0} ✧"
+"Gemeinsam: +{0} ✧":"Together: +{0} ✧",
+"— Der Weg zurück · Wächter {0} von {1} · Etage {2} —":"— The Way Back · Warden {0} of {1} · Floor {2} —",
+"Torwächter bezwungen. {0} von {1}.":"Gate warden defeated. {0} of {1}.",
+"Du atmest durch und verbindest die Wunden. +{0} LP":"You catch your breath and bind your wounds. +{0} HP",
+"Aus den Resten des Wächters kochst du einen Heiltrank.":"From what the warden left behind you brew a healing potion.",
+"Der Weg zurück: Wähle eine Fähigkeit":"The Way Back: Choose an ability",
+"Der Weg zurück ist geschafft. Alle Wächter liegen hinter dir. +{0} ✧{1}":"The Way Back is done. Every warden lies behind you. +{0} ✧{1}",
+" · 3× Wächterkern, zum ersten Mal":" · 3× warden core, for the first time",
+" · 1× Wächterkern":" · 1× warden core",
+"Herausforderung · Der Weg zurück: Die Torwächter von Etage 10 bis 95, einer nach dem anderen. Dazwischen gibt es nur, was sie hinterlassen.":"Challenge · The Way Back: the gate wardens from floor 10 to 95, one after another. In between there is only what they leave behind.",
+"Der Weg zurück: {0} von {1} Wächtern.":"The Way Back: {0} of {1} wardens.",
+"Der Weg zurück":"The Way Back",
+"{0}Der Weg zurück":"{0}The Way Back",
+"Alle Torwächter von Etage 10 bis 95 nacheinander, ohne Karte. Nach jedem Sieg etwas Heilung, alle drei Siege eine Fähigkeit.<br>{0}{1}":"All gate wardens from floor 10 to 95 in a row, no map. Some healing after each win, an ability every third win.<br>{0}{1}",
+"Dein Bestes: {0} von 18 Wächtern":"Your best: {0} of 18 wardens",
+"Noch nie geschafft":"Never completed"
 };
