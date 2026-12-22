@@ -1669,5 +1669,14 @@ const TX_NM={
 "Manche Hände ziehen öfter als einmal.":"Some hands pull more than once.",
 "Wie ein Schlag":"As One Blow",
 "In einem Abstieg fünfmal gemeinsam zugeschlagen.":"Struck together five times in one descent.",
-"Allein trifft man. Zusammen trifft man härter.":"Alone you hit. Together you hit harder."
+"Allein trifft man. Zusammen trifft man härter.":"Alone you hit. Together you hit harder.",
+"Krume":"Crumb",
+"Docht":"Wick",
+"Tinte":"Ink",
+"Grubenratte":"Pit rat",
+"Streuner":"Stray",
+"Rabe":"Raven",
+"Findet Gold und manchmal einen Wurfgegenstand · lenkt Angriffe ab":"Finds gold and sometimes a throwing item · distracts attacks",
+"Beißt bei jedem Angriff mit · fängt manchmal einen Schlag ab":"Bites along with every attack · sometimes catches a blow",
+"Stürzt sich auf Gegner, der erste Schlag geht oft fehl":"Dives at enemies, the first blow often misses"
 };
