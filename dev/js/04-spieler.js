@@ -161,20 +161,30 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  T(x.daily?T_("Riss des Tages · {0}",dayTxt(x.daily)):sh.esc?T_("Dem Abgrund entkommen"):sh.won?T_("Das Namenlose ist gefallen"):x.retreat?T_("Lebend wieder oben"):T_("Unten geblieben"),640,46,hc);
  T(T_("Etage {0}",x.floor),775,140,'#d9d6cf',1);c.shadowBlur=0;
  T(T_("{0} · Stufe {1} · {2} Gegner",CLS[x.cls].name,x.lvl,x.kills),840,38,'#d9d6cf');
- let y=900;if(x.newBest||sh.ng){T([x.newBest?'Neuer Rekord':'',sh.ng?'Neues Spiel+':''].filter(Boolean).join(' · '),y,30,'#d9b45a');y+=50}
- if(x.daily){T(RMODS[x.mod].n,y+10,34,'#d9d6cf');T(x.floor>50?T_("Ziel: Etage {0}",x.dgoal):dayTally(x),y+68,44,'#d9b45a',1,W-120);y+=120}else if(!x.retreat&&rc&&rc.killer){T(T_("Getötet von"),y+10,28,'#77746d');T(rc.killer,y+68,54,'#d65a5a',1,W-120);y+=120}
- const G=(sh.gear||[]).slice(0,5);if(G.length){y+=20;c.strokeStyle='#2b2b30';c.lineWidth=2;c.beginPath();c.moveTo(240,y);c.lineTo(W-240,y);c.stroke();y+=50;const lh=G.length>4&&y>1050?40:46;G.forEach(i=>{T(i.n,y,lh-12,RAR[i.r||0].c,0,W-160);y+=lh})}
+ let y=900;if(x.newBest||sh.ng){T([x.newBest?T_("Neuer Rekord"):'',sh.ng?T_("Neues Spiel+"):''].filter(Boolean).join(' · '),y,30,'#d9b45a');y+=50}
+ if(x.daily){T(RMODS[x.mod].n,y+10,34,'#d9d6cf');T(x.floor>50?T_("Ziel: Etage {0}",x.dgoal):dayTally(x),y+68,44,'#d9b45a',1,W-120);y+=120}else if(!x.retreat&&rc&&rc.killer){T(T_("Getötet von"),y+10,28,'#77746d');T(nmEN(rc.killer),y+68,54,'#d65a5a',1,W-120);y+=120}
+ const G=(sh.gear||[]).slice(0,5);if(G.length){y+=20;c.strokeStyle='#2b2b30';c.lineWidth=2;c.beginPath();c.moveTo(240,y);c.lineTo(W-240,y);c.stroke();y+=50;const lh=G.length>4&&y>1050?40:46;G.forEach(i=>{T(nmEN(i.n),y,lh-12,RAR[i.r||0].c,0,W-160);y+=lh})}
  c.fillStyle='#0c0c0e';c.fillRect(0,H-120,W,120);c.strokeStyle='#2b2b30';c.beginPath();c.moveTo(0,H-120);c.lineTo(W,H-120);c.stroke();
  T(T_("Schaffst du es tiefer?"),H-66,34,'#d9d6cf');T(GAMEURL.replace('https://','').replace(/\/$/,''),H-26,24,'#77746d');
  cv.toBlob(b=>res(b),'image/png')};
- const k=x.daily?'l'+(AREAS.indexOf(areaOf(x.floor))+1):sh.img;if(k&&IMG[k]){const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src=`img/${k}.webp`}else draw(null)})}
-async function shareGame(){const url=linkTo('v=spiel'),txt=T_("Ein Stein. Ein Abgrund. Wie tief kommst du?");try{if(navigator.share){await navigator.share({title:T_("TALLY – Into the Abyss"),text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}sys(copyText(txt+' '+url)?T_("Link kopiert. Schick ihn an deine Freunde."):url);render()}
-async function shareRun(){const x=S.end;if(!x)return;const txt=shareTxt(x);let blob=null;try{blob=await shareCard(x)}catch(e){}
-const fn=`riss-etage-${x.floor}.png`;
-try{if(blob&&navigator.share){const f=new File([blob],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt,title:T_("TALLY – Into the Abyss")});return}}
- if(navigator.share){await navigator.share({text:txt,title:T_("TALLY – Into the Abyss")});return}}catch(e){if(e&&e.name==='AbortError')return}
-if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
-log(copyText(txt)?T_("Bild gespeichert und Text kopiert. Schick beides an deine Freunde."):T_("Bild gespeichert."),'good')}
+ const go=im=>{try{draw(im)}catch(e){res(null)}};
+ const k=x.daily?'l'+(AREAS.indexOf(areaOf(x.floor))+1):sh.img;if(k&&IMG[k]){const im=new Image();im.onload=()=>go(im);im.onerror=()=>go(null);im.src=`img/${k}.webp`}else go(null)})}
+/* Teilen: Fenster mit Bild und Text öffnet sofort, das Teilen-Menü des Geräts kommt dazu. Geht es nicht auf (itch-Rahmen, Desktop, Fehler), bleibt das Fenster mit Kopieren und Speichern stehen. */
+let SHP=null;
+function shareClose(){const e=$('#shp');if(e)e.remove();if(SHP&&SHP.url)URL.revokeObjectURL(SHP.url);SHP=null}
+function shareSay(t){const e=$('#shp .shm');if(e)e.textContent=t}
+function shareOpen(d){shareClose();const o=SHP=d,e=document.createElement('div');e.id='shp';e.innerHTML=`<div class="shw" role="dialog" aria-label="${T_("Teilen")}">${d.card?`<div class="shi dim small">${T_("Bild wird gemalt …")}</div>`:''}<textarea readonly rows="${d.card?5:3}"></textarea><p class="shm small" role="status"></p><div class="shb">${navigator.share?`<button data-a="go">📤 ${T_("Teilen")}</button>`:''}<button data-a="cp">${T_("Text kopieren")}</button>${d.card?`<button data-a="im" disabled>${T_("Bild speichern")}</button>`:''}<button data-a="x">${T_("Schließen")}</button></div></div>`;
+ e.querySelector('textarea').value=d.txt;e.onclick=ev=>{const a=ev.target===e?'x':ev.target.dataset&&ev.target.dataset.a;if(a==='x')shareClose();else if(a==='cp')shareCopy();else if(a==='im')shareSave();else if(a==='go')shareNative(o)};document.body.appendChild(e);return o}
+async function shareNative(o){const base={title:T_("TALLY – Into the Abyss"),text:o.txt};let d=base;try{if(o.blob){const f=new File([o.blob],o.fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))d={...base,files:[f]}}}catch(e){}
+ try{await navigator.share(d);if(SHP===o)shareClose()}catch(e){if(SHP===o)shareSay(e&&e.name==='AbortError'?T_("Nicht geteilt. Du kannst den Text auch kopieren."):T_("Das Teilen-Menü geht hier nicht auf. Kopiere den Text und schick ihn selbst."))}}
+async function shareCopy(){const o=SHP,ta=$('#shp textarea');if(!o)return;let ok=false;try{await navigator.clipboard.writeText(o.txt);ok=true}catch(e){try{ta.focus();ta.select();ok=document.execCommand('copy')}catch(x){}}
+ if(SHP!==o)return;if(!ok){ta.focus();ta.select()}shareSay(ok?T_("Text kopiert. Schick ihn an deine Freunde."):T_("Markiere den Text und kopiere ihn manuell."))}
+function shareSave(){const o=SHP;if(!o||!o.url)return;const a=document.createElement('a');a.href=o.url;a.download=o.fn;document.body.appendChild(a);a.click();a.remove();shareSay(T_("Kommt kein Bild an, halte es oben gedrückt und speichere es dort."))}
+function shareGame(){const o=shareOpen({txt:T_("Ein Stein. Ein Abgrund. Wie tief kommst du?")+' '+linkTo('v=spiel')});if(navigator.share)shareNative(o)}
+async function shareRun(){const x=S.end;if(!x)return;const o=shareOpen({txt:shareTxt(x),card:1,fn:`tally-${EN?'floor':'etage'}-${x.floor}.png`});
+ let b=null;try{b=await Promise.race([shareCard(x),new Promise(r=>setTimeout(r,3000))])}catch(e){}if(SHP!==o)return;
+ const i=$('#shp .shi');if(b){o.blob=b;o.url=URL.createObjectURL(b);i.innerHTML=`<img alt="" src="${o.url}">`;$('#shp [data-a=im]').disabled=false}else{i.remove();$('#shp [data-a=im]').remove()}
+ if(navigator.share)shareNative(o)}
 function rlBtns(g,sub){btn(g,'💾 Run-Bericht als Datei',rlFile,{sub:'Vollständig, ohne Längengrenze · im Chat als Datei anhängen'});const P_=rlParts(),LC=P_.map(x=>x.split('\n').length),TOT=rlReport().split('\n').length,cut=(meta.lastRun||[]).length>=3000?' · gekürzt auf die letzten 3000 Verlaufszeilen':'';if(P_.length<2)btn(g,'📋 Run-Bericht kopieren',()=>rlCopy(0),{sub:`${TOT} Zeilen${cut}`+(sub?'<br>'+sub:'')});else{let st=1;P_.forEach((_,i)=>{const a=st,b=st+LC[i]-1;st=b+1;btn(g,`📋 Run-Bericht Teil ${i+1}/${P_.length}`,()=>rlCopy(i),{sub:`Zeilen ${a}–${b} von ${TOT}${cut}<br>`+(i?'Danach einfügen':'Zu lang für einmal · nacheinander kopieren und einfügen')})})}}
 function rlCopy(pi){const t=rlParts()[pi||0]||'';if(!t){log(T_("Noch kein Run-Bericht vorhanden."),'dim');return}const ok=()=>log(T_("Run-Bericht kopiert ({0} Zeilen). Füge ihn im Chat ein.",t.split('\n').length),'good');const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:3%;top:8%;width:94%;height:80%;z-index:999;background:#111;color:#ddd;font-size:12px';document.body.appendChild(a);a.focus();a.select();let done=false;try{done=document.execCommand('copy')}catch(e){}if(done){a.remove();ok()}else{a.addEventListener('blur',()=>a.remove());log(T_("Markiere den Text und kopiere ihn manuell."),'sys')}};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 function newRun(cid){S.sagaDone=false;const c=CLS[cid];
