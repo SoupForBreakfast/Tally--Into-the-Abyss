@@ -41,7 +41,8 @@ function artFit(){const a=document.querySelector('#scene>.art.img');document.bod
  a.style.height='';a.style.aspectRatio='';const full=a.offsetHeight,W=window.innerWidth+'x'+window.innerHeight,o=S._artF,bs=[...document.querySelectorAll('#actions .btn')];if(!full||!bs.length)return;
  const over=Math.max(...bs.map(b=>b.getBoundingClientRect().bottom))+10-$('#stage').getBoundingClientRect().top+barEl('hb').offsetHeight+10-window.innerHeight;
  let h=Math.min(full,Math.max(ARTMIN,Math.floor(full-over)));if(o&&o.e===E&&o.w===W)h=Math.min(h,o.h);S._artF={e:E,w:W,h};if(h>=full)return;
- let w=a.querySelector('.artw');if(!w){w=document.createElement('div');w.className='artw';[...a.children].forEach(c=>{if(!c.matches('.edge,.btitle,.stunov'))w.appendChild(c)});a.prepend(w)}
+ artCut(a,full,h)}
+function artCut(a,full,h){let w=a.querySelector('.artw');if(!w){w=document.createElement('div');w.className='artw';[...a.children].forEach(c=>{if(!c.matches('.edge,.btitle,.stunov'))w.appendChild(c)});a.prepend(w)}
  w.style.top=-Math.round(Math.max(0,Math.min(full-h,full*.34-h/2)))+'px';w.style.height=full+'px';a.style.aspectRatio='auto';a.style.height=h+'px'}
 // Vollbild-Geschichten: Das Bild wird so hoch, dass auch die längste Seite samt Knöpfen auf den Bildschirm passt. Alle Seiten einer Geschichte bekommen dieselbe Höhe, damit beim Blättern nichts springt.
 const STLAP=.1875;
@@ -56,3 +57,12 @@ function storyFit(){const B=document.body,st=$('#stage'),set=(h,t)=>{B.style.set
  const F=S._stF;set(F.h,F.t);
  const over=st.scrollHeight-H;if(over>0&&F.h>min){F.h=Math.max(min,F.h-Math.ceil(over/(1-STLAP)));set(F.h,F.t)}
  if(!F.t&&st.scrollHeight>H){F.t=1;set(F.h,1)}}
+// Übrige Räume im Abstieg: erst das Bild kürzen, dann den Verlauf ausblenden (er steht weiter unter ▾). Pro Raum wird das Bild nur kleiner, damit nichts springt.
+const ROOMFIT=['doors','room','loot','gate','perks','acard'],ROOMMIN=80;
+function roomFit(){const B=document.body;B.classList.remove('logweg');if(!barOn()||!ROOMFIT.includes(S.screen)||S.roomKey==='haendler'&&S.screen==='room'||B.classList.contains('mapon'))return;
+ const a=document.querySelector('#scene>.art.img');if(!a||a.classList.contains('slim'))return;a.style.height='';a.style.aspectRatio='';
+ const full=a.offsetHeight,min=Math.min(full,ROOMMIN),st=$('#stage'),lg=$('#log'),k=[S.screen,P.floor,S.screen==='room'?S.roomKey:'',window.innerWidth,window.innerHeight].join();if(!full)return;
+ const pad=parseFloat(getComputedStyle($('#app')).paddingBottom)||0,mb=parseFloat(getComputedStyle(st).marginBottom)||0;
+ const over=()=>Math.ceil((lg.offsetHeight?lg.getBoundingClientRect().bottom:st.getBoundingClientRect().bottom+mb)-st.getBoundingClientRect().top+barEl('hb').offsetHeight+10+pad-window.innerHeight);
+ let o=over();if(o>full-min){B.classList.add('logweg');o=over()}
+ let h=Math.max(min,Math.min(full,full-o));const p=S._roomF;if(p&&p.k===k)h=Math.min(h,p.h);S._roomF={k,h};if(h<full)artCut(a,full,h)}
