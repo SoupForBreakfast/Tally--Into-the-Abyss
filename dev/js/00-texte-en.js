@@ -428,8 +428,8 @@ NLW:{
 PROLOG:{
 "0":"Beneath the town of Aschwald lies an abyss. Nobody knows how deep it goes. Every night its tunnels shift, and yesterday's maps are worthless today. Still, people climb down every morning. Down there lie ore, old weapons and things merchants from all over the land will pay for.",
 "1":"It used to be hardly anyone came back. Thirty years ago an expedition went down, seven people from Aschwald. Only one woman came back, without her arm. She was carrying a black stone.",
-"2":"Today the Stone looms over a camp at the edge of the Abyss, taller than any tower. It is growing. Around it lives the Order. People who had nothing left to lose. The Anchorbearers.",
-"3":"At the rope sits Brenn, the quartermaster, writing down everyone who descends. You arrived in Aschwald last night, with no money and no company. This morning you stand at the edge of the Abyss."
+"2":"Today the Stone looms over a camp at the edge of the Abyss, taller than any tower. It is growing. The Order lives around it: people who had nothing left to lose. The Anchorbearers.",
+"3":"Brenn, the quartermaster, sits by the rope and writes down everyone who descends. You arrived in Aschwald last night, without money or company. This morning you stand at the edge of the Abyss."
 },
 GATET:{
 "0":"The tunnel ends at a grate of rusty bars. Behind it lies a heap of bones. The thing on top is chewing.",
