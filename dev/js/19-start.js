@@ -25,7 +25,7 @@ if(run&&run.P){try{P=run.P;P.bag=P.bag||[];P.perks=(P.perks||[]).filter(PK);for(
  sys(T_("Run fortgesetzt."))}catch(e){runRescue(run,e)}}
 else{let c=null;try{c=JSON.parse(localStorage.getItem(CAMPK)||'null')}catch(e){}
 if(!meta.intro){storyPages('prolog');if(c&&c.st&&c.st.id==='prolog'&&c.st.i<STORIES.prolog.p().length)S.story.i=c.st.i}
-else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.sb&&typeof u.sb==='object')S.sub=u.sb;if(u.s==='armory')S.armMulti=u.t==='schmiede';if(u.pg&&u.pg.k)S.cpg=u.pg;if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}
+else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.sb&&typeof u.sb==='object')S.sub=u.sb;if(u.s==='armory')S.armMulti=u.t==='schmiede';if(u.pg&&u.pg.k)S.cpg=u.pg;if(u.ba!=null)S.bsA=u.ba;if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}
 if(c)try{S.trial=!!c.tr;S.jump=c.ju||false;S.chal=c.ch==='duel'&&!meta.duel?null:c.ch||null;
  if(c.end){S.end=c.end;S.screen='end'}else if(c.st&&STORIES[c.st.id]&&c.st.i<STORIES[c.st.id].p().length){S.screen='story';S.story=c.st}
  else if(c.sg&&SAGA[c.sg]){S.sagaDone=true;S.sagaId=c.sg;S.screen='hub';setTimeout(()=>{if(S.screen==='hub')saga(c.sg)},700)}}catch(e){S.screen='hub'}}}

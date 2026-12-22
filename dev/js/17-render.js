@@ -20,7 +20,7 @@ localStorage.setItem(CAMPK,JSON.stringify({st:s==='story'?S.story:null,sg:S.saga
 function render(){if(TABX)return;const y0=window.scrollY||0;aggFlush();try{$('#shrb').style.display=(!P&&CAMPSC.includes(S.screen))?'':'none'}catch(e){}try{capItems()}catch(e){}try{wSeen()}catch(e){}setTimeout(()=>{try{goldFab()}catch(e){}try{armFab()}catch(e){}try{if(P&&P.winB&&P.winB.length&&['doors','loot','gate','room'].includes(S.screen)){const w=P.winB;P.winB=[];for(const [t,c] of w)warnB(t,c==='bad'?'bad':'good')}}catch(e){}},0);BAG=BAG0+((meta.camp||0)>=3?1:0);
 checkQuests();playTick();
 if(S.screen!=='settings'){giveArm=false;resetArm=false}
-try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,sb:S.sub||null,fs:S.fSlot||null,ft:S.fType||null,pg:S.cpg||null}))}catch(e){}
+try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,sb:S.sub||null,fs:S.fSlot||null,ft:S.fType||null,pg:S.cpg||null,ba:S.bsA??null}))}catch(e){}
 try{rankInit();contractTick()}catch(e){}
 const spY=$('#stats').scrollTop;hbDraw();$('#stats').innerHTML=statsHTML();if(S.hbOpen)$('#stats').scrollTop=spY;$('#actions').innerHTML='';SCR[S.screen]();if(campOn())campNav();if(S._camp!==campOn()){hbDraw();$('#stats').innerHTML=statsHTML()}
 // Erst nach dem Zeichnen speichern: Karte, Wurmgang und Siegel werden dabei ausgewürfelt und sollen beim Neuladen gleich bleiben.
