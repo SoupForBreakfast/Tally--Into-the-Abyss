@@ -9,12 +9,13 @@ if(slot==='w'){const T=WT[type];return{slot:'w',type,r,name:T.n+' '+pick(SUF),at
 const T=AT[type];return{slot:'a',type,r,name:T.n+' '+pick(SUF),def:Math.max(1,Math.round((1+f*BAL.id)*m*T.dm)),hp:Math.round((5+f*BAL.ih)*m*T.hm)+(r===3?ri(8,15):0)}}
 const NOUN={w:{schwert:['Schwert','n'],dolch:['Dolch','m'],axt:['Axt','f'],speer:['Speer','m'],hammer:['Hammer','m'],sense:['Sense','f'],saebel:['Säbel','m'],stab:['Stab','m']},a:{leder:['Rüstung','f'],kette:['Kettenhemd','n'],platte:['Panzer','m'],robe:['Robe','f'],mantel:['Mantel','m']},h:{kappe:['Kappe','f'],helm:['Helm','m'],hoerner:['Helm','m'],kapuze:['Kapuze','f']},g:{_:['Handschuhe','p']},j:{blut:['Amulett','n'],leben:['Amulett','n'],_:['Ring','m']}};
 function nounOf(it){if(it&&it.slot==='g'&&/handschuh$/i.test(it.name||''))return[T_("Handschuh"),'m'];const t=NOUN[it&&it.slot]||{};return t[it&&it.type]||t._||[T_("Teil"),'n']}
-function shortN(it,cas='n'){if(EN)return 'the '+String(nmEN(nounOf(it)[0])).toLowerCase();const [w,g]=nounOf(it),A={n:{m:'der',f:'die',n:'das',p:'die'},a:{m:'den',f:'die',n:'das',p:'die'}};return A[cas][g]+' '+w}
+const nounEN=w=>w==='Panzer'?'plate armor':String(nmEN(w)).toLowerCase(); // „Panzer“ ist auch eine Gegner-Vorsilbe („Armored“)
+function shortN(it,cas='n'){if(EN)return 'the '+nounEN(nounOf(it)[0]);const [w,g]=nounOf(it),A={n:{m:'der',f:'die',n:'das',p:'die'},a:{m:'den',f:'die',n:'das',p:'die'}};return A[cas][g]+' '+w}
 const proN=it=>EN?(nounOf(it)[1]==='p'?'they':'it'):({m:'er',f:'sie',n:'es',p:'sie'})[nounOf(it)[1]];const proA=it=>EN?(nounOf(it)[1]==='p'?'them':'it'):({m:'ihn',f:'sie',n:'es',p:'sie'})[nounOf(it)[1]];const plN=it=>nounOf(it)[1]==='p';const vN=(it,a,b)=>plN(it)?b:a;const defA=it=>it&&it.forged?(EN?'the ':({m:'den ',f:'die ',n:'das ',p:'die '})[nounOf(it)[1]]):'';const indA=it=>EN?(nounOf(it)[1]==='p'?'':/^[AEIOU]/i.test(String(nmEN(it&&it.name||'')))?'an ':'a '):({m:'einen ',f:'eine ',n:'ein ',p:''})[nounOf(it)[1]];
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function curseItem(it,ck){it.curse=ck||pick(Object.keys(CURSES));for(const k of ['atk','def','hp','crit','dodge','ls','gold','skill','bleed','stun'])if(it[k])it[k]=Math.round(it[k]*1.5);it.name+=' (verflucht)';return it}
 function genItem(...a){const it=genItem0(...a);try{if(P&&!P.tut&&!P.noPity&&it){const d=P.drops=P.drops||{n:0,r:[0,0,0,0,0],s:{}};d.n++;d.r[Math.min(4,it.r||0)]++;d.s[it.slot]=(d.s[it.slot]||0)+1}}catch(e){}try{if(P&&!P.tut&&!P.noPity){const act=setAct();if(act){if(it.set===act)P.setPity=0;else P.setPity=Math.min(12,(P.setPity||0)+1)}}}catch(e){}return it}
-const uqOn=k=>{const i=P&&P[SK[k]];return !!i&&((i.r||0)>=4||!!i.soul)};
+const uqOn=k=>{const i=P&&P[SK[k]];return !!(i&&UNIQ[i.uq]&&UNIQ[i.uq].r4)};
 function genItem0(boost=0,minR=0,src=null,not=[]){if(!P.tut&&not.length<3)for(const k of ['w','a'])if(uqOn(k)&&!not.includes(k)&&R()<.7)not=not.concat(k);const f=Math.max(1,P.floor),luck=luckV()+boost*3,x=R()*100;
 let r=0;if(x<.4+luck*.25)r=3;else if(x<3+luck*.8)r=2;else if(x<20+luck*1.8)r=1;r=Math.max(r,minR);
 const m=RAR[r].m*(.9+R()*.2);
@@ -30,7 +31,8 @@ const xStats=it=>Object.keys(XL).filter(k=>it[k]).map(k=>`+${it[k]} ${XL[k]}`).j
 function setTog(ev){try{ev.stopPropagation();ev.preventDefault()}catch(e){}S.setX=!S.setX;render()}
 const setBox=(h,b)=>`<span class="setl"><span class="setT" onclick="setTog(event)">${h} <span class="setA">${S.setX?T_("▾ zuklappen"):T_("▸ Boni")}</span></span>${S.setX?'<br>'+b:''}</span>`;
 const setLine=it=>(it.set&&SETS[it.set]?setBox(T_("<b>Set {0}</b> {1}/5",SETS[it.set].n,setN(it.set)),T_("<span class=\"dim\">Angelegt kommen weitere Teile dieses Sets öfter.</span><br>{0}2: {1}<br>3: {2}<br>4: {3}<br>5: <b>{4}</b>{5}",uqN()&&it.set===setAct0()?T_("<span class=\"dim\">davon {0} durch Einzigartige</span><br>",Math.min(uqN(),setN(it.set))):'',SETS[it.set].d2,SETS[it.set].d3,SETS[it.set].d4,SETS[it.set].d5,setSc()>1.04?T_("<br><span class=\"dim\">Feste Werte wachsen mit der Tiefe: ×{0}</span>",setSc().toFixed(1).replace('.',',')):'')):'');
-const iStats=it=>iStats0(it)+(it&&it.memento?memInfo(it):'');
+const soulL=it=>it&&it.soul&&!/seelengebunden/.test((UNIQ[it.uq]||{}).d||'')?T_("<b class=\"goldt\">Seelengebunden</b> · "):'';
+const iStats=it=>soulL(it)+iStats0(it)+(it&&it.memento?memInfo(it):'');
 const iStats0=it=>brutL(it)+setLine(it)+(it.curse?T_("<span class=\"fx-curse\">Fluch: {0} – {1}</span>",CURSES[it.curse].n,CURSES[it.curse].d):'')+(XT[it.slot]?(it.uq&&UNIQ[it.uq]?`<b>${nmAll(UNIQ[it.uq].d)}</b> · `:'')+xStats(it):(it.uq?`<b>${nmAll(UNIQ[it.uq].d)}</b> · `:'')+(it.slot==='w'?T_("+{0} Angriff · {1}{2}",it.atk,wt(it).d,P&&CLS[P.cls]?((CLS[P.cls].fav||[]).includes(it.type)?T_(" · <span class=\"good\">Lieblingswaffe: +10 % Angriff</span>"):T_(" · <span class=\"dim\">Keine Lieblingswaffe ({0})</span>",CLS[P.cls].fav.map(t=>nmEN(WT[t].n)).join(', '))):'')+(it.crit?T_(" · Bonus: +{0} % Krit",it.crit):'')+(it.ls?T_(" · Bonus: {0} % Lebensraub",it.ls):'')+(it.stun?T_(" · Bonus: {0} % Betäubung",it.stun):''):T_("+{0} Verteidigung · +{1} LP · {2}",it.def,it.hp,at_(it).d)));
 const iValue=it=>Math.round((8+P.floor*2)*(it.r+1));
 const BAG0=6;let BAG=6;
@@ -68,7 +70,21 @@ const slotN=it=>SN[it.slot]||T_("Ausrüstung");
 const rarN=it=>EN?nmEN(RAR[it.r].n):RAR[it.r].n+(it.slot==='h'||it.slot==='j'?'er':'e');
 
 /* ---------- Gegner ---------- */
-function soulFix(){if(localStorage.getItem(RUNSAVE))return;for(const id of (meta.soulOwn||[])){if(!UNIQ[id]||(meta.armory||[]).some(i=>i.uq===id))continue;const it=makeUnique(id,25);it.r=4;it.soul=1;it.src='Torvik';it.aid='s'+Date.now().toString(36)+ri(0,999);if(id==='vurmzahn'&&!meta.vzFix){meta.vzFix=1;it.ref=3;it.crit=(it.crit||0)+12;it.name+=' +3'}meta.armory.push(it);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",it.name,vN(it,'lag','lagen'),proA(it)))}}
+// Teile, die es nur einmal gibt, sind seelengebunden
+const oneOff=it=>!!it&&(it.uq==='harrek'||it.uq==='mott'||/^Vargas Klinge/.test(it.name||''));
+const oneSoul=L=>{for(const it of L||[])if(oneOff(it)&&!it.soul){it.soul=1;delete it.lock}};
+const soulAdd=id=>{meta.soulOwn=[...new Set([...(meta.soulOwn||[]),id])]};
+function vargaSword(){const it=forgeItem('w','schwert',4,3);it.name='Vargas Klinge';it.tier=4;it.soul=1;it.src='Varga';return it}
+// Höchstens zwei Teile pro Abstieg, nur das Brut-Set darf zu dritt mit
+const takeOk=L=>L.length<=2||L.length===3&&L.every(brutP);
+const takeMax=()=>new Set((meta.armory||[]).filter(brutP).map(i=>i.slot)).size>=3?3:2;
+const armMax=()=>6+((meta.wk||{}).erlo?2:0);
+// Tod: Hild ersetzt die Hälfte von dem, was in verlorenen Teilen an Veredelung steckt
+function refBack(L){let g=0;const m={};for(const it of L)if(it&&!it.soul&&it.armT)for(let n=0;n<(it.ref||0);n++){const c=refCost(it,n);g+=c.g/2;m[c.k]=(m[c.k]||0)+c.q/2}g=Math.round(g);if(!g)return null;
+meta.gold=(meta.gold||0)+g;meta.mats=meta.mats||{};for(const k in m)meta.mats[k]=(meta.mats[k]||0)+m[k];return[T_("{0} Gold",g),...Object.keys(m).map(k=>m[k]+'× '+nmEN(MATS[k].n))].join(', ')}
+function soulFix(){if(localStorage.getItem(RUNSAVE))return;oneSoul(meta.armory);if((meta.kamW||[]).includes(1)&&!(meta.soulOwn||[]).includes('harrek'))soulAdd('harrek');
+if((meta.rank||0)>=5&&!(meta.armory||[]).some(i=>/^Vargas Klinge/.test(i.name||''))){const v=vargaSword();soulBack(v);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",v.name,vN(v,'lag','lagen'),proA(v)))}
+for(const id of (meta.soulOwn||[])){if(!UNIQ[id]||(meta.armory||[]).some(i=>i.uq===id))continue;const it=makeUnique(id,25);it.r=oneOff(it)?3:4;it.soul=1;if(id==='harrek'&&WT[meta.harT]&&meta.harT!=='hammer'){it.atk=Math.round(it.atk/WT.hammer.m*WT[meta.harT].m);it.type=meta.harT}it.src='Torvik';it.aid='s'+Date.now().toString(36)+ri(0,999);if(id==='vurmzahn'&&!meta.vzFix){meta.vzFix=1;it.ref=3;it.crit=(it.crit||0)+12;it.name+=' +3'}meta.armory.push(it);saveMeta();sys(T_("{0} {1} verschollen im Schacht. Torvik hat {2} gefunden und in die Waffenkammer gelegt.",it.name,vN(it,'lag','lagen'),proA(it)))}}
 const armN=()=>(meta.armory||[]).filter(i=>!i.soul).length;
 function soulBack(it){meta.armory=meta.armory||[];if(!it.aid)it.aid='s'+Date.now().toString(36)+ri(0,999);if(!meta.armory.some(a=>a.aid===it.aid))meta.armory.push(it)}
 const VURMI='Der Boden unter dem Tor gibt nach. Wo der Wächter stehen sollte, bricht etwas Langes, Bleiches aus dem Fels, mit einem Maul voller Zahnringe. Derselbe Schrei wie damals in Brakks Grube, nur nah.';

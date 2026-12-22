@@ -211,7 +211,14 @@ const favAtk=()=>P&&P.weapon&&(CLS[P.cls].fav||[]).includes(P.weapon.type)?Math.
 const goldAtk=()=>pCount('gold')?Math.min(12,Math.floor(P.gold/(8*(P.floor+5)))):0;
 const atkPct=()=>{const r=(P.bonus.atkP||0)+goldAtk()+mp('atkP')+ul('str')*2+Math.floor(ul('str')/5)*3+(hasS('spiegel')?8:0)+(brutSet()?15:0);return r>60?Math.round(60+(r-60)/2):r};
 const drP=()=>Math.min(60,drRaw());
-const ilvOf=it=>it?(it.ilv!=null?it.ilv:it.tier!=null&&it.forged?it.tier*10+8:null):null;
+const ilvOf=it=>it?(it.ilv!=null?it.ilv:it.tier!=null&&it.forged?it.tier*10+8:uqIlv(it)):null;
+// Unikate aus älteren Spielständen kennen ihre Fundtiefe nicht: aus den Werten zurückrechnen. Mitwachsende (r4) brauchen keine.
+function uqIlv(it){const U=UNIQ[it.uq];if(!U||U.r4)return null;const m=2.7*(1+.15*((meta.uqLvl||{})[it.uq]||0)),v=k=>((it[k]||0)/Math.pow(1.15,it.gl||0)-((it.rb||{})[k]||0))/m;
+return Math.max(1,Math.round(it.slot==='w'?(v('atk')/wt(it).m-2)/BAL.ia:it.slot==='a'?(v('def')/at_(it).dm-1)/BAL.id:v('hp')/.6-3))}
+// Material eines Teils: geschmiedet nach Stufe, gefunden nach Fundtiefe
+const matT=it=>it.tier!=null?it.tier:Math.max(0,Math.min(4,Math.floor(((ilvOf(it)||1)-1)/10)));
+// Preis der nächsten Veredelung (n = schon vorhandene)
+const refCost=(it,n)=>({g:Math.round(240*(matT(it)+1)*(n+1)*(1+it.r*.5)),k:'m'+matT(it),q:4*(n+1),kern:n>=2?1:0});
 const gsc=it=>{try{if(!P||!it||!it.armT||P.tut)return 1;const L=ilvOf(it);if(L==null)return 1;const cap=Math.max(1,P.floor);if(L<=cap)return 1;return Math.max(.15,(2+cap*.55)/(2+L*.55))}catch(e){return 1}};
 const gv=(it,k)=>it&&it[k]?Math.round(it[k]*(k==='atk'||k==='def'||k==='hp'?gsc(it):1)):0;
 const atk=()=>{let v=(1-.05*(P.fat||0))*(P.baseAtk+P.bonus.atk+gv(P.weapon,'atk')+P.rageStacks+gs('atk')+favAtk())*(1+atkPct()/100);v=Math.round(v);if(!P.weapon&&!P.tut)v=Math.round(v*.6);return hasS('schatten')?Math.round(v*.9):v};

@@ -3,7 +3,7 @@
 const PGMENU=['settings','save','credits','vows','guild'],PGART=64;
 // Händler und Rucksack im Abstieg: Reiter und Zurück/Weiter unten wie im Lager
 function shopOn(){return!!P&&S.screen==='room'&&S.roomKey==='haendler'}
-function runPg(){return!!P&&(shopOn()||S.screen==='inv')}
+function runPg(){return!!P&&(shopOn()||S.screen==='inv'||S.screen==='climbpick')}
 function runTabs(L,cur,go){const g=group('','subn');for(const [k,l,x] of L)btn(g,l,()=>go(k),{cls:'pl'+(k===cur?' on':'')+(x==='sg1'?' hl':''),delay:40})}
 function pgOn(){return campOn()||runPg()||PGMENU.includes(S.screen)}
 function pgKey(){return[S.screen,runPg()?[P.floor,shopOn()?S.room&&S.room.tab:S.invT].join('.'):'',campOn()?campCur():'',S.screen==='chronik'?[S.chrC,S.chrI,S.sketch?1:0].join('.'):S.screen==='beast'?S.bsA:''].join('|')}
