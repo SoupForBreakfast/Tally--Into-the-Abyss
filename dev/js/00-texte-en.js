@@ -45,7 +45,7 @@ LORE:{
 "haendler.t":"The Merchants",
 "haendler.x":"There are merchants down there, and nobody in the Order knows exactly why. Varga says they're Anchorbearers who decided at some point not to come up anymore. They buy the dead's belongings and sell them to the living. When the Abyss shifts at night, their carts still always stand at some tunnel, as if it leaves them alone. They take gold because the Order lowers food and lamp oil to them on the rope.",
 "seile.t":"The Ropes",
-"seile.x":"The Order has secured shafts and strung ropes down to the twentieth floor. Further down, nobody has stayed alive long enough to fix one. Whoever goes deeper only comes back by the old mine cage or by the Stone.",
+"seile.x":"The Order has secured shafts and strung ropes down to the twentieth floor. Further down, nobody has stayed alive long enough to fix one. Go deeper, and the only ways back are the old mine cage or the Stone.",
 "pruefer.t":"Edrik Dorn, the Examiner",
 "pruefer.x":"He led the first expedition. After Varga, he was the first to give his blood to the Stone, and the first the Abyss took back on the way up. The Stone never fully let go of him. For thirty years Edrik has woken every night at his monument, gray and cold, and gets no farther than the edge of the square. He led six people down. One came back. That's why he tests everyone who descends after him.",
 "brenn2.t":"The Eighth",
@@ -83,7 +83,7 @@ LORE:{
 "a8.t":"Chapter 9: The Anchor Chamber",
 "a8.x":"Here lies the First Anchor, from which the Nameless broke off, and from the Nameless, the Stone in the camp. What the Abyss took from you all lies here. Varga's arm too.",
 "a9.t":"Chapter 10: The Origin",
-"a9.x":"At the very bottom, something counts that never comes to an end. Whoever defeats it finds the way all the way out.",
+"a9.x":"At the very bottom, something counts that never comes to an end. Defeat it, and you find the way all the way out.",
 "siegel.t":"The Seal at the Bottom",
 "siegel.x":"Beneath the Nameless lies a seal bearing the mark of the Anchorbearers. The Stone's binding doesn't reach that deep: whoever dies below it doesn't come back. Only an anchor chain, forged from the wardens' memories and held by the watchtower, carries you down.",
 "kette.t":"The Anchor Chain",
@@ -91,7 +91,7 @@ LORE:{
 "epilog.t":"The Circle",
 "epilog.x":"Brenn's ledger now has a third mark next to stroke and hook: a circle. Next to it: Free. Since someone came out of the Abyss, the scar no longer pulls. The fine crack in the Stone has grown wider. It still hums, but quieter.",
 "ausgang.t":"The Way Out",
-"ausgang.x":"Beneath the bottom there is no floor, only a chasm. Whoever defeats the Uncounted finds a way out there, all the way out. The Stone lets go. Maybe not forever, but long enough to smell rain again.",
+"ausgang.x":"Beneath the bottom there is no floor, only a chasm. Defeat the Uncounted, and there's a way out, all the way out. The Stone lets go. Maybe not forever, but long enough to smell rain again.",
 "ende.t":"The Nameless",
 "ende.x":"The Anchor Stone is a piece of the Nameless. Whoever is bound to it belongs to it in the end, and the wardens down there are Anchorbearers who at some point had more of themselves below than above. You have shattered the Nameless. Whether the Stone still holds you, time will tell."
 },
@@ -107,7 +107,7 @@ GLORE:{
 "15.pre.1":"Morvane was the healer of the first expedition. When the Stone pulled her back down, she woke up here, among strangers.\nShe began tending the dead because nobody else did. Now she lets no one through.",
 "15.win.0":"Morvane kneels before a grave.\n“You're not one of those who take,” she whispers. “I should have seen that sooner.”",
 "15.win.1":"She presses one of the sewn flowers into your hand.\n“Lay it at the Stone. For everyone I couldn't bring up. And tell Varga I don't hold it against her that she made it up.”\n+Morvane's Cloth Flower · shards and gold",
-"20.pre.0":"The banners in the throne room bear the same crest as Ser Aldric's shield.\nWhoever stays in the crypt long enough becomes his subject.",
+"20.pre.0":"The banners in the throne room bear the same crest as Ser Aldric's shield.\nStay in the crypt long enough, and you become his subject.",
 "20.win.0":"The crown rolls to your feet. The bones crumble to dust, as if only his will had held them together. The bones of his right hand are black, exactly where your scar sits.\nBefore nothing is left, he whispers: “My name … lies deeper. It took it.”",
 "20.win.1":"Under the throne lies a map, gold on leather. A land with rivers and cities. In the middle, a black dot glowing violet.\n+Signet Ring of the Bone King · shards and gold",
 "25.pre.0":"Ash, ankle-deep and warm. Sometimes it moves, as if something breathes beneath it.",
@@ -149,11 +149,11 @@ GLORE:{
 "75.win.0":"The star cracks open like an eggshell. The lights it drank rise out and hang themselves back in the shaft. A small one stays with you and slowly seeps into your scar.",
 "75.win.1":"A piece of its shell remains, smooth as glass and cold as the night.\n+Star Shell · shards and gold",
 "80.pre.0":"At the very bottom of the shaft burns a lantern. A real one, with oil and wick, the first honest light in many floors.",
-"80.pre.1":"Aldo never stopped. He kept running, downward, until the Pale One gave up. Then he arrived here, where all light falls, and never set the lantern down again. Whoever comes too close, he takes their light, so his won't go out.",
+"80.pre.1":"Aldo never stopped. He kept running, downward, until the Pale One gave up. Then he arrived here, where all light falls, and never set the lantern down again. If you come too close, he takes your light, so his won't go out.",
 "80.win.0":"The lantern falls and rolls across the stone, but it doesn't go out. Aldo watches it. “Did they make it up?” he asks.\n“One,” you say. He nods. “Take it with you. You need it down there more than I do.”",
 "80.win.1":"The lantern hangs from a long staff of ash wood that he carried all those years.\n+Aldo's Lantern Staff · shards and gold",
 "85.pre.0":"The tunnel ends on a single, huge stone, black as the one in the camp and big as a mountain. A fracture gapes in its flank.",
-"85.pre.1":"Whoever stands here stands on what holds all Anchorbearers together. Your scar hums. The rock hums along, in the same tone. Then it opens like an eye and looks at you.",
+"85.pre.1":"Here you stand on what holds all Anchorbearers together. Your scar hums. The rock hums along, in the same tone. Then it opens like an eye and looks at you.",
 "85.win.0":"The First Anchor closes its eye. It doesn't seem defeated, more tired, like someone who has kept watch long enough.\nIn the fracture on its flank something throbs, slow as a heart.",
 "85.win.1":"You take it out. It is warm and heavy, and it keeps throbbing in your hand.\n+Heart of the First Anchor · shards and gold",
 "90.pre.0":"Among the names in the stone is one you know: Varga. Beneath it something lies in the black rock, sealed in as if in ice: a left arm, the hand still around a sword hilt.",
@@ -190,7 +190,7 @@ QSTORY:{
 "narbe.2":"“On the twelfth floor, on the way back, the tunnel above me collapsed. My arm was mush. I dragged myself into a hall that hadn't been there the evening before. A black stone lay there, no bigger than a loaf of bread. I lay down next to it, and then I bled out.”",
 "narbe.3":"“The next morning I woke up. Next to the Stone. The wound was closed, the arm gone. And on my palm was this.” She holds out her hand. The scar on it is so black it almost shines.",
 "narbe.4":"“The others didn't think long. We had no food left and no safe way up. So everyone cut their hand open and pressed it to the Stone. Better bound to a stone than dead.”",
-"narbe.5":"“Whoever died after that woke up at the Stone again, and the Stone was down there. So we had to take it with us. I carried it, tied in a cloth against my chest. You fight badly with one arm, but you can carry. The way back took three weeks. Only I made it up. The others got pulled back down along the way, one after another.” She looks over at the Stone. “And it's been growing ever since. You notice it too, don't you?”",
+"narbe.5":"“Anyone who died after that woke up at the Stone again, and the Stone was down there. So we had to take it with us. I carried it, tied in a cloth against my chest. You fight badly with one arm, but you can carry. The way back took three weeks. Only I made it up. The others got pulled back down along the way, one after another.” She looks over at the Stone. “And it's been growing ever since. You notice it too, don't you?”",
 "narbe.6":"“The scar grows with every death. At some point it takes something from you and gives you something else for it. It took my sleep.” She laughs briefly. “Choose well.”",
 "vq0.0":"Varga sits down with you by the fire. She turns a stick in the embers for a while before she says anything.\n“I have to ask you something.”",
 "vq0.1":"“On the first expedition there were seven of us. Kaelen was the youngest. Every evening he wrote in a little leather book, even when we barely had any light left.”",
@@ -250,7 +250,7 @@ BOUNTIES:{
 "0.story":"A rat the size of a calf. It got three newcomers before they even had their torches lit. Bites twice before you blink once.",
 "0.after":"In its nest lay three Order badges. Varga nailed them up next to the Stone.",
 "1.t":"The One Who Won't Get Smaller",
-"1.story":"A mound of slime filling half the cave. Her wounds close almost instantly. Whoever wants to finish her has to strike faster than she heals.",
+"1.story":"A mound of slime filling half the cave. Her wounds close almost instantly. To finish her, you have to strike faster than she heals.",
 "1.after":"Inside her floated a sword that still gleamed like new.",
 "2.t":"The Guard No One Relieved",
 "2.story":"A skeleton in full armor, still walking his rounds. His armor swallows almost every blow. And once he starts bleeding, he gets really angry.",
@@ -277,7 +277,7 @@ BOUNTIES:{
 "9.story":"A thing with too many legs, a dozen cocoons on its back. Something still moves in some of them. He carries them like a shield, and he likes carrying them.",
 "9.after":"In one of the cocoons was a woman of the Order, barely conscious. She went up without looking back.",
 "10.t":"Pay What You Forget",
-"10.story":"A faceless courtier who stands on every street of the Forgotten Realm. He collects toll for a king nobody remembers. Whoever doesn't pay pays anyway.",
+"10.story":"A faceless courtier who stands on every street of the Forgotten Realm. He collects toll for a king nobody remembers. Those who don't pay pay anyway.",
 "10.after":"His scales lie in the dust. In one pan a name still sticks that belongs to no one anymore.",
 "11.t":"She Loves Your Light",
 "11.story":"Big as the hall in the camp, wings full of eyes. She follows every light in the Star Shaft, and once she reaches it, it's out.",
@@ -311,17 +311,17 @@ QUESTS:{
 "26.t":"Ride the mine cage up"
 },
 INTRO:{
-"0":"Varga sits by the fire, close to the edge. Her left sleeve is empty. “That there is the Abyss. How deep it goes, nobody knows. Whoever doesn't watch their feet stays down there.”",
-"1":"“Down there lies stuff merchants pay good money for. That's why riffraff comes from everywhere. Hardly anyone used to come back.”",
+"0":"Varga sits by the fire, close to the edge. Her left sleeve is empty. “That's the Abyss. How deep it goes, nobody knows. Don't watch your feet, and you stay down there.”",
+"1":"“There's stuff down there merchants pay good money for. That's why riffraff come from all over. Hardly anyone used to come back.”",
 "2":"“Then the first expedition brought that stone up. Back then it was no bigger than a loaf of bread.” She nods at the black rock behind you, taller than any tower in the camp. “Whoever gives it their blood is bound to it. Die down there, and you wake up again up here.”",
-"3":"“Those at the rope call themselves Anchorbearers. You're new in town. I'll make sure you don't die on your first day.”",
+"3":"“The ones at the rope call themselves Anchorbearers. You're new in town. I'll make sure you don't die on your first day.”",
 "4":"She takes your hand, slits it with her knife and presses it to the Stone. It is ice cold. Something tugs at your chest, as if someone had tied a knot around your heart. “I'm Varga. Now you're one of us. Come on, I'll show you how we do things down there.”"
 },
 TUT_END:{
 "0":"Varga waits up at the edge of the Abyss and holds out her hand. “There you go. Told you.”",
 "1":"“One thing you need to know: down there you will die, more than once. Then you wake up here at the Stone, and Brenn puts a stroke in his ledger. Everything you carried is gone. Gold, weapons, all of it.”",
 "2":"“What stays are the shards. They cling to you, not to your pack. Bring them to the camp, and I'll make you tougher.”\nShe presses a small pouch into your hand. “To get you started.”\n+20 soul shards",
-"3":"“And one more thing. After every warden there's a shaft leading up. Whoever climbs it arrives alive, gets a hook from Brenn and more shards. Whoever keeps going … well. That's your call.”"
+"3":"“And one more thing. After every warden there's a shaft leading up. Climb it and you make it up alive, with a hook from Brenn and more shards. Keep going … well. Your call.”"
 },
 FUNDE:{
 "0.1":"A Chain Link","0.2":"Fist-sized, blackened and still warm, though no fire burns anywhere here. In the metal, a mark: a hammer with a crack.",
@@ -354,7 +354,7 @@ EPILOG:{
 "3":"Varga listens without interrupting. Then she raises her scarred hand into the light. “It doesn't pull anymore,” she says. “Not since last night. Not for any of us.”",
 "4":"From what you brought back, Hild forges a hook and hangs it on the rope, at the very top. Nell says she has never seen so many people sleeping. Torvik carves a stroke into an old worm tooth and smiles.",
 "5":"The Stone is still there. It hums more quietly, and the fine crack in it has grown wider.\nThe next morning a young Anchorbearer sits in front of it, staring in. “Does it go on down there?” he asks.",
-"6":"“Always,” says Varga. “But now we know you can get back out.”\n+The End. The Abyss stays open. Whoever wants to can descend again."
+"6":"“Always,” says Varga. “But now we know you can get back out.”\n+The End. The Abyss stays open. Anyone who wants to can descend again."
 },
 ENDING:{
 "0":"The Nameless falls apart without a sound.\nThen the scar on your hand starts to burn, worse than ever before.",
@@ -364,7 +364,7 @@ ENDING:{
 "4":"How much further down it goes, nobody knows. Not even Varga.\nOnly whoever finds the Origin gets all the way out."
 },
 HUBW:{
-"0":"A fine crack runs through the Stone, glowing faintly. Whoever walks past lays a hand on it for a moment.",
+"0":"A fine crack runs through the Stone, glowing faintly. Everyone who passes rests a hand on it for a moment.",
 "1":"From Hild's forge comes the sound of chain links late into the night.",
 "2":"Sounds are coming up from below that weren't there before. The new ones sleep badly.",
 "3":"Brenn has started a second ledger. For what lies beneath the seal, he says."
@@ -426,8 +426,8 @@ NLW:{
 "0":"“You step too hard.”","1":"“Not yet. But soon.”","2":"“I already know your name.”","3":"“Don't turn around.”","4":"“You smell of stone.”","5":"“They all started out like you.”"
 },
 PROLOG:{
-"0":"Beneath the town of Aschwald lies an abyss. Nobody knows how deep it goes. Every night its tunnels shift, and yesterday's maps are worthless today. Still, people climb down every morning. Down there lie ore, old weapons and things merchants from all over the land will pay for.",
-"1":"In the old days, hardly anyone came back. Thirty years ago an expedition went down, seven people from Aschwald. Only one woman came back, without her arm. She was carrying a black stone.",
+"0":"Beneath the town of Aschwald lies an abyss. Nobody knows how deep it goes. Every night its tunnels shift, and yesterday's maps are worthless today. Still, people climb down every morning. Down there are ore, old weapons and things merchants from all over the land will pay for.",
+"1":"In the old days, hardly anyone came back. Thirty years ago an expedition went down, seven people from Aschwald. Only one woman came back, missing an arm. She was carrying a black stone.",
 "2":"Today the Stone looms over a camp at the edge of the Abyss, taller than any tower. It is growing. The Order lives around it: people who had nothing left to lose. The Anchorbearers.",
 "3":"Brenn, the quartermaster, sits by the rope and writes down everyone who descends. You arrived in Aschwald last night, without money or company. This morning you stand at the edge of the Abyss."
 },
@@ -441,7 +441,7 @@ GATET:{
 BOSST:{
 "0":"Drums. The tunnel is hung with goblin bones, and up ahead someone is barking orders. Krag is expecting you.",
 "1":"A hall full of coffins, all open. At the very back someone sits on a throne of bones and raises his head.",
-"2":"The floor glows. Before you opens a maw full of fire, and something very large stirs inside.",
+"2":"The floor glows. A maw full of fire opens before you, and something very large stirs inside.",
 "3":"A frozen lake. Beneath the ice a shadow glides past, as long as ten men.",
 "4":"The bottom. Not a drop, not a breath of wind. Only something that has been waiting for you for a long time."
 },
@@ -454,7 +454,7 @@ BOSSM:{
 QPOOL:{
 "0.q":"On which floor does Goblin Chief Krag wait?","0.a.0":"Floor 10","0.a.1":"Floor 5","0.a.2":"Floor 15","0.a.3":"Floor 20",
 "1.q":"Who guards floor 15?","1.a.0":"Morvane, the Grave Keeper","1.a.1":"The Bone King","1.a.2":"Brakk, the Pit Ogre","1.a.3":"The Ash Brood",
-"2.q":"How much of your shards do you lose when you die down there?",
+"2.q":"How many of your shards do you lose when you die down there?",
 "3.q":"How much does the Abyss keep when you put gold into a black anchor shard?","3.a.0":"A tenth","3.a.1":"A quarter","3.a.2":"Half","3.a.3":"Nothing",
 "4.q":"Which of these creatures does NOT live in the Dripping Caves?","4.a.0":"Ghoul","4.a.1":"Kobold","4.a.2":"Slime","4.a.3":"Giant Rat",
 "5.q":"What is Brakk's special danger called?","5.a.0":"Cave-in","5.a.1":"Plunderer","5.a.2":"Prayer","5.a.3":"Throne",
