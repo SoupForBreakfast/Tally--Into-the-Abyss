@@ -77,14 +77,12 @@ Beim ersten Start fragt das Spiel, ob nach jedem Abstieg ein Laufbericht geteilt
 - Speicherort: eine Supabase-Datenbank in Frankfurt (EU). Das Spiel darf dort nur Berichte einliefern, nicht lesen.
 - Die Datenbank-Tabelle speichert keine IP-Adressen. Wie bei jedem Webserver kann der Anbieter beim Empfang aber technisch bedingt die IP-Adresse in seinen Server-Protokollen erfassen, die er nach einer gewissen Zeit wieder löscht. Diese Protokolle werden nicht mit den Laufberichten verknüpft.
 
-## Datenschutz: Gemeinsamer Stein und Kreidebotschaften
+## Datenschutz: Gemeinsamer Stein
 
-Nach dem ersten Tod fragt das Spiel getrennt von den Laufberichten, ob man mitzählen möchte. Ohne Zustimmung gibt es keinen Kontakt zur Datenbank, der Stein zählt dann nur die eigenen Tode.
+Nach dem ersten Tod fragt das Spiel getrennt von den Laufberichten, ob man mitzählen möchte. Ohne Zustimmung gibt es dafür keinen Kontakt zur Datenbank, der Stein zählt dann nur die eigenen Tode.
 
-- Gespeichert wird: ein Zähler für alle Tode zusammen, je Tod eine Zufallsnummer (8 Tage, gegen Doppelzählung) und je Botschaft die Etage und drei Zahlen für die festen Satzteile (90 Tage). Freier Text ist nicht möglich.
-- Eine eigene zufällige Kennung, nicht die Spieler-Nummer der Laufberichte, steht nur als SHA-256-Prüfwert an den Botschaften. So lassen sie sich beim Abschalten löschen.
+- Gespeichert wird: ein Zähler für alle Tode zusammen und je Tod eine Zufallsnummer mit Zeitpunkt (höchstens 8 Tage, gegen Doppelzählung). Keine Spieler-Kennung, keine Etage, keine Todesursache.
 - Gegen Fluten wird die IP-Adresse mit einem täglich wechselnden Zufallswert zu einem Prüfwert verrechnet und nach höchstens 48 Stunden gelöscht. Die IP-Adresse selbst speichert die Datenbank nicht. Für die Server-Protokolle des Anbieters gilt dasselbe wie bei den Laufberichten.
-- Andere Spieler sehen nur Satz und Gesamtzahl, nie Kennung, Zeitpunkt oder Verfasser.
 - Aufbau der Datenbank: `tools/sql/gemein.sql`.
 
 ## Datenschutz: Koop („Gemeinsam hinab“)
