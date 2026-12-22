@@ -159,7 +159,7 @@ CAMPSC.push('koop');
 const _kStart=startRun;startRun=function(id){const r=_kStart(id);try{if(K.on&&K.st==='ok'&&koopConn()&&P&&!P.tut&&!P.duel&&!HC){P.koop=K.code;K.node=null;K.down=false;K.gate=0;K.myGate=0;K.pGate=0;K.maps={};K.pp=null;if(P.rl)P.rl.push(T_("Koop: ja"));koopStatus(true)}}catch(e){}return r};
 const _kEnd=endRun;endRun=function(retreat){try{if(K.on){K.down=false;K.node=null;setTimeout(()=>koopStatus(true),50)}}catch(e){}return _kEnd(retreat)};
 /* Anzeige: Partnerleiste, Marker auf der Karte, Aufheben-Knöpfe */
-const _kRender=render;render=function(){_kRender();try{koopAfter()}catch(e){}};
+const _kRender=render;render=function(){_kRender();try{koopAfter()}catch(e){}if(K.on)try{artFit()}catch(e){}};
 function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc=$('#scene');if(!sc)return;const p=K.p;
  let h;if(!p||K.st!=='ok')h='';else if(koopAlone())h=`<b>${koopPN()}</b> <span class="ko">· ${p.run?T_("Verbindung weg"):T_("im Lager")}</span>`;else h=T_("<b>{0}</b> · {1} · Etage {2} · {3}{4}",koopPN(),esc(p.cls||''),p.f,p.down?'<span class="kd">gefallen</span>':`${p.hp}/${p.max} LP`,p.en&&p.node!==K.node?T_(" · kämpft: {0}{1}",esc(p.en),p.eh!=null?` (${Math.round(p.eh*100)} %)`:''):'');
  let x='';const rnd=S.screen==='combat'&&koopRound();
