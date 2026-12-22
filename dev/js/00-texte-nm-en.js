@@ -1760,7 +1760,7 @@ const TX_NM={
 "Dein erster Treffer in jedem Kampf sitzt dreifach":"Your first hit in every fight lands threefold",
 "Deine LP sind halbiert":"Your HP are halved",
 "Klinge statt Kelch":"Blade over Chalice",
-"Ein Trank kostet keine Runde und verdreifacht deine nächsten zwei Treffer":"A potion costs no turn and triples your next two hits",
+"Ein Trank kostet keine Runde und verdoppelt deinen nächsten Treffer":"A potion costs no turn and doubles your next hit",
 "Tränke heilen nur noch halb so viel":"Potions heal only half as much",
 "Dünne Haut":"Thin Skin",
 "+30 % Ausweichen":"+30% dodge",

@@ -3338,10 +3338,10 @@ const TX_UI={
 "Keinen mitnehmen":"Take none",
 "Alles bleibt, wie es ist":"Everything stays as it is",
 "Der erste Schlag sitzt dreifach.":"The first strike lands threefold.",
-"Der Trank brennt in deinen Armen: dreifacher Schaden.":"The potion burns in your arms: triple damage.",
-"Deine nächsten zwei Treffer zählen dreifach.":"Your next two hits count triple.",
+"Der Trank brennt in deinen Armen: doppelter Schaden.":"The potion burns in your arms: double damage.",
+"Dein nächster Treffer zählt doppelt.":"Your next hit counts double.",
 "Leerer Magen: +{0} LP":"Empty Stomach: +{0} HP",
 "<div class=\"pinfo small\"><b>{0}</b> – Wendepunkt, gilt bis zum Ende des Abstiegs.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>":"<div class=\"pinfo small\"><b>{0}</b> – Turning point, holds until the end of the descent.<br><span class=\"good\">{1}</span> · <span class=\"bad\">{2}</span></div>",
 "Offene Hand":"Open Hand",
-"2 Treffer dreifach · {0} übrig":"2 hits tripled · {0} left"
+"1 Treffer doppelt · {0} übrig":"1 hit doubled · {0} left"
 };

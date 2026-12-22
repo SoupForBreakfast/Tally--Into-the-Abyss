@@ -4,7 +4,7 @@
 const WENDE={
 hand:{n:'Offene Hand',pro:'Deine Fähigkeit lädt doppelt so schnell',con:'Du kannst nicht mehr abwehren'},
 glas:{n:'Der erste Schlag',pro:'Dein erster Treffer in jedem Kampf sitzt dreifach',con:'Deine LP sind halbiert'},
-kelch:{n:'Klinge statt Kelch',pro:'Ein Trank kostet keine Runde und verdreifacht deine nächsten zwei Treffer',con:'Tränke heilen nur noch halb so viel'},
+kelch:{n:'Klinge statt Kelch',pro:'Ein Trank kostet keine Runde und verdoppelt deinen nächsten Treffer',con:'Tränke heilen nur noch halb so viel'},
 haut:{n:'Dünne Haut',pro:'+30 % Ausweichen',con:'Deine Verteidigung ist 0'},
 atem:{n:'Langer Atem',pro:'Ab der fünften Runde triffst du 75 % härter',con:'In den ersten vier Runden triffst du nur halb so hart'},
 magen:{n:'Leerer Magen',pro:'Jeder Sieg heilt 50 % deiner LP',con:'Alles andere heilt nur noch halb so viel'},
@@ -19,5 +19,5 @@ function showWende(){const L=wendeOffer();room(T_("Hinter dem Tor sind drei Sät
 /* Schadensfaktor eines Treffers. Der erste Schlag und der Trank zählen erst, wenn der Hieb wirklich landet */
 function wendeMult(){if(!P.wende||P.wende==='-')return 1;let m=1;
  if(hasW('glas')&&!E.w1){E.w1=1;m=3;log(T_("Der erste Schlag sitzt dreifach."),'crit')}
- if(P.wdbl){P.wdbl--;m=3;log(T_("Der Trank brennt in deinen Armen: dreifacher Schaden."),'crit')}
+ if(P.wdbl){P.wdbl--;m=2;log(T_("Der Trank brennt in deinen Armen: doppelter Schaden."),'crit')}
  if(hasW('atem'))m=(P.fR||1)>=5?1.75:.5;if(hasW('ruhig'))m=1.25;return m}
