@@ -43,3 +43,16 @@ function artFit(){const a=document.querySelector('#scene>.art.img');document.bod
  let h=Math.min(full,Math.max(ARTMIN,Math.floor(full-over)));if(o&&o.e===E&&o.w===W)h=Math.min(h,o.h);S._artF={e:E,w:W,h};if(h>=full)return;
  let w=a.querySelector('.artw');if(!w){w=document.createElement('div');w.className='artw';[...a.children].forEach(c=>{if(!c.matches('.edge,.btitle,.stunov'))w.appendChild(c)});a.prepend(w)}
  w.style.top=-Math.round(Math.max(0,Math.min(full-h,full*.34-h/2)))+'px';w.style.height=full+'px';a.style.aspectRatio='auto';a.style.height=h+'px'}
+// Vollbild-Geschichten: Das Bild wird so hoch, dass auch die längste Seite samt Knöpfen auf den Bildschirm passt. Alle Seiten einer Geschichte bekommen dieselbe Höhe, damit beim Blättern nichts springt.
+const STLAP=.1875;
+function storyFit(){const B=document.body,st=$('#stage'),set=(h,t)=>{B.style.setProperty('--sth',h+'px');B.classList.toggle('steng',!!t)};
+ if(S.screen!=='story'||!S.story){B.style.removeProperty('--sth');B.classList.remove('steng');return}
+ const H=window.innerHeight,W=st.clientWidth,k=[S.story.id,W,H,LANG].join(),full=Math.round(H*.64),min=Math.min(full,Math.ceil(W*9/16));
+ if(!S._stF||S._stF.k!==k){const D=STORIES[S.story.id],pg=D.p(),sw=l=>l.split(/(?<=[.!?…“”])\s+(?=[„“A-ZÄÖÜ])/).map(x=>`<span class="sr">${x} </span>`).join(''),esc=t=>`<div class="story" style="margin-top:0">${t.split('\n').map(l=>`<p${l.startsWith('+')?' class="sys"':''}>${sw(l)}</p>`).join('')}</div>`;
+  const pr=document.createElement('div');pr.className='stprobe';
+  pr.innerHTML=pg.map((t,i)=>`<div class="stp">${esc(t)}<div class="stdots"><i></i></div>${i<pg.length-1?T_("<div class=\"sttap\">Tippen zum Weiterlesen</div>")+'<div class="stpa"><div class="grp"></div></div>':`<div class="stpa"><div class="grp"><div class="row">${D.end().map(o=>`<button class="btn big"><span>${nmAll(o.l)}</span>${o.sub?`<small>${fxc(o.sub)}</small>`:''}</button>`).join('')}</div></div></div>`}</div>`).join('');
+  st.appendChild(pr);const need=()=>Math.max(...[...pr.children].map(e=>e.offsetHeight)),fit=()=>Math.floor((H-28-need())/(1-STLAP));
+  let t=0,h=(set(full,0),fit());if(h<min){t=1;set(full,1);h=fit()}pr.remove();S._stF={k,t,h:Math.max(min,Math.min(full,h))}}
+ const F=S._stF;set(F.h,F.t);
+ const over=st.scrollHeight-H;if(over>0&&F.h>min){F.h=Math.max(min,F.h-Math.ceil(over/(1-STLAP)));set(F.h,F.t)}
+ if(!F.t&&st.scrollHeight>H){F.t=1;set(F.h,1)}}
