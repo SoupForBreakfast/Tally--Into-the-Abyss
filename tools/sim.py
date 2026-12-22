@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """RISS-Prüfstand: Bot-Simulation, Fehlerwächter und Inhaltstest.
-Aufruf: python3 tools/sim.py [runs_pro_klasse] [lager_stufe] [nocontent] [frost] [report]
+Aufruf: python3 tools/sim.py [runs_pro_klasse] [lager_stufe] [nocontent] [frost] [report] [en]
+"en": Spiel auf Englisch; der Inhaltstest meldet jede deutsche Zeile, die sichtbar wird
+(dazu alle Storyszenen und Sprüche). Mit 0 Abstiegen läuft nur der Inhaltstest.
 Rückgabewert: 0 = sauber, 1 = Inhaltstest oder Fehlerwächter hat etwas gefunden
 (mit "strict" zählen auch festhängende Bots als Fehler).
 Umgebungsvariablen (optional):
@@ -18,6 +20,7 @@ RUNS = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 30
 PROF = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] in ('early', 'mid', 'late', 'heiko') else 'mid'
 STRICT = 'strict' in sys.argv
 CONTENT = 'nocontent' not in sys.argv
+EN = 'en' in sys.argv
 
 BOT_JS = r"""
 () => {
@@ -125,7 +128,15 @@ CONTENT_JS = r"""
   const fresh = (cls, f) => { startRun(cls); P.tut = false; S.queue = []; P.floor = f; P.gold = 5000; P.keys = 3; P.kindling = 2; P.bells = 1; };
   const scan = w => { try { window.__B = []; render() } catch (e) { err(w + ' render', e); return }
     const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`${w}: Text "${m[0]}"`);
-    for (const im of document.querySelectorAll('.art img')) { const s = im.getAttribute('src'); if (s && !fs.includes(s)) out.push(`${w}: Bild fehlt ${s}`) } };
+    for (const im of document.querySelectorAll('.art img')) { const s = im.getAttribute('src'); if (s && !fs.includes(s)) out.push(`${w}: Bild fehlt ${s}`) }
+    if (window.__EN) deChk(w, t) };
+  // Englisch: sichtbare Zeilen mit deutschen Wörtern oder Umlauten melden (jede Zeile nur einmal)
+  const DE_RX = /(^|[^A-Za-zÄÖÜäöüß])(der|das|und|nicht|mit|dein|deine|du|ist|ein|eine|auf|für|Etage|Gegner|Schaden|Angriff|Runde|Trank|Splitter|Abstieg|zurück|wird|sich|bei|nach|noch|oder|ich|wir|sie|dich|dir|mich|hast|bist|kein|keine|Lager|Weiter|Zurück)([^A-Za-zÄÖÜäöüß]|$)|[äöüßÄÖÜ]/, deSeen = new Set();
+  const deChk = (w, t) => { for (const l of String(t).split('\n')) { const x = l.trim(); if (x.length > 2 && DE_RX.test(x) && !deSeen.has(x)) { deSeen.add(x); out.push(`${w}: deutsch "${x.slice(0, 120)}"`) } } };
+  // Lagersprüche (Nicken) im Lager anzeigen, auf frischem Stand
+  if (window.__EN) { const _m = JSON.stringify(meta); meta.intro = true; meta.share = false;
+  if (window.__EN) for (const [w, t] of [...Object.values(RB), ...RAMB, ['Hild', 'Ohne Waffe runter? Komm in die Schmiede, bevor du das nochmal machst. Ich hab immer was Grobes da.'], ['Varga', 'Der Anfang ist das Schwerste. Danach wird es nur noch gefährlicher. Aber du weißt dann, warum.']]) { P = null; meta.react = {w, t}; S.screen = 'hub'; S.hubTab = 'abstieg'; S.sub = {abstieg: 'los'}; try { window.__B = []; render() } catch (e) { err('Lagerspruch', e) } deChk('Lagerspruch ' + w, (document.querySelector('.react') || {}).innerText || ('fehlt (' + S.screen + ' ' + (S.story && S.story.id) + '): ' + t)) }
+  for (const k in meta) delete meta[k]; Object.assign(meta, JSON.parse(_m)); P = null; S.screen = 'hub' }
   // Ereignisse
   for (let i = 0; i < EVENTS.length; i++) if (EVENTS[i]) for (const f of [6, 18, 33]) { fresh('krieger', f); try { EVENTS[i]() } catch (e) { err(`Ereignis ${i} (Etage ${f})`, e); continue } scan(`Ereignis ${i} (Etage ${f})`);
     if (S.screen === 'room' && S.room) for (const o of S.room.opts()) { if (!o || o.dis) continue; fresh('krieger', f); try { EVENTS[i](); const o2 = S.room.opts().find(x => x && x.l === o.l); if (o2) o2.fn() } catch (e) { err(`Ereignis ${i} Option "${String(o.l).replace(/<[^>]+>/g,'')}"`, e) } scan(`Ereignis ${i} → ${String(o.l).replace(/<[^>]+>/g,'').slice(0,30)}`) } }
@@ -142,14 +153,21 @@ CONTENT_JS = r"""
   for (const id in UNIQ) { fresh('klinge', 15); try { const it = makeUnique(id); equip(it); startCombat('kampf'); for (let i = 0; i < 5 && E; i++) act('atk'); scan('Unikat ' + id) } catch (e) { err('Unikat ' + id, e) } }
   for (const id in SCARS) { fresh('krieger', 10); try { P.scars = [id]; scan('Narbe ' + id); startCombat('kampf'); act('atk') } catch (e) { err('Narbe ' + id, e) } }
   for (const id in SETS) { fresh('krieger', 20); try { for (const [k, sl] of [['weapon','w'],['armor','a'],['helm','h'],['gloves','g'],['jewel','j']]) { P[k] = genItem(1, 1, null, ['w','a','h','g','j'].filter(x => x !== sl)); P[k].set = id } scan('Set ' + id); if (!isFinite(maxHp()) || !isFinite(drP())) out.push('Set ' + id + ' Werte kaputt') } catch (e) { err('Set ' + id, e) } }
+  // Storyszenen (alle Seiten) und eingeblendete Sprüche
+  for (const id in STORIES) { P = null; try { storyPages(id); const n = STORIES[id].p().length; for (let i = 0; i < n; i++) { S.story.i = i; scan('Story ' + id + ' Seite ' + (i + 1)) } } catch (e) { err('Story ' + id, e) } }
+  // Tor nach dem Wächter, Tod und Rückkehr nach oben
+  for (const f of [5, 25, 45]) { fresh('krieger', f); try { showGate(); scan('Tor Etage ' + f) } catch (e) { err('Tor Etage ' + f, e) } }
+  for (const ret of [false, true]) for (const f of [4, 22]) { fresh('klinge', f); try { startCombat('kampf'); P.hp = ret ? P.hp : 0; endRun(ret); scan((ret ? 'Hochgeklettert' : 'Tod') + ' Etage ' + f) } catch (e) { err((ret ? 'Hochgeklettert' : 'Tod') + ' Etage ' + f, e) } }
+  if (window.__EN) for (const k in MOM) for (const [t, w] of MOM[k]) deChk('Spruch ' + k, nmAll(t) + ' — ' + nmEN(w));
+  S.story = null;
   // Bilder aller IMG-Einträge
   for (const k in IMG) if (!fs.includes('img/' + k + '.webp')) out.push('IMG-Eintrag ohne Datei: ' + k);
   // Lagerbildschirme
-  for (const sc of ['hub','forge','guild','bounty','quests','chronik','settings','ranks','beast']) { P = null; S.screen = sc; try { window.__B = []; render() } catch (e) { err('Lager ' + sc, e) } const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`Lager ${sc}: Text "${m[0]}"`) }
+  for (const sc of ['hub','forge','guild','bounty','quests','chronik','settings','ranks','beast']) { P = null; S.screen = sc; try { window.__B = []; render() } catch (e) { err('Lager ' + sc, e) } const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`Lager ${sc}: Text "${m[0]}"`); if (window.__EN) deChk('Lager ' + sc, t) }
   // Alle Bereiche und Tätigkeiten im Lager, mit weit fortgeschrittenem Spielstand (Unikate, Trophäen, Ankerkette offen)
   { const keep = meta; meta = JSON.parse(JSON.stringify(meta)); Object.assign(meta, {tut: true, intro: true, share: false, runs: 40, best: 52, rank: 4, bosses: 20, kills: 90, camp: 3, gold: 9000, essence: 900, endWon: 1, chain: 0, brutK: 1, torvik: 1, tabsV: 1, tabs: {vorb: 1, lager: 1, wissen: 1}, classes: ['krieger'], mats: {m0: 20, m1: 20, m2: 20, m3: 20, m4: 20, kern: 9, wurm: 9, glied: 1}, uniq: ['grinna'], troph: {grinna: 2}, relics: Object.keys(RELIC).slice(0, 2)});
     P = null; const it = forgeItem('w', 'schwert', 2, 3); it.aid = 'x1'; it.tier = 2; const a2 = forgeItem('a', Object.keys(AT)[0], 1, 1); a2.aid = 'x2'; a2.tier = 1; meta.armory = [it, a2]; meta.take = ['x1'];
-    for (const [a] of CAREA) for (const [u] of campSubs(a)) for (const v of [0, 1]) { try { campGo(a, u); if (v) { S.refSel = u === 'veredeln' ? 'x1' : null; S.armSel = 'x1'; S.armPick = u === 'schmelzen' ? ['x2'] : []; S.relO = 1; S.upInfo = S.clsInfo = true } SCR[S.screen](); campNav(); document.querySelector('#actions').innerHTML = '' } catch (e) { err(`Lager ${a}/${u}`, e) } }
+    for (const [a] of CAREA) for (const [u] of campSubs(a)) for (const v of [0, 1]) { try { campGo(a, u); if (v) { S.refSel = u === 'veredeln' ? 'x1' : null; S.armSel = 'x1'; S.armPick = u === 'schmelzen' ? ['x2'] : []; S.relO = 1; S.upInfo = S.clsInfo = true } SCR[S.screen](); campNav(); if (window.__EN) { try { txDom(document.body) } catch (e) {} deChk(`Lager ${a}/${u}`, document.body.innerText) }; document.querySelector('#actions').innerHTML = '' } catch (e) { err(`Lager ${a}/${u}`, e) } }
     S.relO = 0; S.upInfo = S.clsInfo = false; S.refSel = S.armSel = null; S.armMulti = false; S.armPick = []; S.sub = {}; meta = keep; }
   return out;
 }
@@ -161,7 +179,8 @@ async def main():
         files += [f'{d}/{f}' for f in os.listdir(os.path.join(ROOT, d))]
     async with async_playwright() as p:
         b = await p.chromium.launch(**({'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}))
-        pg = await b.new_page(viewport={'width': 420, 'height': 900}, locale='de-DE')
+        pg = await b.new_page(viewport={'width': 420, 'height': 900}, locale='en-US' if EN else 'de-DE')
+        await pg.add_init_script("try{localStorage.setItem('tally_lang','%s')}catch(e){}" % ('en' if EN else 'de'))
         perr = []
         pg.on('pageerror', lambda e: perr.append(str(e)[:300]))
         async def h(route):
@@ -177,12 +196,13 @@ async def main():
         await pg.wait_for_timeout(800)
         await pg.evaluate(f'window.__files={json.dumps(files)}')
         if 'frost' in sys.argv: await pg.evaluate('window.__frost=1')
+        if EN: await pg.evaluate('window.__EN=1')
         await pg.evaluate(BOT_JS)
 
         print('=== INHALTSTEST ===')
         res = await pg.evaluate(CONTENT_JS) if CONTENT else []
         await pg.evaluate(BOT_JS)
-        for r in res[:80]:
+        for r in res[:200 if EN else 80]:
             print(' -', r)
         print(f'  {len(res)} Auffälligkeiten' if res else '  alles sauber')
 
