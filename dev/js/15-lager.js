@@ -5,9 +5,13 @@ const CSCR={forge:'schmiede',brut:'schmiede',bounty:'wissen',quests:'wissen',bea
 const CSUB={'vorb:anlegen':'armory','schmiede:schmieden':'forge','schmiede:veredeln':'forge','schmiede:schmelzen':'armory','schmiede:torvik':'brut','wissen:kopf':'bounty','wissen:auft':'quests','wissen:best':'beast'};
 function campOn(){return!!meta.tut&&(!P||S.screen==='hub')&&(['hub','armory','ranks'].includes(S.screen)||!!CSCR[S.screen])}
 function campArea(){const s=S.screen;return CSCR[s]||(s==='armory'?(S.armMulti?'schmiede':'vorb'):tabOn(S.hubTab||'abstieg')?S.hubTab||'abstieg':'abstieg')}
+/* Herausforderungen erst nach dem ersten Abstieg oder mit angenommenem Code; vorher führt nur das ▾-Menü zur Code-Eingabe */
+function chalOn(){return(meta.runs||0)>=1||!!meta.duel}
+const FRC=()=>T_("Du kannst gegen Freunde antreten. Wer am Ende eines Abstiegs seinen Lauf teilt, verschickt damit einen Code oder Link. Du gehst dann durch dieselben Türen und versuchst, tiefer zu kommen.");
+function codeGo(){S.hbOpen=false;S.duelIn=true;S.duelErr=0;campGo('abstieg','chal');render()}
 /* Tätigkeiten je Bereich: [Kürzel, Beschriftung, Punkt für Neues]; die erste ist die Vorauswahl */
 function campSubs(a){const m=meta,L=[],z=(k,l,on,dot)=>{if(on)L.push([k,l,dot])},runs=m.runs||0,la=tabOn('lager'),pk=Object.values(m.pack||{}).some(v=>v);
- if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1);z('chal',T_("Herausforderungen"),1)}
+ if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1);z('chal',T_("Herausforderungen"),chalOn()||S.duelIn)}
  if(a==='vorb'){z('anlegen',T_("Anlegen"),la||(m.relics||[]).length||(m.mast||[]).length);z('training',T_("Training"),1);z('vorrat',T_("Vorräte"),(m.gold||0)>0||pk||la);z('stile',T_("Kampfstile"),runs>=2&&Object.keys(CLS).some(c=>!m.classes.includes(c)))}
  if(a==='schmiede'){z('schmieden',EN?'Craft':T_("Schmieden"),1);z('veredeln',T_("Veredeln"),1);z('schmelzen',T_("Einschmelzen"),1);z('torvik',T_("Torvik"),m.brutK||(m.mats||{}).wurm||(m.soulOwn||[]).length,!!m.zahnPend)}
  if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1)}
@@ -16,13 +20,13 @@ function campSubs(a){const m=meta,L=[],z=(k,l,on,dot)=>{if(on)L.push([k,l,dot])}
 function campSub(a){const L=campSubs(a).map(x=>x[0]),w=(S.sub||{})[a];return L.includes(w)?w:L[0]}
 function campCur(){const s=S.screen,a=campArea();return s==='forge'?(forgeRef()?'veredeln':'schmieden'):s==='brut'?'torvik':s==='armory'?(S.armMulti?'schmelzen':'anlegen'):s==='bounty'?'kopf':s==='quests'?'auft':s==='beast'?'best':s==='hub'?campSub(a):a==='wissen'?'ueber':''}
 function forgeRef(){return!!S.refSel||(S.sub||{}).schmiede==='veredeln'}
-function campGo(a,u){S.sub=S.sub||{};u=u||campSub(a);S.sub[a]=u;S.hubTab=a;S.screen=CSUB[a+':'+u]||'hub';S.armMulti=u==='schmelzen';S.armPick=[];S.armSel=S.refSel=null;S.tvMsg=null;S.hbOpen=false;S.info=null;S.campTop=1}
+function campGo(a,u){if(u!=='chal')S.duelIn=false;S.sub=S.sub||{};u=u||campSub(a);S.sub[a]=u;S.hubTab=a;S.screen=CSUB[a+':'+u]||'hub';S.armMulti=u==='schmelzen';S.armPick=[];S.armSel=S.refSel=null;S.tvMsg=null;S.hbOpen=false;S.info=null;S.campTop=1}
 function campNav(){const a=campArea(),u=campCur();if((meta.tabNew||{})[a]){meta.tabNew[a]=0;saveMeta()}
  const g=group('');for(const [k,i,l] of CAREA){const on=tabOn(k);btn(g,on?l:l+' 🔒',on?()=>campGo(k):()=>{sys(T_("Noch verschlossen. Varga zeigt es dir {0}.",TABW[k==='schmiede'?'lager':k]))},{delay:40,cls:on?'':'locked',dock:{i,t:nmEN(l),n:!on?'🔒':k!==a&&tabDot(k)?'•':'',on:k===a}})}
  const L=campSubs(a);if(L.length>1){const s=group('');s.parentElement.classList.add('subn');for(const [k,l,d] of L)btn(s,l+(d&&k!==u?' <b class="tdot">•</b>':''),()=>campGo(a,k),{delay:40,cls:'pl'+(k===u?' on':'')})}}
 function campBar(hb){const g=meta.gold||0,k=(meta.bosses||meta.rank)?rankBadge():T_("Etage {0}",meta.best||0);
  hb.innerHTML=`<div class="hbm" role="button" tabindex="0" aria-expanded="${!!S.hbOpen}" aria-label="${T_("Alle Werte anzeigen")}"><div class="hbb"><span class="hbr">${k}</span><span class="c-ess">${meta.essence||0} ✧</span>${T_("<span class=\"c-gold\">{0} Gold</span>",g>99999?Math.floor(g/1000)+'k':g)}<span class="hbp">${S.hbOpen?'▴':'▾'}</span></div></div>`}
-function campPanel(h){return h+`<div class="hzb"><button onclick="S.hbOpen=false;openCfg()">⚙ ${T_("Einstellungen öffnen")}</button><button onclick="shareGame()">📤 ${T_("Spiel teilen")}</button><button onclick="sndToggle();render()">${($('#snd')||{}).textContent||'♪'}</button></div><div class="pver" onclick="devTap()">${T_("Fortschritt wird in diesem Browser gespeichert.")} · ${$('#gver').textContent}</div>`}
+function campPanel(h){return h+`<div class="hzb"><button onclick="S.hbOpen=false;openCfg()">⚙ ${T_("Einstellungen öffnen")}</button><button onclick="shareGame()">📤 ${T_("Spiel teilen")}</button>${campOn()&&!chalOn()?`<button onclick="codeGo()">⚔ ${T_("Code eines Freundes eingeben")}</button>`:''}<button onclick="sndToggle();render()">${($('#snd')||{}).textContent||'♪'}</button></div><div class="pver" onclick="devTap()">${T_("Fortschritt wird in diesem Browser gespeichert.")} · ${$('#gver').textContent}</div>`}
 /* Zeile mit Preis oder Tätigkeit am rechten Rand */
 function rowB(g,l,r,fn,o={}){return btn(g,`<span class="rl">${l}</span><span class="pz">${r}</span>`,fn,{...o,cls:'row1 rw '+(o.cls||'')})}
 function chipB(g,l,on,fn){return btn(g,l,fn,{cls:'chp'+(on?' on':''),delay:40})}

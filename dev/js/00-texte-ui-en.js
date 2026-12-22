@@ -2579,6 +2579,7 @@ const TX_UI={
 "{0}Herausforderung eines Freundes · Etage {1}":"{0}A friend's challenge · Floor {1}",
 "Dieselben Türen wie im geteilten Lauf. Komm tiefer. Ohne Startgabe, Schwüre und Ankersprung.":"The same doors as in the shared run. Get deeper. No starting gift, vows or anchor jump.",
 "Code eines Freundes eingeben":"Enter a friend's code",
+"Du kannst gegen Freunde antreten. Wer am Ende eines Abstiegs seinen Lauf teilt, verschickt damit einen Code oder Link. Du gehst dann durch dieselben Türen und versuchst, tiefer zu kommen.":"You can compete with friends. Anyone who shares their run at the end of a descent sends a code or link with it. You then go through the same doors and try to get deeper.",
 "Code oder Link":"Code or link",
 "Diesen Code kennt der Stein nicht. Er sieht so aus: {0}":"The Stone doesn't know this code. It looks like this: {0}",
 "Bild und Strichliste, ohne Gegner zu verraten":"Image and tally marks, without giving away enemies",
