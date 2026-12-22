@@ -162,6 +162,9 @@ CONTENT_JS = r"""
   for (const id in STORIES) { P = null; try { storyPages(id); const n = STORIES[id].p().length; for (let i = 0; i < n; i++) { S.story.i = i; scan('Story ' + id + ' Seite ' + (i + 1)) } } catch (e) { err('Story ' + id, e) } }
   // Tor nach dem Wächter, Tod und Rückkehr nach oben
   for (const f of [5, 25, 45]) { fresh('krieger', f); try { showGate(); scan('Tor Etage ' + f) } catch (e) { err('Tor Etage ' + f, e) } }
+  // Englisch: Todestipps für jede Sonderform (erwachte Wächter, Siegel, Kammern, Probe-Abstiege)
+  if (window.__EN) { const V = [...Object.keys(AWKH).map(k => ['awk', k]), ...Object.keys(SIGH).map(k => ['sig', k]), ...Object.keys(KAMH).map(k => ['kam', k]), ...Object.keys(PRBL).map(k => ['probe', k])];
+    for (const [ty, k] of V) { fresh('krieger', 10); try { startCombat('kampf'); if (ty === 'awk') { E.awk = 1; E.awkM = k } else if (ty === 'sig') E.sig = k; else if (ty === 'kam') E.kam = k; else P.probe = k; P.hp = 0; endRun(false); scan('Todestipp ' + ty + ' ' + k) } catch (e) { err('Todestipp ' + ty + ' ' + k, e) } } }
   for (const ret of [false, true]) for (const f of [4, 22]) { fresh('klinge', f); try { startCombat('kampf'); P.hp = ret ? P.hp : 0; endRun(ret); scan((ret ? 'Hochgeklettert' : 'Tod') + ' Etage ' + f) } catch (e) { err((ret ? 'Hochgeklettert' : 'Tod') + ' Etage ' + f, e) } }
   if (window.__EN) for (const k in MOM) for (const [t, w] of MOM[k]) deChk('Spruch ' + k, nmAll(t) + ' — ' + nmEN(w));
   S.story = null;
