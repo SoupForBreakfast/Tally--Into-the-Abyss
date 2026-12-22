@@ -45,6 +45,14 @@ jobs:
           set -o pipefail
           python tools/sim.py "${{ github.event.inputs.runs || '10' }}" mid | tee sim-riss.txt
 
+      - name: Englische Fassung (Inhaltstest meldet sichtbare deutsche Reste)
+        if: always()
+        env:
+          TALLY_GAME: dev/riss.html
+        run: |
+          set -o pipefail
+          python tools/sim.py 0 mid en | tee sim-en.txt
+
       - name: Ausgeliefertes index.html (kurze Bot-Simulation)
         if: always()
         # index.html liegt seit dem Deploy per Action nicht mehr im Repo: wie beim Deploy nach _site bauen und das testen
@@ -56,7 +64,7 @@ jobs:
       - name: Zusammenfassung
         if: always()
         run: |
-          for f in sim-riss.txt sim-index.txt; do
+          for f in sim-riss.txt sim-en.txt sim-index.txt; do
             [ -f "$f" ] || continue
             { echo "### $f"; echo '```'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
