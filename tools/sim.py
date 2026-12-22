@@ -187,6 +187,13 @@ CONTENT_JS = r"""
     E.hp = Math.round(E.maxHp * .4); P.hp = maxHp(); enemyTurn(); if (!E.awk2) out.push(`Erwacht Etage ${f}: zweite Phase fehlt`); scan(`Erwacht Etage ${f}, zweite Phase`) } catch (e) { out.push(`Erwacht Etage ${f}: ${e.message}`) } meta.beast = mb; meta.evk = me }
   for (const f of [5, 10, 20, 40]) { try { fresh('krieger', f); P.baseAtk = 5000; P.baseHp = 900; startCombat('boss'); const pct = E.atk / maxHp(); scan(`Überlegener Spieler Etage ${f}`);
     if (!E.adapt || pct < .2) out.push(`Boss Etage ${f}: passt sich nicht an (Angriff ${Math.round(pct * 100)} % der LP)`) } catch (e) { out.push(`Boss-Anpassung Etage ${f}: ${e.message}`) } }
+  // Wunde hängt am Wächter: Krags Wunde (auch im alten Format) trifft weder Ersatz noch Erwachten und bleibt für Krag
+  { const mb = meta.beast, me = meta.evk, mg = meta.gw; try { for (const w0 of [{f: 10, n: 'Goblinhäuptling Krag', p: .35}, {'Goblinhäuptling Krag': .35}]) {
+    const go = (awk, ngp) => { fresh('krieger', 10); meta.beast = {}; meta.evk = {}; P.awake = awk ? 10 : 0; P.ngp = ngp; startCombat('boss'); return E.hp / E.maxHp };
+    fresh('krieger', 10); meta.gw = JSON.parse(JSON.stringify(w0)); 
+    const r = {ersatz: go(false, true), erwacht: go(true, false), krag: go(false, false)};
+    if (r.ersatz < 1 || r.erwacht < 1 || Math.abs(r.krag - .65) > .02) out.push('Wunde trifft den Falschen: ' + JSON.stringify(r));
+    E.hp = 0; win(); if (go(false, false) < 1) out.push('Wunde bleibt nach dem Sieg') } } catch (e) { err('Wunde', e) } meta.beast = mb; meta.evk = me; meta.gw = mg }
   // Elites und normale Gegner pro Gebiet
   for (const f of [3, 13, 23, 33, 43]) for (const t of ['kampf', 'elite']) { fresh('krieger', f); try { startCombat(t); scan(`${t} Etage ${f}`); for (let i = 0; i < 6 && E; i++) act(i % 3 ? 'atk' : 'skill'); } catch (e) { err(`${t} Etage ${f}`, e) } }
   // Fähigkeiten in allen Seltenheiten
