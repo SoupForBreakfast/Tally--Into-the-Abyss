@@ -23,6 +23,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 09-orte: ab Etage 51 je Gebiet ein Ort mit eigener Regel (P.ort), die Waage statt des Händlers (P.wg Schulden, P.wgS) und riesig() für das, was viel zu stark ist
   - 10-reiter-ziele (auch PROLOG), 11-einstellungen-offline, 12-klang, 13-bilder (IMG)
   - 14-koop-netz und 18-koop: Koop-Modus
+  - 14-gemein: Kreidebotschaften und gemeinsamer Stein (Einwilligung CFG.gem, Listen KRA/KRW/KRE nur hinten ergänzen, Datenbank in tools/sql/gemein.sql)
   - 15-anzeige-bausteine, 15-leiste (Abstieg: Leiste oben, ausgeklappte Werte, Symbolzeile unten, Kartenmaße; passt Bilder so an, dass Kampf, Räume und Storyseiten ohne Scrollen passen: artFit, roomFit, storyFit), 15-lager (Lager: Bereiche CAREA, Tätigkeiten campSubs, Wechsel über campGo); 15-seiten (Lager und Menüs ohne Scrollen: campFit kürzt das Bild, setzt enger und verteilt den Rest auf Seiten zum Blättern; Gruppen `group('','pin')` stehen auf jeder Seite; gilt auch für Händler und Rucksack im Abstieg: runPg, Reiter über runTabs), 16-bildschirme (SCR, alle Bildschirme), 17-render
   - 19-start: Start beim Laden
 - Neue Story- oder Prüfungstexte: deutsch in 00-texte-de.js, englisch in 00-texte-en.js nachtragen. Listen nicht umsortieren, die englische Fassung zählt die Stellen mit.
