@@ -227,8 +227,8 @@ const critRaw=()=>P.baseCrit+P.bonus.crit+(P.weapon?(P.weapon.crit||0)+(wt(P.wea
 const critOver=()=>Math.max(0,critRaw()-75);
 const critMul=()=>2+critOver()/100;
 const crit=()=>hasW('ruhig')?0:Math.max(0,Math.min(75,P.baseCrit+P.bonus.crit+(P.weapon?(P.weapon.crit||0)+(wt(P.weapon).crit||0):0)+(P.armor?at_(P.armor).crit||0:0)+gs('crit')+(hasS('kalt')?8:0)+(hasR('ylva')?6:0)+(hasR('motte')?4:0)+(P.cls==='klinge'?(P.rhy||0)*(6+(P.bonus.brhy||0)):0)));
-const lsP=()=>P.bonus.ls+(P.bonus.vamp||0)+(P.weapon?(P.weapon.ls||0)+(wt(P.weapon).ls||0):0)+gs('ls')+(hasS('blut')?6:0)+(P&&P.cls==='blut'?5:0);
-const dodgeRaw=()=>(P.armor?(at_(P.armor).dodge||0)+(P.armor.dodge||0):0)+(P.bonus.dodge||0)+(P.bonus.rflx||0)+gs('dodge')+(hasS('schatten')?8:0)+(P.cls==='klinge'?10:0)+(hasR('weissfell')?6:0)+(hasR('motte')?4:0)+(hasW('haut')?30:0);
+const lsP=()=>P.bonus.ls+(P.bonus.vamp||0)+(P.weapon?(P.weapon.ls||0)+(wt(P.weapon).ls||0):0)+gs('ls')+(hasS('blut')?6:0)+(P&&P.cls==='blut'?5:0)+(hasG('sauger')?4:0);
+const dodgeRaw=()=>(P.armor?(at_(P.armor).dodge||0)+(P.armor.dodge||0):0)+(P.bonus.dodge||0)+(P.bonus.rflx||0)+gs('dodge')+(hasS('schatten')?8:0)+(P.cls==='klinge'&&!hasG('sturm')?10:0)+(hasR('weissfell')?6:0)+(hasR('motte')?4:0)+(hasW('haut')?30:0);
 const dodge=()=>Math.max(0,Math.min(60,dodgeRaw()));
 const cntP=()=>Math.min(100,Math.max(0,dodgeRaw()-60)*3);
 const drRaw=()=>(P.bonus.dr||0)+mp('dr')+Math.round(ul('def')*1.5)+(hasU('chitin')?20:0)+(hasU('kokon')?12:0)+setB('dr');
