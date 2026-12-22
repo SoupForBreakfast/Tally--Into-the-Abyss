@@ -1648,5 +1648,17 @@ const TX_NM={
 "Ghul":"Ghoul",
 "Fluch":"Curse",
 "+1 Angriff und +2 % Angriff · alle 5 Stufen zusätzlich +3 % · die Prozente wachsen mit Waffe und Stufen mit":"+1 attack and +2 % attack · every 5 levels an extra +3 % · the percentages grow with weapon and levels",
-"+10 % Angriff, wächst mit allem späteren Angriff mit":"+10 % attack, grows with all later attack"
+"+10 % Angriff, wächst mit allem späteren Angriff mit":"+10 % attack, grows with all later attack",
+"Zu viert":"As four",
+"Einen Torwächter zu viert besiegt.":"Defeated a warden as four.",
+"Ein Tor, acht Hände.":"One gate, eight hands.",
+"Ungebrochen":"Unbroken",
+"Einen Torwächter zu dritt oder viert besiegt, ohne dass jemand fiel.":"Defeated a warden as three or four without anyone falling.",
+"Wer zusammen steht, fällt nicht.":"Those who stand together don't fall.",
+"Keiner bleibt liegen":"Nobody Stays Down",
+"In einem Abstieg dreimal jemanden aus der Gruppe aufgehoben.":"Lifted up someone from the group three times in one descent.",
+"Manche Hände ziehen öfter als einmal.":"Some hands pull more than once.",
+"Wie ein Schlag":"As One Blow",
+"In einem Abstieg fünfmal gemeinsam zugeschlagen.":"Struck together five times in one descent.",
+"Allein trifft man. Zusammen trifft man härter.":"Alone you hit. Together you hit harder."
 };
