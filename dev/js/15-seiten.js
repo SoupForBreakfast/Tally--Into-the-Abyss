@@ -1,15 +1,15 @@
 // Lager und Menüs ohne Scrollen: Was nicht auf den Bildschirm passt, wird auf Seiten verteilt (Leiste #pgr zum Blättern).
-// Reihenfolge: Bild kürzen, enger setzen, Bild weglassen, erst dann blättern. Gruppen mit Klasse pin (Zurück-Knöpfe) stehen auf jeder Seite.
+// Reihenfolge: Bild kürzen, enger setzen, Bild weglassen, erst dann blättern. Gruppen mit Klasse pin (Zurück-Knöpfe, Gebietsauswahl) stehen auf jeder Seite.
 const PGMENU=['settings','save','credits','vows','guild'],PGART=64;
 function pgOn(){return campOn()||PGMENU.includes(S.screen)}
-function pgKey(){return[S.screen,campOn()?campCur():'',S.screen==='chronik'?[S.chrC,S.chrI,S.sketch?1:0].join('.'):''].join('|')}
+function pgKey(){return[S.screen,campOn()?campCur():'',S.screen==='chronik'?[S.chrC,S.chrI,S.sketch?1:0].join('.'):S.screen==='beast'?S.bsA:''].join('|')}
 /* Kleinste Stücke, die zusammenbleiben: {els, top, bot, g: Gruppe, head: Überschrift, open: gehört zu einem aufgeklappten Eintrag} */
 function pgUnits(max){const U=[],add=(el,g,x)=>{const r=el.getBoundingClientRect();if(!r.height)return;const l=U[U.length-1];
   if(l&&l.g===g&&l.par===el.parentElement&&r.top<l.bot-2&&!x.head){l.els.push(el);l.top=Math.min(l.top,r.top);l.bot=Math.max(l.bot,r.bottom);l.open=l.open||x.open;return}
   U.push({els:[el],par:el.parentElement,g,top:r.top,bot:r.bottom,...x})},
  walk=(el,g,x)=>{const kids=[...el.children];if(el.getBoundingClientRect().height>max&&kids.length>1&&!el.matches('p,button,details')){const n=U.length;kids.forEach(k=>walk(k,g,{}));if(U[n])U[n].box=el}
   else add(el,g,{...x,head:x.head||el.matches('.gt')})};
- for(const c of $('#scene').children)walk(c,null,{});
+ for(const c of $('#scene').children)if(!c.matches('.pin'))walk(c,null,{});
  for(const g of document.querySelectorAll('#actions .grp:not(.pin)')){const h=g.querySelector(':scope>.gt');let op=0;if(h)add(h,g,{head:1});
   for(const c of g.querySelector(':scope>.row').children){if(c.matches('.exp,.xrow,.rw'))op=c.matches('.open')?1:0;walk(c,g,{open:op})}}
  return U}
@@ -38,7 +38,7 @@ function campFit(){const B=document.body,el=barEl('pgr');B.classList.remove('cfi
  if(art){const f=art.offsetHeight;art.style.height=Math.max(PGART,f-o)+'px';o=over();if(o<=0)return}
  B.classList.add('ceng');if(over()<=0)return;if(art){art.remove();if(over()<=0)return}
  B.classList.add('cpag');el.innerHTML='<button></button><span></span><button></button>';
- const pin=[...document.querySelectorAll('#actions .grp.pin')].reduce((s,g)=>s+g.offsetHeight+12,0),top=$('#scene').getBoundingClientRect().top+window.scrollY,room=lim()-top-pin-8,U=pgUnits(room);if(!U.length)return;
+ const pin=[...document.querySelectorAll('#actions .grp.pin,#scene>.pin')].reduce((s,g)=>s+g.offsetHeight+12,0),top=$('#scene').getBoundingClientRect().top+window.scrollY,room=lim()-top-pin-8,U=pgUnits(room);if(!U.length)return;
  const L=pgSplit(U,over,room),k=pgKey(),c=S.cpg&&S.cpg.k===k?S.cpg:S.cpg={k,i:0};
  // Neu aufgeklapptes zeigen, auch wenn es dadurch auf die nächste Seite rutscht
  const oi=U.findIndex(u=>u.open),os=oi<0?'':U[oi].els[0].textContent.slice(0,40);if(os&&c.o!==os){const q=L.findIndex(([a,b])=>oi>=a&&oi<b);if(q>=0)c.i=q}c.o=os;
