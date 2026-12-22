@@ -2,11 +2,11 @@
    Sie verändert die Fähigkeit der Klasse und kostet dafür etwas anderes. Beim Alten bleiben geht immer. Wirkung: hasG(id). */
 const WEGE={
 mauer:{cls:'krieger',n:'Mauer',sk:'125 % Schaden, danach stehst du in Deckung',pro:'Wehrst du einen Schlag ab, schlägst du zurück: 60 % deines Angriffs plus deine Verteidigung. Nach dem Schildschlag stehst du in Deckung',con:'Schildschlag betäubt nicht mehr'},
-brecher:{cls:'krieger',n:'Brecher',sk:'125 % Schaden, betäubt 1 Runde (Bosse: 70 %), danach +50 %',pro:'Nach jeder Betäubung durch den Schildschlag trifft dein nächster Hieb 50 % härter',con:'Abwehren blockt nur noch 50 %'},
-sturm:{cls:'klinge',n:'Klingensturm',sk:'5 Hiebe à 55 %, jeder mit +15 % Krit-Chance',pro:'Wirbelklinge schlägt fünfmal zu, je 55 % Schaden',con:'−10 % Ausweichen'},
-schatten:{cls:'klinge',n:'Schatten',sk:'Ein Hieb mit 135 %, immer kritisch, danach weichst du einmal aus',pro:'Wirbelklinge wird ein einziger Hieb, immer kritisch, und dem nächsten Angriff weichst du aus',con:'Nur noch 135 % Schaden statt dreimal 80 %'},
+brecher:{cls:'krieger',n:'Brecher',sk:'125 % Schaden, betäubt 1 Runde (Bosse: 70 %), danach +50 %',pro:'Nach jeder Betäubung durch den Schildschlag trifft dein nächster Hieb 50 % härter',con:'Abwehren blockt nur noch 60 %'},
+sturm:{cls:'klinge',n:'Klingensturm',sk:'5 Hiebe à 60 %, jeder mit +15 % Krit-Chance',pro:'Wirbelklinge schlägt fünfmal zu, je 60 % Schaden',con:'−10 % Ausweichen'},
+schatten:{cls:'klinge',n:'Schatten',sk:'Ein Hieb mit 135 %, immer kritisch, danach weichst du einmal aus',pro:'Wirbelklinge wird ein einziger Hieb, immer kritisch, und dem nächsten Angriff weichst du aus, auch Feuer und anderen Spezialangriffen',con:'Nur noch 135 % Schaden statt dreimal 80 %'},
 brand:{cls:'magier',n:'Flächenbrand',sk:'140 %, ignoriert Rüstung, brennt doppelt so stark',pro:'Was du mit Runenfeuer anzündest, brennt doppelt so stark und eine Runde länger',con:'Runenfeuer selbst trifft nur noch mit 140 %'},
-wall:{cls:'magier',n:'Runenwall',sk:'190 %, ignoriert Rüstung, erneuert deinen Schild',pro:'Runenfeuer gibt dir einen Runenschild in Höhe von 13 % deiner LP, höchstens 30 %',con:'Runenfeuer trifft nur noch mit 190 % und verbrennt nicht mehr'},
+wall:{cls:'magier',n:'Runenwall',sk:'190 %, ignoriert Rüstung, erneuert deinen Schild',pro:'Runenfeuer gibt dir einen Runenschild in Höhe von 9 % deiner LP, höchstens 30 %',con:'Runenfeuer trifft nur noch mit 190 % und brennt nur halb so stark'},
 opfer:{cls:'blut',n:'Opfer',sk:'450 % Schaden, kostet 2 % deiner LP',pro:'Blutpakt trifft mit 450 %',con:'Er heilt nicht mehr, sondern kostet dich 2 % deiner LP'},
 sauger:{cls:'blut',n:'Aderlasser',sk:'150 % Schaden, heilt um 80 % davon',pro:'Blutpakt heilt dich um 80 % des Schadens, dazu +4 % Lebensraub',con:'Blutpakt trifft nur noch mit 150 %'}
 };
