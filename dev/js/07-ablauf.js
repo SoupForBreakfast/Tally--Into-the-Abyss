@@ -85,7 +85,7 @@ function mapGet(nf){const s=mapSec(nf);if(!P.map||P.map.s!==s){const r0=_rng,k=P
 function mapReach(M,r){if(r===0)return M.rows[0].map((_,i)=>i);const p=M.pos;if(p&&p.r===r-1)return M.ed[r-1][p.i].slice();return M.rows[r].map((_,i)=>i)}
 function mapLbl(o){if(o.t==='kampf')return[T_("Kampf"),MAPRW[o.rw]];if(o.t==='haendler'&&o.deep)return[T_("Die Waage"),T_("alles umsonst, vorerst")];if(o.t==='ungewiss')return[o.h,'ungewiss'];return MAPL[o.t]||[o.t,'']}
 function mapImg(o,ai){const m={kampf:'m1',risiko:'m1',ungewiss:'m2',rast:'m3',haendler:'m4',tresorTuer:'m5',versteck:'m7',kammern:'m8'}[o.t];if(m&&IMG[m])return m;
- if(o.t==='rast')return IMG['r'+(ai+1)]?'r'+(ai+1):'o8';if(o.t==='haendler')return o.deep?aKey(51+(P&&P.map?P.map.s-51:0)):IMG['h'+(ai+1)]?'h'+(ai+1):'o9';if(o.t==='tresorTuer'||o.t==='drei')return'x3';if(o.t==='versteck')return IMG.x23?'x23':null;if(o.t==='kammern')return IMG.x22?'x22':null;return null}
+ if(o.t==='rast')return IMG['r'+(ai+1)]?'r'+(ai+1):'o8';if(o.t==='haendler')return o.deep?'or0':IMG['h'+(ai+1)]?'h'+(ai+1):'o9';if(o.t==='drei')return'z3';if(o.t==='tresorTuer')return'x3';if(o.t==='versteck')return IMG.x23?'x23':null;if(o.t==='kammern')return IMG.x22?'x22':null;return null}
 function mapPick(r,i){const M=P.map,o=M.rows[r][i],nf=M.s+r;M.pos={r,i};M.path.push([r,i]);
  try{if(P.rl)P.rl.push(T_("Karte Etage {0}: {1} → {2}{3}",nf,M.rows[r].map(x=>mapLbl(x).join(' ')).join(' | '),mapLbl(o).join(' '),o.t==='ungewiss'?` (${o.u})`:''))}catch(e){}
  P.mapNext={f:nf,o};sfx('step');enterDoor({t:o.t==='ungewiss'?(o.u==='amb'?'kampf':o.u):o.t})}
