@@ -3160,5 +3160,6 @@ const TX_UI={
 "Wo sein Atem die Wand traf, steckt Eis, das nicht taut. Es passt in deine Hand. Seelengebunden: Es kehrt nach jedem Abstieg in die Waffenkammer zurück.":"Where its breath hit the wall, there is ice that doesn't melt. It fits your hand. Soulbound: it returns to the armory after every descent.",
 "Die Beute aus der Stille liegt irgendwo hinter dir. Dort bleibt sie auch.":"The loot from the silence lies somewhere behind you. That's where it will stay.",
 "Hinter dir wird es wieder still.":"Behind you, it grows silent again.",
-"Was in der Stille aufwacht, musst du nicht besiegen. Lass alles fallen und renn. Das kostet 15 % LP und die Beute, mehr nicht.":"You don't have to defeat what wakes up in the silence. Drop everything and run. It costs 15% HP and the loot, nothing more."
+"Was in der Stille aufwacht, musst du nicht besiegen. Lass alles fallen und renn. Das kostet 15 % LP und die Beute, mehr nicht.":"You don't have to defeat what wakes up in the silence. Drop everything and run. It costs 15% HP and the loot, nothing more.",
+"Neben deinem Ohr flüstert es, ohne Atem: „{0}. {1}“":"Something whispers beside your ear, without breath: “{0}. {1}”"
 };
