@@ -266,3 +266,6 @@ body.nolog #loghead,body.nolog #log{display:none}
 /* Handy: Tippfläche der kleinen Knöpfe oben auf rund 44 px vergrößern, sichtbar bleiben sie klein */
 #snd::after,#cfgb::after,#shrb::after{content:'';position:absolute;inset:-10px -5px}
 @media(max-width:350px){.top h1{letter-spacing:.22em;padding-left:14px}}
+
+#tablk{position:fixed;inset:0;z-index:400;background:#060608;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}#tablk>div{max-width:26rem}#tablk .btn{display:inline-block;width:auto;margin:14px auto 0;text-align:center}
+#svw{position:fixed;bottom:0;left:0;right:0;z-index:300;background:#5a1d18;color:#f6e9e2;font-size:.85em;line-height:1.35;padding:8px 14px;text-align:center;pointer-events:none}

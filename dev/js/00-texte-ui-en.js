@@ -2587,5 +2587,13 @@ const TX_UI={
 "Diesen Code kennt der Stein nicht. Er sieht so aus: {0}":"The Stone doesn't know this code. It looks like this: {0}",
 "Bild und Strichliste, ohne Gegner zu verraten":"Image and tally marks, without giving away enemies",
 "Mit Bild · dein Freund bekommt dieselben Türen":"With image · your friend gets the same doors",
-"Dein Freund: Etage {0} · Du: Etage {1}":"Your friend: floor {0} · You: floor {1}"
+"Dein Freund: Etage {0} · Du: Etage {1}":"Your friend: floor {0} · You: floor {1}",
+"Das Spiel ist in einem anderen Tab offen":"The game is open in another tab",
+"Damit sich die Spielstände nicht überschreiben, spielt immer nur ein Tab.":"Only one tab can play at a time, so your saves don't overwrite each other.",
+"Hier weiterspielen":"Play here instead",
+"⚠ Der Speicher ist voll. Dein Spielstand wird gerade nicht gesichert. Kopiere den Spielstand-Code in den Einstellungen, dann schaffe Platz auf dem Gerät.":"⚠ Storage is full. Your game is not being saved right now. Copy your save code in the settings, then free up space on the device.",
+"Dein Fortschritt war beschädigt. Die letzte Sicherungskopie wurde geladen.":"Your progress was damaged. The latest backup has been loaded.",
+"Dein Fortschritt war beschädigt und ließ sich nicht retten.":"Your progress was damaged and could not be recovered.",
+"Der letzte Raum ließ sich nicht wiederherstellen. Du stehst wieder an der Weggabelung.":"The last room could not be restored. You are back at the fork in the path.",
+"Der letzte Abstieg ließ sich nicht wiederherstellen.":"Your last descent could not be restored."
 };
