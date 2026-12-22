@@ -340,3 +340,5 @@ body.ende #actions .btn{flex:1 1 40%}.shrb{border-color:#c9a23a;box-shadow:0 0 1
 #dock .btn.wide{max-width:none;flex:2 1 0}#dock .btn.wide>span{font-size:.86rem}.btn.pl.hl:not(.on){color:#e6c34a;border-color:#a8652a}
 body.rpag.dockon #app{padding-bottom:0;min-height:0!important}body.rpag #stage{margin-bottom:0}body.rpag .foot,body.rpag #loghead,body.rpag #log{display:none}body.rpag #scene:empty{margin:0;min-height:0}body.rpag #scene{min-height:0}
 body.rpag .grp{margin-bottom:8px}body.rpag #actions .row{gap:5px}body.rpag.ceng #actions .btn{padding-top:5px;padding-bottom:5px;line-height:1.28}body.rpag.ceng #actions .btn small{margin-top:0;line-height:1.25}body.rpag.ceng #scene{margin-bottom:6px}
+
+.lrm{display:flex;align-items:center;gap:8px;margin:2px 0 10px}.lrm span{font-size:.75em;letter-spacing:2px;text-transform:uppercase;opacity:.55}.lrm i{flex:1;border-radius:3px;background:#24262e}.lrm i.on{background:#8fb8d8}.lrm i.hot{background:#d0604c}

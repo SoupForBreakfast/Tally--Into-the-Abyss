@@ -1,8 +1,8 @@
 // Ansicht im Lager: Leiste oben (campBar), schwebende Bereiche unten (#dock) und Tätigkeiten des Bereichs darüber (#dsub).
 Object.assign(ICO,{cab:'<path d="M12 3v14M6 12l6 6 6-6M5 21h14"/>',cru:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',csc:'<path d="M4 8h11l5-2v3c-2 3-5 3-6 5v2h2v3H7v-3h2v-2C8 11 5 11 4 8z"/>',cla:'<path d="M12 4L3 20h18zM12 11l-4 9M12 11l4 9"/>',cwi:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>'});
 const CAREA=[['abstieg','cab','Abstieg'],['vorb','cru','Rüsten'],['schmiede','csc','Schmiede'],['lager','cla','Lager'],['wissen','cwi','Wissen']];
-const CSCR={forge:'schmiede',brut:'schmiede',bounty:'wissen',quests:'wissen',beast:'wissen',chronik:'wissen',kerben:'wissen',guild:'wissen',vows:'abstieg'};
-const CSUB={'vorb:anlegen':'armory','schmiede:schmieden':'forge','schmiede:veredeln':'forge','schmiede:schmelzen':'armory','schmiede:torvik':'brut','wissen:kopf':'bounty','wissen:auft':'quests','wissen:best':'beast'};
+const CSCR={forge:'schmiede',brut:'schmiede',bounty:'wissen',quests:'wissen',beast:'wissen',chronik:'wissen',kerben:'wissen',guild:'wissen',vows:'abstieg',leute:'lager'};
+const CSUB={'vorb:anlegen':'armory','schmiede:schmieden':'forge','schmiede:veredeln':'forge','schmiede:schmelzen':'armory','schmiede:torvik':'brut','wissen:kopf':'bounty','wissen:auft':'quests','wissen:best':'beast','lager:leute':'leute'};
 function campOn(){return!!meta.tut&&(!P||S.screen==='hub')&&(['hub','armory','ranks'].includes(S.screen)||!!CSCR[S.screen])}
 function campArea(){const s=S.screen;return CSCR[s]||(s==='armory'?(S.armMulti?'schmiede':'vorb'):tabOn(S.hubTab||'abstieg')?S.hubTab||'abstieg':'abstieg')}
 /* Herausforderungen erst nach dem ersten Abstieg oder mit angenommenem Code; vorher führt nur das ▾-Menü zur Code-Eingabe */
@@ -14,13 +14,13 @@ function campSubs(a){const m=meta,L=[],z=(k,l,on,dot)=>{if(on)L.push([k,l,dot])}
  if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1);z('chal',T_("Herausforderungen"),chalOn()||S.duelIn)}
  if(a==='vorb'){z('anlegen',T_("Anlegen"),la||(m.relics||[]).length||(m.mast||[]).length);z('training',T_("Training"),1);z('vorrat',T_("Vorräte"),(m.gold||0)>0||pk||la);z('begleiter',T_("Begleiter"),(m.pet&&m.pet.own&&m.pet.own.length)>0);z('stile',T_("Kampfstile"),runs>=2&&Object.keys(CLS).some(c=>!m.classes.includes(c)))}
  if(a==='schmiede'){z('schmieden',EN?'Craft':T_("Schmieden"),1);z('veredeln',T_("Veredeln"),1);z('schmelzen',T_("Einschmelzen"),1);z('torvik',T_("Torvik"),m.brutK||(m.mats||{}).wurm||(m.soulOwn||[]).length,!!m.zahnPend)}
- if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1)}
+ if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('leute',T_("Leute"),bewL().length,bewNew());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1)}
  if(a==='wissen'){z('ueber',T_("Übersicht"),1,kerbOpen()>0||wNewK('chronik'));z('kopf',T_("Kopfgeld"),(m.best||0)>=3||m.bounty.length,wNewK('bounty'));z('auft',T_("Aufträge"),1,wNewK('quests'));z('best',T_("Bestiarium"),(m.kills||0)>0,wNewK('beast'))}
  return L}
 function campSub(a){const L=campSubs(a).map(x=>x[0]),w=(S.sub||{})[a];return L.includes(w)?w:L[0]}
-function campCur(){const s=S.screen,a=campArea();return s==='forge'?(forgeRef()?'veredeln':'schmieden'):s==='brut'?'torvik':s==='armory'?(S.armMulti?'schmelzen':'anlegen'):s==='bounty'?'kopf':s==='quests'?'auft':s==='beast'?'best':s==='hub'?campSub(a):a==='wissen'?'ueber':''}
+function campCur(){const s=S.screen,a=campArea();return s==='forge'?(forgeRef()?'veredeln':'schmieden'):s==='brut'?'torvik':s==='armory'?(S.armMulti?'schmelzen':'anlegen'):s==='bounty'?'kopf':s==='quests'?'auft':s==='beast'?'best':s==='leute'?'leute':s==='hub'?campSub(a):a==='wissen'?'ueber':''}
 function forgeRef(){return!!S.refSel||(S.sub||{}).schmiede==='veredeln'}
-function campGo(a,u){if(u!=='chal')S.duelIn=false;S.sub=S.sub||{};u=u||campSub(a);S.sub[a]=u;S.hubTab=a;S.screen=CSUB[a+':'+u]||'hub';S.armMulti=u==='schmelzen';S.armPick=[];S.armSel=S.refSel=null;S.tvMsg=null;S.hbOpen=false;S.info=null;S.campTop=1}
+function campGo(a,u){if(u!=='chal')S.duelIn=false;S.sub=S.sub||{};u=u||campSub(a);S.sub[a]=u;S.hubTab=a;S.screen=CSUB[a+':'+u]||'hub';S.armMulti=u==='schmelzen';S.armPick=[];S.armSel=S.refSel=null;S.tvMsg=null;S.hbOpen=false;S.info=null;S.bewK=null;S.campTop=1}
 function campNav(){const a=campArea(),u=campCur();if((meta.tabNew||{})[a]){meta.tabNew[a]=0;saveMeta()}
  const g=group('');for(const [k,i,l] of CAREA){const on=tabOn(k);btn(g,on?l:l+' 🔒',on?()=>campGo(k):()=>{sys(T_("Noch verschlossen. Varga zeigt es dir {0}.",TABW[k==='schmiede'?'lager':k]))},{delay:40,cls:on?'':'locked',dock:{i,t:nmEN(l),n:!on?'🔒':k!==a&&tabDot(k)?'•':'',on:k===a}})}
  const L=campSubs(a);if(L.length>1){const s=group('');s.parentElement.classList.add('subn');for(const [k,l,d] of L)btn(s,l+(d&&k!==u?' <b class="tdot">•</b>':''),()=>campGo(a,k),{delay:40,cls:'pl'+(k===u?' on':'')})}}

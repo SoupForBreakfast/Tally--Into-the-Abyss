@@ -15,7 +15,7 @@ function wCounts(){return {chronik:Object.keys(LORE).filter(k=>(meta.lore||[]).i
 function wNewK(k){const c=wCounts();return (c[k]||0)>(((meta.seenW||{})[k])||0)}
 function wNew(){return kerbOpen()>0||['chronik','beast','quests','bounty'].some(wNewK)}
 function wSeen(){const m={chronik:'chronik',beast:'beast',quests:'quests',bounty:'bounty'}[S.screen];if(!m)return;const c=wCounts();meta.seenW=meta.seenW||{};if(meta.seenW[m]!==c[m]){meta.seenW[m]=c[m];saveMeta()}}
-function tabDot(k){const n=(meta.tabNew||{})[k];if(k==='lager')return n||!!campReady();if(k==='schmiede')return n||!!meta.zahnPend;if(k==='wissen')return n||wNew();return !!n}
+function tabDot(k){const n=(meta.tabNew||{})[k];if(k==='lager')return n||!!campReady()||bewNew();if(k==='schmiede')return n||!!meta.zahnPend;if(k==='wissen')return n||wNew();return !!n}
 const KERB=[
 {id:'erster',n:'Der erste Strich',d:'Zum ersten Mal unten gestorben.',h:'Jeder fängt so an.',r:10},
 {id:'heim',n:'Haken',d:'Lebend hochgeklettert.',h:'Nicht jeder Abstieg muss enden wie der letzte.',r:15},
