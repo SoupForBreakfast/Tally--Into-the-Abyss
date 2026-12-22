@@ -7,7 +7,7 @@ const SCRRUN=['combat','room','doors','loot','gate','acard','perks','prf','fire'
 function scrFit(y0){const app=$('#app'),sc=$('#stage');if(!app||!sc)return;const go=y=>window.scrollTo({top:Math.max(0,y),behavior:'auto'}),on=barOn(),off=on?barEl('hb').offsetHeight+10:48;app.style.paddingTop=on?off+'px':'';const lim=dockTop(),k=S.screen+'|'+(P?P.floor:'')+'|'+(S.screen==='combat'&&E?E.name:''),old=S._scrK,run=!!P&&SCRRUN.includes(S.screen);
 if(run){const top=sc.getBoundingClientRect().top+window.scrollY-off;
 // Kurze Bildschirme unten auffüllen, sonst schiebt der Browser die Seite beim Wechsel von allein nach oben.
-app.style.minHeight=`calc(100vh + ${Math.max(0,Math.round(top))}px)`;
+app.style.minHeight=`${window.innerHeight+Math.max(0,Math.round(top))}px`;
 if(k!==old&&old!==undefined){const b=S._scrBk;if(b&&b.k===k)go(b.y);else{go(y0);const w=[...document.querySelectorAll(S.screen==='doors'&&document.querySelector('.gmn.go')?'.gmn.go':'#actions .btn')],r=sc.getBoundingClientRect().top;if(r<off-1||w.some(e=>e.getBoundingClientRect().bottom>lim))go(top);if(S.screen==='doors'&&w.length){const d=Math.max(...w.map(e=>e.getBoundingClientRect().bottom))-lim+8;if(d>0&&document.querySelector('.gmn.go'))go(window.scrollY+d)}}}
 S._scrBk=null}
 else{app.style.minHeight='';if(P&&SCRTOP.includes(S.screen)&&S.screen!==S._lastScr&&old!==undefined&&SCRRUN.includes(old.split('|')[0]))S._scrBk={k:old,y:y0}}
@@ -38,7 +38,7 @@ try{audioScene()}catch(e){}
 try{const low=!!(P&&!P.tut&&['combat','doors','room','loot','perks','gate','inv'].includes(S.screen)&&P.hp>0&&P.hp/maxHp()<.25);document.body.classList.toggle('lowhp',low);AU.lowhp=low}catch(e){}
 $('#log').innerHTML=logs.slice(0,3).map((l,i)=>`<div class="${l.c}" style="opacity:${Math.max(.15,1-i*.22)}">${fxc(l.t)}</div>`).join('');{const t=$('#logtog');if(t)t.textContent=logs.length>3?T_("▸ alle {0}",logs.length):''}
 {let sh=document.getElementById('logsh');if(S.logOpen&&logs.length){if(!sh){sh=document.createElement('div');sh.id='logsh';document.body.appendChild(sh);sh.addEventListener('click',ev=>{if(ev.target.id==='logsh'||ev.target.closest('.lsx')){S.logOpen=false;render()}})}sh.innerHTML=T_("<div class=\"lsp\"><div class=\"lsh\">Verlauf<span class=\"lsx\">✕</span></div><div class=\"lsl\">{0}</div></div>",logs.map(l=>`<div class="${l.c}">${fxc(l.t)}</div>`).join(''));document.body.classList.add('lsopen')}else{if(sh)sh.remove();document.body.classList.remove('lsopen');if(S.logOpen&&!logs.length)S.logOpen=false}}
-try{artFit()}catch(e){}try{storyFit()}catch(e){}try{scrFit(y0)}catch(e){}
+try{artFit()}catch(e){}try{storyFit()}catch(e){}try{roomFit()}catch(e){}try{scrFit(y0)}catch(e){}
 miniCheck()}
 // Im Kampf: LP des Gegners unter der Leiste zeigen, sobald sein Kasten weggescrollt ist
 function miniCheck(){const m=document.querySelector('#hb .hbe'),b=document.querySelector('#scene .enemy');if(!m||!b)return;m.classList.toggle('on',b.getBoundingClientRect().bottom<$('#hb').offsetHeight+4)}
