@@ -2,16 +2,36 @@
 const QUESTS=[
 {id:'f5',t:'Erreiche Etage 5',c:()=>meta.best>=5,r:15},{id:'f10',t:'Erreiche Etage 10',c:()=>meta.best>=10,r:30},
 {id:'f20',t:'Erreiche Etage 20',c:()=>meta.best>=20,r:60},{id:'f30',t:'Erreiche Etage 30',c:()=>meta.best>=30,r:100},{id:'f50',t:'Erreiche Etage 50',c:()=>meta.best>=50,r:200},
-{id:'f60',t:'Befreie Orm, den Knüpfer (Etage 60)',deep:1,c:()=>(meta.gwin||[]).includes(60),r:250},{id:'f70',t:'Stell Ysolde, die Kartenzeichnerin (Etage 70)',deep:1,c:()=>(meta.gwin||[]).includes(70),r:300},{id:'f80',t:'Bring Bruder Aldos Licht zurück (Etage 80)',deep:1,c:()=>(meta.gwin||[]).includes(80),r:350},{id:'f90',t:'Begegne Vargas Schatten (Etage 90)',deep:1,c:()=>(meta.gwin||[]).includes(90),r:400},{id:'f95',t:'Besiege das Ungezählte und geh hinaus',deep:1,c:()=>(meta.lore||[]).includes('ausgang'),r:600},
+{id:'f60',t:'Befreie Orm, den Knüpfer (Etage 60)',at:60,c:()=>(meta.gwin||[]).includes(60),r:250},{id:'f70',t:'Stell Ysolde, die Kartenzeichnerin (Etage 70)',at:70,c:()=>(meta.gwin||[]).includes(70),r:300},{id:'f80',t:'Bring Bruder Aldos Licht zurück (Etage 80)',at:80,c:()=>(meta.gwin||[]).includes(80),r:350},{id:'f90',t:'Begegne Vargas Schatten (Etage 90)',at:90,c:()=>(meta.gwin||[]).includes(90),r:400},{id:'f95',t:'Besiege das Ungezählte und geh hinaus',at:95,c:()=>(meta.lore||[]).includes('ausgang'),r:600},
 {id:'k25',t:'Besiege 25 Gegner',c:()=>meta.kills>=25,r:15},{id:'k100',t:'Besiege 100 Gegner',c:()=>meta.kills>=100,r:40},{id:'k300',t:'Besiege 300 Gegner',c:()=>meta.kills>=300,r:100},
 {id:'e1',t:'Besiege einen Elite',c:()=>meta.elites>=1,r:15},{id:'e10',t:'Besiege 10 Elites',c:()=>meta.elites>=10,r:50},
-{id:'b1',t:'Kassiere ein Kopfgeld',c:()=>meta.bounty.length>=1,r:20},{id:'b5',t:'Kassiere 5 Kopfgelder',c:()=>meta.bounty.length>=5,r:60},{id:'b10',t:'Leere die Kopfgeldliste',c:()=>meta.bounty.length>=10,r:200},
+{id:'b1',t:'Kassiere ein Kopfgeld',c:()=>meta.bounty.length>=1,r:20},{id:'b5',t:'Kassiere 5 Kopfgelder',c:()=>meta.bounty.length>=5,r:60},{id:'b10',t:'Kassiere 10 Kopfgelder',c:()=>meta.bounty.length>=10,r:200},
 {id:'v1',t:'Öffne eine versiegelte Tür',c:()=>meta.vaults>=1,r:15},{id:'v10',t:'Öffne 10 versiegelte Türen',c:()=>meta.vaults>=10,r:50},
 {id:'l10',t:'Erreiche Stufe 10 in einem Run',c:()=>meta.maxLvl>=10,r:40},{id:'leg',t:'Finde einen legendären Gegenstand',c:()=>meta.legend>=1,r:30},
 {id:'u1',t:'Finde ein Unikat',c:()=>meta.uniq.length>=1,r:40},{id:'u5',t:'Finde 5 Unikate',c:()=>meta.uniq.length>=5,r:120},
 {id:'w1',t:'Schaffe einen Riss der Woche',c:()=>(meta.weeks||0)>=1,r:50},{id:'vq',t:'Bring Vargas Liste zu Ende',c:()=>meta.vq>=4,r:100},
 {id:'lift',t:'Fahr mit dem Förderkorb hoch',c:()=>!!meta.lifted,r:80},
+/* Neue Aufträge nur hier hinten anhängen: 00-texte-en.js zählt die Stellen mit. at = erst sichtbar, wenn diese Etage erreicht ist (keine Spoiler). */
+{id:'f55',t:'Erreiche Etage 55',at:51,c:()=>meta.best>=55,r:80},
+{id:'f65',t:'Erreiche Etage 65',at:60,c:()=>meta.best>=65,r:100},
+{id:'f75',t:'Erreiche Etage 75',at:70,c:()=>meta.best>=75,r:120},
+{id:'f85',t:'Erreiche Etage 85',at:80,c:()=>meta.best>=85,r:140},
+{id:'r4',t:'Erlebe 5 Begegnungen in der Leere',at:41,c:()=>evN(4)>=5,r:50},
+{id:'r5',t:'Erlebe 5 Begegnungen im Gewebe',at:51,c:()=>evN(5)>=5,r:60},
+{id:'r6',t:'Erlebe 5 Begegnungen im Vergessenen Reich',at:61,c:()=>evN(6)>=5,r:60},
+{id:'r7',t:'Erlebe 5 Begegnungen im Sternenschacht',at:71,c:()=>evN(7)>=5,r:60},
+{id:'r8',t:'Erlebe 5 Begegnungen in der Ankerkammer',at:81,c:()=>evN(8)>=5,r:60},
+{id:'r9',t:'Erlebe 3 Begegnungen im Ursprung',at:91,c:()=>evN(9)>=3,r:80},
+{id:'rd5',t:'Öffne 5 Rätseltüren',c:()=>(meta.riddles||0)>=5,r:40},
+{id:'rd25',t:'Öffne 25 Rätseltüren',at:51,c:()=>(meta.riddles||0)>=25,r:100},
+{id:'v25',t:'Öffne 25 versiegelte Türen',at:51,c:()=>meta.vaults>=25,r:80},
+{id:'k1000',t:'Besiege 1000 Gegner',at:51,c:()=>meta.kills>=1000,r:100},
+{id:'e50',t:'Besiege 50 Elites',at:51,c:()=>meta.elites>=50,r:90},
+{id:'leg10',t:'Finde 10 legendäre Gegenstände',at:51,c:()=>meta.legend>=10,r:70},
+{id:'w5',t:'Schaffe 5 Risse der Woche',at:51,c:()=>(meta.weeks||0)>=5,r:100},
+{id:'b14',t:'Leere die Kopfgeldliste',at:81,c:()=>meta.bounty.length>=BOUNTIES.length,r:150},
 ];
+const evN=ai=>(meta.evA||{})[ai]||0,qVis=q=>!q.at||(meta.best||0)>=q.at||(meta.quests||[]).includes(q.id);
 const rwS=b=>Math.round(b*Math.max(1,1+((typeof meta!=='undefined'&&meta.best)||0)/30));
 function checkQuests(){for(const q of QUESTS)if(!meta.quests.includes(q.id)&&q.c()){meta.quests.push(q.id);const r=rwS(q.r);meta.essence+=r;saveMeta();sys(T_("Auftrag erfüllt: {0} · +{1} ✧",q.t,r))}}
 const gName=f=>{if(f===40&&hrimT())return KALDRA;if(f>50&&f%10===5&&deepB(f))return deepB(f).n;const ai=Math.min(AREAS.length-1,Math.floor((f-1)/10));return f%10===5?TW[Math.min(4,ai)].n:AREAS[ai].boss};
