@@ -187,6 +187,7 @@ g=group(T_("Gilt für jeden Abstieg"));const kz=d=>{const t=nmAll(d);return S.up
 for(const u of UPG){const l=ul(u.id);if(l>=u.max){rowB(g,`${u.name} ${l}/${u.max}`,'✓',()=>{},{dis:true,sub:kz(typeof u.desc==='function'?u.desc(l-1):u.desc)});continue}
 const c=u.cost(l);rowB(g,`${u.name} ${l}/${u.max}`,`<span class="c-ess">${c}<b></b> ✧</span>`,()=>{meta.essence-=c;meta.up[u.id]=l+1;saveMeta();sys(T_("{0} gestärkt ({1}/{2}).",u.name,l+1,u.max))},{sub:kz(typeof u.desc==='function'?u.desc(l):u.desc),dis:meta.essence<c})}
 btn(g,S.upInfo?T_("ⓘ Details ausblenden"):T_("ⓘ Alle Details anzeigen"),()=>{S.upInfo=!S.upInfo},{cls:'info',delay:40})}
+if(T==='vorb'&&U==='begleiter')petScreen();
 const lockd=Object.keys(CLS).filter(id=>!meta.classes.includes(id));
 if(T==='vorb'&&U==='stile'){g=group(T_("Kampfstile lernen"));for(const id of lockd){const c=CLS[id];btn(g,c.name,()=>{meta.essence-=c.cost;meta.classes.push(id);saveMeta();sys(T_("Neuer Kampfstil: {0}.",c.name))},{sub:clsSub(id,`<span class="c-ess">${c.cost}<b></b> ✧</span>`),dis:meta.essence<c.cost})}}
 {const pk=meta.pack||{},pl=QM.filter(q=>pk[q.id]).map(q=>`${pk[q.id]}× ${q.n}`);
