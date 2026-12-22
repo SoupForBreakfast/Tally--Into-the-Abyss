@@ -163,6 +163,8 @@ CONTENT_JS = r"""
   // Bilder aller IMG-Einträge
   for (const k in IMG) if (!fs.includes('img/' + k + '.webp')) out.push('IMG-Eintrag ohne Datei: ' + k);
   // Lagerbildschirme
+  // Chronik: jeden Eintrag jedes Kapitels einzeln anzeigen
+  if (window.__EN) { const _l = meta.lore; meta.lore = Object.keys(LORE); const CA = chapAll(); for (let c = 0; c < CA.length; c++) for (let i = 0; i < CA[c][1].length; i++) { P = null; S.screen = 'chronik'; S.sketch = 0; S.chrC = c; S.chrI = i; try { window.__B = []; render(); txDom(document.body) } catch (e) { err('Chronik ' + CA[c][0], e) } deChk('Chronik ' + CA[c][0] + ' ' + (i + 1), document.querySelector('#scene').innerText) } meta.lore = _l; S.chrC = null }
   for (const sc of ['hub','forge','guild','bounty','quests','chronik','settings','ranks','beast']) { P = null; S.screen = sc; try { window.__B = []; render() } catch (e) { err('Lager ' + sc, e) } const t = document.body.innerText; const m = t.match(/.{0,50}(NaN|undefined|\[object Object\]).{0,30}/); if (m) out.push(`Lager ${sc}: Text "${m[0]}"`); if (window.__EN) deChk('Lager ' + sc, t) }
   // Alle Bereiche und Tätigkeiten im Lager, mit weit fortgeschrittenem Spielstand (Unikate, Trophäen, Ankerkette offen)
   { const keep = meta; meta = JSON.parse(JSON.stringify(meta)); Object.assign(meta, {tut: true, intro: true, share: false, runs: 40, best: 52, rank: 4, bosses: 20, kills: 90, camp: 3, gold: 9000, essence: 900, endWon: 1, chain: 0, brutK: 1, torvik: 1, tabsV: 1, tabs: {vorb: 1, lager: 1, wissen: 1}, classes: ['krieger'], mats: {m0: 20, m1: 20, m2: 20, m3: 20, m4: 20, kern: 9, wurm: 9, glied: 1}, uniq: ['grinna'], troph: {grinna: 2}, relics: Object.keys(RELIC).slice(0, 2)});
