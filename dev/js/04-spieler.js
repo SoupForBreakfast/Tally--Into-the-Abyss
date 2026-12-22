@@ -206,7 +206,7 @@ baseHp:Math.round((c.hp+ul('vit')*6)*(meta.vq>=4?1.1:1)*((meta.wk||{}).orden?1.0
 bonus:{hp:0,atk:0,def:0,crit:0,ls:0,thorns:0,gold:0,luck:0,cdr:0,potion:0,rage:0,regen:0,exec:0},
 perks:[],bag:[],keys:0,kindling:0,bells:0,burn:0,frozen:0,mod:'ruhig',startBest:meta.best,weapon:null,armor:null,cd:0,ess:0,kills:0,bosses:0,revive:false,rageStacks:0,poison:0,defending:false};
 P.hp=maxHp()}
-const maxHp=()=>{let v=Math.round((1-.05*(P.fat||0))*(P.baseHp+P.bonus.hp+gv(P.armor,'hp')+gs('hp'))*(1+((P.bonus.hpP||0)+mp('hpP')+ul('vit')*3+Math.floor(ul('vit')/5)*5+(hasS('spiegel')?8:0)+(brutSet()?15:0))/100));if(hasS('kalt'))v=Math.round(v*.92);if(hasS('schwer'))v=Math.round(v*1.15);if(vowL('fleisch'))v=Math.round(v*(1-.1*vowL('fleisch')));if(P.voidL)v=Math.round(v*(1-P.voidL/100));if(P.wound)v=Math.round(v*.85);return Math.max(1,v)};
+const maxHp=()=>{let v=Math.round((1-.05*(P.fat||0))*(P.baseHp+P.bonus.hp+gv(P.armor,'hp')+gs('hp'))*(1+((P.bonus.hpP||0)+mp('hpP')+ul('vit')*3+Math.floor(ul('vit')/5)*5+(hasS('spiegel')?8:0)+(brutSet()?15:0))/100));if(hasS('kalt'))v=Math.round(v*.92);if(hasS('schwer'))v=Math.round(v*1.15);if(vowL('fleisch'))v=Math.round(v*(1-.1*vowL('fleisch')));if(hasW('glas'))v=Math.round(v*.5);if(P.voidL)v=Math.round(v*(1-P.voidL/100));if(P.wound)v=Math.round(v*.85);return Math.max(1,v)};
 const favAtk=()=>P&&P.weapon&&(CLS[P.cls].fav||[]).includes(P.weapon.type)?Math.round((P.baseAtk+P.bonus.atk+P.weapon.atk+P.rageStacks+gs('atk'))*.1):0;
 const goldAtk=()=>pCount('gold')?Math.min(12,Math.floor(P.gold/(8*(P.floor+5)))):0;
 const atkPct=()=>{const r=(P.bonus.atkP||0)+goldAtk()+mp('atkP')+ul('str')*2+Math.floor(ul('str')/5)*3+(hasS('spiegel')?8:0)+(brutSet()?15:0);return r>60?Math.round(60+(r-60)/2):r};
@@ -222,13 +222,13 @@ const refCost=(it,n)=>({g:Math.round(240*(matT(it)+1)*(n+1)*(1+it.r*.5)),k:'m'+m
 const gsc=it=>{try{if(!P||!it||!it.armT||P.tut)return 1;const L=ilvOf(it);if(L==null)return 1;const cap=Math.max(1,P.floor);if(L<=cap)return 1;return Math.max(.15,(2+cap*.55)/(2+L*.55))}catch(e){return 1}};
 const gv=(it,k)=>it&&it[k]?Math.round(it[k]*(k==='atk'||k==='def'||k==='hp'?gsc(it):1)):0;
 const atk=()=>{let v=(1-.05*(P.fat||0))*(P.baseAtk+P.bonus.atk+gv(P.weapon,'atk')+P.rageStacks+gs('atk')+favAtk())*(1+atkPct()/100);v=Math.round(v);if(!P.weapon&&!P.tut)v=Math.round(v*.6);return hasS('schatten')?Math.round(v*.9):v};
-const def=()=>{const v=Math.max(0,P.baseDef+P.bonus.def+gv(P.armor,'def')+gs('def'));return hasS('stumm')?Math.floor(v*.9):v};
+const def=()=>{if(hasW('haut'))return 0;const v=Math.max(0,P.baseDef+P.bonus.def+gv(P.armor,'def')+gs('def'));return hasS('stumm')?Math.floor(v*.9):v};
 const critRaw=()=>P.baseCrit+P.bonus.crit+(P.weapon?(P.weapon.crit||0)+(wt(P.weapon).crit||0):0)+(P.armor?at_(P.armor).crit||0:0)+gs('crit')+(hasS('kalt')?8:0)+(P.cls==='klinge'?(P.rhy||0)*(6+(P.bonus.brhy||0)):0);
 const critOver=()=>Math.max(0,critRaw()-75);
 const critMul=()=>2+critOver()/100;
-const crit=()=>Math.max(0,Math.min(75,P.baseCrit+P.bonus.crit+(P.weapon?(P.weapon.crit||0)+(wt(P.weapon).crit||0):0)+(P.armor?at_(P.armor).crit||0:0)+gs('crit')+(hasS('kalt')?8:0)+(hasR('ylva')?6:0)+(hasR('motte')?4:0)+(P.cls==='klinge'?(P.rhy||0)*(6+(P.bonus.brhy||0)):0)));
+const crit=()=>hasW('ruhig')?0:Math.max(0,Math.min(75,P.baseCrit+P.bonus.crit+(P.weapon?(P.weapon.crit||0)+(wt(P.weapon).crit||0):0)+(P.armor?at_(P.armor).crit||0:0)+gs('crit')+(hasS('kalt')?8:0)+(hasR('ylva')?6:0)+(hasR('motte')?4:0)+(P.cls==='klinge'?(P.rhy||0)*(6+(P.bonus.brhy||0)):0)));
 const lsP=()=>P.bonus.ls+(P.bonus.vamp||0)+(P.weapon?(P.weapon.ls||0)+(wt(P.weapon).ls||0):0)+gs('ls')+(hasS('blut')?6:0)+(P&&P.cls==='blut'?5:0);
-const dodgeRaw=()=>(P.armor?(at_(P.armor).dodge||0)+(P.armor.dodge||0):0)+(P.bonus.dodge||0)+(P.bonus.rflx||0)+gs('dodge')+(hasS('schatten')?8:0)+(P.cls==='klinge'?10:0)+(hasR('weissfell')?6:0)+(hasR('motte')?4:0);
+const dodgeRaw=()=>(P.armor?(at_(P.armor).dodge||0)+(P.armor.dodge||0):0)+(P.bonus.dodge||0)+(P.bonus.rflx||0)+gs('dodge')+(hasS('schatten')?8:0)+(P.cls==='klinge'?10:0)+(hasR('weissfell')?6:0)+(hasR('motte')?4:0)+(hasW('haut')?30:0);
 const dodge=()=>Math.max(0,Math.min(60,dodgeRaw()));
 const cntP=()=>Math.min(100,Math.max(0,dodgeRaw()-60)*3);
 const drRaw=()=>(P.bonus.dr||0)+mp('dr')+Math.round(ul('def')*1.5)+(hasU('chitin')?20:0)+(hasU('kokon')?12:0)+setB('dr');
@@ -237,7 +237,7 @@ const thOver=()=>Math.max(0,drRaw()-60);
 const stunP=skill=>wp('stun')+(hasU('schlacke')?20:0)+mp('stun')+(skill?0:(P.bonus.sschwer||0));
 const skillP=()=>(P.armor?at_(P.armor).skill||0:0)+(P.weapon?wt(P.weapon).skill||0:0)+gs('skill')+(P.bonus.fskill||0);
 const wp=k=>(P.weapon?(wt(P.weapon)[k]||0)+(k==='stun'||k==='bleed'?P.weapon[k]||0:0):0)+(k==='bleed'||k==='stun'?gs(k):0);
-function heal(n){if(E&&E.sig===80&&E.lamp&&E.hp>0)n=Math.round(n*.5);const b=P.hp;P.hp=Math.min(maxHp(),P.hp+n);const got=P.hp-b;if(P.cls==='blut'&&E&&E.hp>0&&n>got){const cap=Math.round(maxHp()*.25);P.bres=Math.min(cap,(P.bres||0)+Math.round(n-got))}return got}
+function heal(n,win){if(!win&&hasW('magen'))n=Math.round(n*.5);if(E&&E.sig===80&&E.lamp&&E.hp>0)n=Math.round(n*.5);const b=P.hp;P.hp=Math.min(maxHp(),P.hp+n);const got=P.hp-b;if(P.cls==='blut'&&E&&E.hp>0&&n>got){const cap=Math.round(maxHp()*.25);P.bres=Math.min(cap,(P.bres||0)+Math.round(n-got))}return got}
 const goldMul=()=>(P&&P.ngp?1.5:1)*Math.min(2,rm('gold',1)*(hasS('gier')?1.3:1)*(1+(ul('gier')*15+P.bonus.gold+gs('gold')+(hasR('zoellner')?20:0))/100))*(hasC('armut')?.85:1);
 const goldAmt=m=>Math.round((ri(3,7)+P.floor*1.5)*m*goldMul());
 function gainXp(x){if(P.rested)x=Math.round(x*1.15);P.xp+=x;while(P.xp>=P.xpNext){P.xp-=P.xpNext;P.lvl++;P.xpNext=Math.round(BAL.xpB*Math.pow(P.lvl,BAL.xpE));if(!P.tut&&P.lvl>meta.maxLvl){meta.maxLvl=P.lvl;saveMeta()}P.baseHp+=BAL.lh;if(P.lvl%BAL.laEvery===0)P.baseAtk+=1;heal(Math.round(maxHp()*.25));sys(T_("Stufe {0} erreicht. Wähle eine Fähigkeit.",P.lvl));S.queue.push({k:'perks',t:T_("Aufstieg – Stufe ")+P.lvl})}}
@@ -251,7 +251,7 @@ function brennSay(){const n=Date.now();if(S.brennT&&n-S.brennT<120000&&R()>.3)re
 const CAPS={keys:[5,'Schlüssel',40],bells:[3,'Händlerglocke',60],kindling:[3,'Zunder',25]};
 function capItems(){if(!P)return;for(const k in CAPS){const [mx,n,v]=CAPS[k];if((P[k]||0)>mx){const x=P[k]-mx;P[k]=mx;P.gold+=x*v;log(T_("Kein Platz mehr für {0}. {1} tauschst du gegen {2} Gold.",n,x>1?x+T_(" Stück"):T_("Eins"),x*v),'goldt')}}}
 const potMax=()=>Math.max(1,5+(P&&P.perks&&P.perks.includes('potion')?1:0)-vowL('trank'));function gainPot(n=1){let over=0;for(let i=0;i<n;i++){if(P.potions<potMax())P.potions++;else over++}if(over){const h=heal(potHeal()*over);log(h>0?T_("Kein Platz mehr für Tränke. Du trinkst {0}. +{1} LP",over>1?over+(EN?' right away':' gleich'):'ihn gleich',h):T_("Kein Platz mehr für Tränke. {0} verloren.",over>1?T_("Sie gehen"):T_("Er geht")),h>0?'good':'dim')}}
-const potHeal=(x=0)=>Math.round(maxHp()*.4*(1+(P.bonus.potion+x+(hasR('mutter')?25:0))/100)*(hasS('schwer')?.9:1)*(hasC('bruch')?.7:1)*(P.cls==='blut'?.7:1));
+const potHeal=(x=0)=>Math.round(maxHp()*(hasW('kelch')?.2:.4)*(1+(P.bonus.potion+x+(hasR('mutter')?25:0))/100)*(hasS('schwer')?.9:1)*(hasC('bruch')?.7:1)*(P.cls==='blut'?.7:1));
 const cdNow=(x=0)=>Math.max(2,CLS[P.cls].skill.cd-P.bonus.cdr-x+(hasS('wach')?1:0)+(hasC('unrast')?1:0));
 const PR=[{n:'Gewöhnlich',m:1},{n:'Selten',m:1.5},{n:'Episch',m:2},{n:'Legendär',m:3}];
 const rnd=v=>Math.max(1,Math.round(v));const mR=m=>Math.max(0,PR.findIndex(x=>x.m===m));const tierCur=id=>P.perkR&&P.perkR[id]!=null?P.perkR[id]:-1;

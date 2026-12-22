@@ -12,6 +12,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 03-geschichte: Erzähltexte (LORE, BOUNTIES, INTRO, FUNDE, SAGA, STORIES …)
   - 04-spieler: Zustand `S`, Spieler `P`, Fähigkeiten
   - 04-verschmelzung: Verschmelzungen aus zwei Fähigkeiten (FUS, hängen in PERKS; Wirkung über hasF(id) in 06-kampf)
+  - 04-wende: Wendepunkte, eine Regel je Abstieg hinter dem ersten Wächter ab Etage 10 (P.wende, Wirkung über hasW(id))
   - 05-gegenstaende-gegner (auch EVB), 06-kampf, 07-ablauf (Etagen, Karte mapGen)
   - 08-pruefung: Prüfungsfragen (QPOOL), Ereignisse (EVENTS), KAM
   - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
