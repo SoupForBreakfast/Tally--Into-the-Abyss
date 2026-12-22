@@ -196,6 +196,7 @@ motte:{n:'Mottenstaubmantel',slot:'a',type:'mantel',d:'+12 % Ausweichen',x:{dodg
 abdruck:{n:'Schwarzer Abdruck',slot:'w',type:'schwert',d:'Deine Fähigkeit macht 30 % mehr Schaden'},
 mott:{n:'Motts Rattenmesser',slot:'w',type:'dolch',d:'Jeder Treffer heilt dich um 2 % deiner max. LP'},
 zaehlende:{n:'Der fünfte Schnitt',slot:'w',type:'dolch',d:'Jeder fünfte Treffer macht dreifachen Schaden'},
+griffel:{n:'Griffel der Sammlerin',slot:'w',type:'dolch',r4:1,d:'Jeder Sieg in diesem Abstieg macht dich stärker: +1 % Schaden (bis +25 %) · seelengebunden'},
 kaelen:{n:'Kaelens Klinge',slot:'w',type:'schwert',d:'Je weniger LP du hast, desto härter schlägst du'},
 harrek:{n:'Harreks letztes Glied',slot:'w',type:'hammer',r4:1,d:'Jeder Treffer im Kampf schmiedet nach: +5 % Schaden pro Treffer (bis +50 %) · jeder zehnte Treffer schlägt doppelt · wächst mit der Tiefe'},
 vurmzahn:{n:'Vurmzahn',slot:'w',type:'dolch',r4:1,d:'Jeder Treffer reißt eine Wunde auf, und Blutung heilt dich um die Hälfte ihres Schadens · seelengebunden'},
