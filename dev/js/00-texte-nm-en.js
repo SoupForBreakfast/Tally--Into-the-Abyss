@@ -1805,5 +1805,5 @@ const TX_NM={
 "150 % Schaden, heilt um 80 % davon":"150% damage, heals for 80% of it",
 "Blutpakt heilt dich um 80 % des Schadens, dazu +4 % Lebensraub":"Blood Pact heals you for 80% of the damage, plus +4% lifesteal",
 "Blutpakt trifft nur noch mit 150 %":"Blood Pact hits for only 150%",
-"Raunächte":"Rough Nights"
+"Raunächte":"Smoke Nights"
 };
