@@ -176,7 +176,9 @@ const draw=im=>{c.fillStyle='#0c0c0e';c.fillRect(0,0,W,H);const IH=640;
  T(T_("{0} · Stufe {1} · {2} Gegner",CLS[x.cls].name,x.lvl,x.kills),840,38,'#d9d6cf');
  let y=900;if(x.newBest||sh.ng){T([x.newBest?T_("Neuer Rekord"):'',sh.ng?T_("Neues Spiel+"):''].filter(Boolean).join(' · '),y,30,'#d9b45a');y+=50}
  if(x.daily){T(RMODS[x.mod].n,y+10,34,'#d9d6cf');T(x.floor>50?T_("Ziel: Etage {0}",x.dgoal):dayTally(x),y+68,44,'#d9b45a',1,W-120);y+=120}else if(!x.retreat&&rc&&rc.killer){T(T_("Getötet von"),y+10,28,'#77746d');T(nmEN(rc.killer),y+68,54,'#d65a5a',1,W-120);y+=120}
- const G=(sh.gear||[]).slice(0,5);if(G.length){y+=20;c.strokeStyle='#2b2b30';c.lineWidth=2;c.beginPath();c.moveTo(240,y);c.lineTo(W-240,y);c.stroke();y+=50;const lh=G.length>4&&y>1050?40:46;G.forEach(i=>{T(nmEN(i.n),y,lh-12,RAR[i.r||0].c,0,W-160);y+=lh})}
+ if(x.eint&&!x.daily){const tx=eintragTxt(x.eint,1),mw=W-200,ws=tx.split(' '),L=[];let ln='';c.font="italic 30px Georgia,'Times New Roman',serif";for(const w of ws){const t=ln?ln+' '+w:w;if(c.measureText(t).width>mw&&ln){L.push(ln);ln=w}else ln=t}if(ln)L.push(ln);if(L.length>3){L.length=3;L[2]=L[2].replace(/[ ,.;:]*\S*$/,'')+'…'}
+ c.textAlign='center';c.fillStyle='#a8a59e';c.shadowBlur=0;y+=10;L.forEach((t,i)=>c.fillText(t,W/2,y+i*40));y+=L.length*40}
+ const lhG=40,G=(sh.gear||[]).slice(0,Math.max(0,Math.min(5,Math.floor((H-150-(y+70))/lhG))));if(G.length){y+=20;c.strokeStyle='#2b2b30';c.lineWidth=2;c.beginPath();c.moveTo(240,y);c.lineTo(W-240,y);c.stroke();y+=50;const lh=x.eint&&!x.daily?lhG:G.length>4&&y>1050?40:46;G.forEach(i=>{T(nmEN(i.n),y,lh-12,RAR[i.r||0].c,0,W-160);y+=lh})}
  c.fillStyle='#0c0c0e';c.fillRect(0,H-120,W,120);c.strokeStyle='#2b2b30';c.beginPath();c.moveTo(0,H-120);c.lineTo(W,H-120);c.stroke();
  T(T_("Schaffst du es tiefer?")+(runCode(x)?' · Code '+runCode(x):''),H-66,34,'#d9d6cf');T(GAMEURL.replace('https://','').replace(/\/$/,''),H-26,24,'#77746d');
  cv.toBlob(b=>res(b),'image/png')};
