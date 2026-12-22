@@ -18,8 +18,7 @@ const INTRO=['Varga sitzt am Feuer, nah am Rand. Ihr linker Ärmel ist leer. „
 const TUT_END=['Varga wartet oben am Rand des Abgrunds und hält dir die Hand hin. „Na also. Geht doch.“',
 '„Eins musst du wissen: Unten wirst du sterben, nicht nur einmal. Dann wachst du hier am Stein auf, und Brenn macht dir einen Strich in sein Buch. Alles, was du dabeihattest, ist weg. Gold, Waffen, alles.“',
 '„Was bleibt, sind die Splitter. Die hängen an dir, nicht an deinem Rucksack. Bring sie ins Lager, dann mach ich dich zäher.“\nSie drückt dir ein kleines Säckchen in die Hand. „Für den Anfang.“\n+20 Seelensplitter',
-'„Und noch was. Nach jedem Wächter gibt es einen Schacht nach oben. Wer da hochklettert, kommt lebend an, kriegt bei Brenn einen Haken und mehr Splitter. Wer weitergeht … tja. Musst du selbst wissen.“',
-'„Ach ja: Schau ab und zu auf die Kopfgeldliste am Stein. Da hängen die Biester, die uns am meisten Ärger machen. Wer eins erledigt, kriegt von mir eine ordentliche Ladung Splitter.“'];
+'„Und noch was. Nach jedem Wächter gibt es einen Schacht nach oben. Wer da hochklettert, kommt lebend an, kriegt bei Brenn einen Haken und mehr Splitter. Wer weitergeht … tja. Musst du selbst wissen.“'];
 
 // Chronik
 const LORE={
