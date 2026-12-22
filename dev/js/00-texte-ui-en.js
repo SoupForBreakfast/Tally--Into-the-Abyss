@@ -2259,7 +2259,7 @@ const TX_UI={
 "Du hast nur {0} Gold":"You only have {0} gold",
 "Kostet keinen Zug · nächste Runde greift er nicht an · nach dem Sieg bekommst du alles zurück":"Costs no turn · next round he doesn't attack · after the win you get it all back",
 "Fliehen":"Flee",
-"55 % Chance · er schlägt dir noch hinterher":"55 % chance · he still strikes after you",
+"55 % · er schlägt nach":"55 % · he strikes after you",
 "<p class=\"small\">Dein Gold: <span class=\"c-gold\">{0}</span></p>":"<p class=\"small\">Your gold: <span class=\"c-gold\">{0}</span></p>",
 "<p class=\"sys\">{0}</p><p class=\"dim\">Wähle eine Fähigkeit. Sie hält bis zum Ende des Runs.</p>":"<p class=\"sys\">{0}</p><p class=\"dim\">Choose an ability. It lasts until the end of the run.</p>",
 " <span class=\"dim small\">(ersetzt deine bisherige)</span>":" <span class=\"dim small\">(replaces your current one)</span>",
