@@ -411,6 +411,7 @@ const TX_UI={
 "Bild wird gemalt …":"Painting the image …",
 "Text kopieren":"Copy text",
 "Bild speichern":"Save image",
+"Dein Freund bekommt dieselben Türen.":"Your friend gets the same doors.",
 "Schließen":"Close",
 "Nicht geteilt. Du kannst den Text auch kopieren.":"Not shared. You can also copy the text.",
 "Das Teilen-Menü geht hier nicht auf. Kopiere den Text und schick ihn selbst.":"The share menu won't open here. Copy the text and send it yourself.",
