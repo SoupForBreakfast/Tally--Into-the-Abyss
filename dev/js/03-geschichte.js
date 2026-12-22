@@ -121,7 +121,8 @@ function introDone(){meta.intro=true;['riss','stein','orden','varga','expedition
 function clearRun(){if(!tabOk())return;try{localStorage.removeItem(RUNSAVE)}catch(e){}}
 function storyPages(id){S.screen='story';S.story={id,i:0}}
 function stLbl(id){const L=[[/^bq/,'Brenns Buch'],[/^vq/,'Varga'],[/^narbe/,'Die Narbe'],[/^gp_/,'Vor dem Tor'],[/^gw_/,'Nach dem Kampf'],[/^nl_/,'Die Leere'],[/^mott/,'Mott'],[/^ruf/,'Nach dem Kampf'],[/^erwacht/,'Im Lager'],[/^gb_/,'Im Lager'],[/^probe_/,'Probeabstieg'],[/^kaelen/,'Kaelen'],[/^kette/,'Die Ankerkette'],[/^epilog/,'Epilog'],[/^(intro|prolog)/,'Der Abgrund']];for(const [r,t] of L)if(r.test(id))return t;return''}
-document.addEventListener('click',e=>{try{if(S.screen!=='story'||e.target.closest('button,a,input,#cfg'))return;const b=document.querySelector('#actions .stnext');if(b)b.click()}catch(x){}});
+// Weiterblättern nur bei einem Tipp auf die Geschichte selbst, nicht auf etwas, das darüber liegt (Banner, Fenster).
+document.addEventListener('click',e=>{try{const w=e.composedPath();if(S.screen!=='story'||e.target.closest('button,a,input')||!w.includes($('#app'))&&e.target!==document.body&&e.target!==document.documentElement)return;const b=document.querySelector('#actions .stnext');if(b)b.click()}catch(x){}});
 function startTutorial(){newRun('krieger');P.tut=true;S.queue=[];logs=[];
 log(T_("Varga bringt dich zu einer Grube hinter dem Lager. „Ein Seitenarm vom Abgrund. Nicht tief. Da üben die Neuen.“"));goDoors()}
 function tutHint(){if(!P||!P.tut)return'';let h='';const f=P.floor;
