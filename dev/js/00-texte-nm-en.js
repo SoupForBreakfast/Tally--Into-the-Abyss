@@ -1,6 +1,7 @@
 // Namen und Datentexte (Gegner, Gegenstände, Fähigkeiten, Gebiete, Hinweise …): deutsch → englisch.
 // Die Spieldaten bleiben deutsch; übersetzt wird erst bei der Anzeige (nmEN, T_-Werte, txDom).
 const TX_NM={
+"Brenns Buch":"Brenn's Book","Die Narbe":"The Scar","Im Lager":"In Camp","Probeabstieg":"Trial Descent","Regeneration":"Regeneration","Bastian":"Bastian","Tamsin":"Tamsin","Orrik":"Orrik","Lio":"Lio","Mareike":"Mareike","Jorn":"Jorn","Edda":"Edda","Runa":"Runa",
 "Kopfgeld":"bounty",
 "Wiederkehr":"Return",
 "Epilog":"Epilogue",
