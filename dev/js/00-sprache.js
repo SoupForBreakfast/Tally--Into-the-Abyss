@@ -55,6 +55,12 @@ function T_(k,...a){const f=(s,v)=>v.length?s.replace(/\{(\d+)\}/g,(m,i)=>v[i]!=
  const de=f(k,a.map(deOf)),e=typeof TX_UI!=='undefined'?TX_UI[k]:null,out=e==null?f(k,a.map(nmAll)):f(e,a.map(nmAll));
  if(out!==de){if(DE2EN.size>4000){DE2EN.clear();EN2DE.clear()}DE2EN.set(de,out);EN2DE.set(out,de)}return out}
 
+// Laufbericht bleibt deutsch (Auswertung, balance.py): wie T_, aber immer die deutsche Fassung.
+// Werte, die schon englisch ankommen, werden über EN2DE und die Umkehrung von TX_NM zurückgeholt.
+let NM2DE=null;
+function deBack(x){if(!EN||typeof x!=='string')return x;const d=EN2DE.get(x);if(d!==undefined)return d;if(!NM2DE){NM2DE=new Map();for(const k in TX_NM)if(!NM2DE.has(TX_NM[k]))NM2DE.set(TX_NM[k],k)}return NM2DE.has(x)?NM2DE.get(x):x}
+function TD_(k,...a){return k.replace(/\{(\d+)\}/g,(m,i)=>a[i]!==undefined?deBack(a[i]):m)}
+
 // Sicherheitsnetz: Textstellen, die ohne T_ in die Seite kommen (z. B. ein Gegnername allein in <b>…</b>),
 // werden beim Einfügen übersetzt, wenn der ganze Text ein bekannter Name oder Datentext ist.
 // Skripttext überspringen: In der gebauten Fassung steckt das ganze Spiel als ein Textknoten im <body>,

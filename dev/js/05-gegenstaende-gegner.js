@@ -14,7 +14,8 @@ function shortN(it,cas='n'){if(EN)return 'the '+nounEN(nounOf(it)[0]);const [w,g
 const proN=it=>EN?(nounOf(it)[1]==='p'?'they':'it'):({m:'er',f:'sie',n:'es',p:'sie'})[nounOf(it)[1]];const proA=it=>EN?(nounOf(it)[1]==='p'?'them':'it'):({m:'ihn',f:'sie',n:'es',p:'sie'})[nounOf(it)[1]];const plN=it=>nounOf(it)[1]==='p';const vN=(it,a,b)=>plN(it)?b:a;const defA=it=>it&&it.forged?(EN?'the ':({m:'den ',f:'die ',n:'das ',p:'die '})[nounOf(it)[1]]):'';const indA=it=>EN?(nounOf(it)[1]==='p'?'':/^[AEIOU]/i.test(String(nmEN(it&&it.name||'')))?'an ':'a '):({m:'einen ',f:'eine ',n:'ein ',p:''})[nounOf(it)[1]];
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function curseItem(it,ck){it.curse=ck||pick(Object.keys(CURSES));for(const k of ['atk','def','hp','crit','dodge','ls','gold','skill','bleed','stun'])if(it[k])it[k]=Math.round(it[k]*1.5);it.name+=' (verflucht)';return it}
-function genItem(...a){const it=genItem0(...a);try{if(P&&!P.tut&&!P.noPity&&it){const d=P.drops=P.drops||{n:0,r:[0,0,0,0,0],s:{}};d.n++;d.r[Math.min(4,it.r||0)]++;d.s[it.slot]=(d.s[it.slot]||0)+1}}catch(e){}try{if(P&&!P.tut&&!P.noPity){const act=setAct();if(act){if(it.set===act)P.setPity=0;else P.setPity=Math.min(12,(P.setPity||0)+1)}}}catch(e){}return it}
+function genItem(...a){const it=genItem0(...a);itBook(it);return it}
+function itBook(it){try{if(P&&!P.tut&&!P.noPity&&it){const d=P.drops=P.drops||{n:0,r:[0,0,0,0,0],s:{}};d.n++;d.r[Math.min(4,it.r||0)]++;d.s[it.slot]=(d.s[it.slot]||0)+1}}catch(e){}try{if(P&&!P.tut&&!P.noPity){const act=setAct();if(act){if(it.set===act)P.setPity=0;else P.setPity=Math.min(12,(P.setPity||0)+1)}}}catch(e){}}
 function genItem0(boost=0,minR=0,src=null,not=[]){const f=Math.max(1,P.floor),luck=luckV()+boost*3,x=R()*100;
 let r=0;if(x<.4+luck*.25)r=3;else if(x<3+luck*.8)r=2;else if(x<20+luck*1.8)r=1;r=Math.max(r,minR);
 const m=RAR[r].m*(.9+R()*.2);
