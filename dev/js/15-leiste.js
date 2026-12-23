@@ -51,7 +51,7 @@ function artFit(){const a=document.querySelector('#scene>.art.img');document.bod
 function artCut(a,full,h){let w=a.querySelector('.artw');if(!w){w=document.createElement('div');w.className='artw';[...a.children].forEach(c=>{if(!c.matches('.edge,.btitle,.stunov'))w.appendChild(c)});a.prepend(w)}
  w.style.top=-Math.round(Math.max(0,Math.min(full-h,full*(w.querySelector('img[src*="or0"]')?.64:.34)-h/2)))+'px';w.style.height=full+'px';a.style.aspectRatio='auto';a.style.height=h+'px'}
 // Lager: Das Bild ist per CSS oder campFit nur ein Streifen. Der Inhalt behält auch hier 16:9, damit Leuchtpunkte, Mond und Adern auf dem Bild bleiben.
-function artKeep(){const a=document.querySelector('#scene>.art.img');if(!a||a.querySelector('.artw'))return;const full=Math.round(a.clientWidth*9/16),h=a.clientHeight;if(!h||h>=full-1)return;artCut(a,full,h);a.querySelector('.artw').style.top=-Math.round((full-h)*.45)+'px'}
+function artKeep(){const a=document.querySelector('#scene>.art.img');if(!a||a.querySelector('.artw'))return;const full=Math.round(a.clientWidth*9/16),h=a.clientHeight;if(!h||h>=full-1)return;artCut(a,full,h);const w=a.querySelector('.artw'),pe=/x3[2-5]\./.test(w.innerHTML);w.style.top=-Math.round(pe?Math.max(0,Math.min(full-h,full*.28-h/2)):(full-h)*.45)+'px'}
 // Vollbild-Geschichten: Das Bild wird so hoch, dass auch die längste Seite samt Knöpfen auf den Bildschirm passt. Alle Seiten einer Geschichte bekommen dieselbe Höhe, damit beim Blättern nichts springt.
 const STLAP=.1875;
 function storyFit(){const B=document.body,st=$('#stage'),set=(h,t)=>{B.style.setProperty('--sth',h+'px');B.classList.toggle('steng',!!t)};
