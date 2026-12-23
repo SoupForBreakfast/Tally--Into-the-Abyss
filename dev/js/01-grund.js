@@ -27,7 +27,9 @@ function loadMeta(){let s=null;try{s=localStorage.getItem(SAVE);if(s)return meta
  if(s){METAR=1;try{localStorage.setItem(SAVE+'_bad',s)}catch(e){}try{const b=localStorage.getItem(BAKK);if(b){const m=metaMig(Object.assign(defMeta(),JSON.parse(b)));METAR=2;return m}}catch(e){}}return defMeta()}
 function saveMeta(){meta._ts=Date.now();if(!lsPut(SAVE,()=>JSON.stringify(meta))&&TABX)return;cloudSave()}
 let meta=loadMeta();if(!METAR)metaBak();
-const ul=id=>meta.up[id]||0;
+// Probelauf eines Kampfstils (10-probelauf): eigene, feste Werte ohne Training, Narben und Erinnerungen
+const demoOn=()=>!!(P&&P.tut&&P.probe);
+const ul=id=>demoOn()?0:meta.up[id]||0;
 
 const UPG=[
 {id:'vit',name:'Vitalität',desc:'+6 max. LP und +3 % max. LP · alle 5 Stufen zusätzlich +5 % · die Prozente wachsen mit allen späteren LP mit',cost:l=>Math.round(23*Math.pow(1.22,l)),max:20},

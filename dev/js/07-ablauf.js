@@ -3,7 +3,7 @@ function next(){try{if(P&&P.evSnap&&!P.inFight)evClose()}catch(e){}const q=S.que
 const DOOR={kammern:{n:'Die drei Kammern',i:'⛬',s:'Legendäre Gegner · die beste Beute im Abgrund · braucht einen Gnadenbrief'},versteck:{n:'Das Kreuz auf der Karte',i:'✕',s:'Kein Kampf · ein Versteck aus deiner Schatzkarte'},pfad:{n:'Seitengang',i:'⤵',s:'Zwei starke Gegner nacheinander · danach ein Schatz, eine Etage gespart'},pfadk:{n:'Seitengang',i:'⤵',s:'Kein Zurück · ein starker Gegner'},tresor:{n:'Versiegelte Tür',i:'▣',s:'Kein Kampf · garantiert epische Beute, viel Gold · braucht einen Schlüssel'},kampf:{n:'Kampf',i:'⚔',s:'Ein Gegner · Gold, EP, Splitter, manchmal Ausrüstung'},elite:{n:'Elite',i:'☠',s:'Ein starker Gegner'},schatz:{n:'Schatzkammer',i:'◆',s:'Kein Kampf · Gold, oft Ausrüstung, manchmal eine Falle'},rast:{n:'Lagerfeuer',i:'♨',s:'Ausruhen oder trainieren'},haendler:{n:'Händler',i:'⚖',s:'Kein Kampf · kaufen und verkaufen'},ereignis:{n:'Ereignis',i:'❖',s:'Eine Entscheidung: Risiko gegen Belohnung · selten ein Kampf'},boss:{n:'Torwächter',i:'♛',s:'Pflichtkampf · große Beute, oft ein Schlüssel, danach ein Weg nach oben'}};
 function wpick(w){const t=w.reduce((s,x)=>s+x[1],0);let r=R()*t;for(const x of w){if((r-=x[1])<0)return x[0]}return w[0][0]}
 function genDoors(){const nf=P.floor+1;
-if(P.tut)return nf===1?[{t:'kampf'}]:nf===2?[{t:'tresor'},{t:'schatz'}]:[{t:'boss'}];
+if(demoOn())return[{t:nf===DEMOB?'boss':nf===2?'probew':nf===3?'elite':'kampf'}];if(P.tut)return nf===1?[{t:'kampf'}]:nf===2?[{t:'tresor'},{t:'schatz'}]:[{t:'boss'}];
 if(nf%5===0)return[{t:'boss'}];
 const w=[['kampf',nf<=10?42:48],['schatz',10],['haendler',nf>=3?9:0],['ereignis',nf<=10?24:19]];
 const n=R()<.2?3:2,a=[],used=new Set();

@@ -254,7 +254,7 @@ Eiswolf:'Jagt im Rudel und wartet, bis du müde wirst.',Frostriese:'Langsam, abe
 Leerenwandler:'Wer ihm begegnet, vergisst danach manchmal den eigenen Namen.',Abgrundritter:'Trägt Rüstungen von Rittern, die es nie gab.',Seelenfresser:'Riecht die Splitter an dir.',Gesichtsloser:'Wer ihm ins Gesicht sieht, sieht sein eigenes.',Sternenfresser:'Woher er den Namen hat, weiß keiner.',
 'Brakk, der Grubenoger':'Torwächter. Ein Schlag von ihm reicht, wenn du nicht in Deckung gehst.','Morvane, die Grabhüterin':'Torwächterin. Verschanzt sich hinter ihrem Schild.','Die Aschenbrut':'Torwächter. Speit Feuer, das an dir haftet.','Skadi, die Eiswächterin':'Torwächterin. Ihr Hauch lässt deine Hände steif werden.','Der Leerenhüter':'Torwächter. Saugt dir das Leben aus.',
 'Goblinhäuptling Krag':'Gebietsboss. Brüllt sich in Rage.','Der Knochenkönig':'Gebietsboss. Setzt sich immer wieder zusammen. Blutung, Feuer oder Gift halten ihn davon ab.','Ignaroth, Herr der Glut':'Gebietsboss. Feuer und Raserei.','Hrimfang der Ewige':'Gebietsboss. Eis und Gewalt.','Kaldra, die unter dem Eis lag':'Gebietsboss. Taucht ab und kommt von unten.','Das Namenlose':'Das, was am Grund wartet.'};
-const hasS=id=>(meta.scars||[]).includes(id);
+const hasS=id=>!demoOn()&&(meta.scars||[]).includes(id);
 const hasC=id=>P&&['weapon','armor','helm','gloves','jewel'].some(k=>P[k]&&P[k].curse===id);
 const bb=base=>{const k=(meta.beast||{})[base]||0;return k>=75?.15:k>=30?.1:k>=10?.05:0};
 const ROPES=[{f:25,c:6000,n:'Glutschlund'},{f:35,c:12000,n:'Frostgruft'}];
