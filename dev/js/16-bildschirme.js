@@ -196,7 +196,7 @@ const c=u.cost(l);rowB(g,`${u.name} ${l}/${u.max}`,`<span class="c-ess">${c}<b><
 btn(g,S.upInfo?T_("ⓘ Details ausblenden"):T_("ⓘ Alle Details anzeigen"),()=>{S.upInfo=!S.upInfo},{cls:'info',delay:40})}
 if(T==='vorb'&&U==='begleiter')petScreen();
 const lockd=Object.keys(CLS).filter(id=>!meta.classes.includes(id));
-if(T==='vorb'&&U==='stile'){g=group(T_("Kampfstile lernen"));for(const id of lockd){const c=CLS[id];btn(g,c.name,()=>{meta.essence-=c.cost;meta.classes.push(id);saveMeta();sys(T_("Neuer Kampfstil: {0}.",c.name))},{sub:clsSub(id,`<span class="c-ess">${c.cost}<b></b> ✧</span>`),dis:meta.essence<c.cost});if((meta.probe||{})[id]&&PROBE[id])btn(g,T_("Probelauf: {0}",c.name),()=>demoGo(id),{cls:'info',sub:T_("Mit {0} in der Grube · kein Risiko, beliebig oft",PROBE[id].who)})}}
+if(T==='vorb'&&U==='stile'){g=group(T_("Kampfstile lernen"));for(const id of lockd){const c=CLS[id];btn(g,c.name,()=>{meta.essence-=c.cost;meta.classes.push(id);saveMeta();sys(T_("Neuer Kampfstil: {0}.",c.name))},{sub:clsSub(id,`<span class="c-ess">${c.cost}<b></b> ✧</span>`),dis:meta.essence<c.cost,cls:'big'});if((meta.probe||{})[id]&&PROBE[id])btn(g,T_("Probelauf: {0}",c.name),()=>demoGo(id),{cls:'big',sub:T_("Mit {0} in der Grube · kein Risiko, beliebig oft",PROBE[id].who)})}}
 {const pk=meta.pack||{},pl=QM.filter(q=>pk[q.id]).map(q=>`${pk[q.id]}× ${q.n}`);
 if(T==='vorb'&&U==='vorrat'&&((meta.gold||0)>0||pl.length)){
 g=group(T_("Quartiermeister Brenn · <span class=\"c-gold\">{0} Gold</span>",meta.gold||0));
