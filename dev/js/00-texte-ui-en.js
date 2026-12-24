@@ -3090,7 +3090,7 @@ const TX_UI={
 "„Das Rad ist da“, sagt Till. „Jetzt fehlt nur noch der Wagen.“":"“The wheel is here,” says Till. “Now we just need the cart.”",
 "Wiebke, die Ankerträgerin":"Wiebke, the Anchorbearer",
 "+1 Zunder zu Beginn jedes Abstiegs.":"+1 kindling at the start of every descent.",
-"„Wiebke“, sagt sie und streckt dir die Hand hin, ohne aufzustehen. „Drei Wochen soll ich liegen. Ich sage, zwei.“":"“Wiebke,” she says, holding out her hand without getting up. “They want me to lie down for three weeks. I say two.”",
+"„Wiebke“, sagt sie, ohne von ihrem Knoten aufzusehen. „Drei Wochen soll ich liegen. Ich sage, zwei.“":"“Wiebke,” she says, without looking up from her knot. “They want me to lie down for three weeks. I say two.”",
 "Sie flickt ein Seil, das nicht kaputt aussieht. „Irgendwas muss ich ja tun. Sonst zähle ich die Schritte bis zum Abgrund. Es sind zweiundsechzig.“":"She is mending a rope that doesn't look broken. “I have to do something. Otherwise I count the steps to the Abyss. It's sixty-two.”",
 "„Ich hab an jedem Feuer Holz für den Nächsten liegen lassen. Setz dich unten an zwei Feuer und sag mir, ob das noch einer macht.“":"“I always left wood for the next one at every fire. Sit down at two fires down there and tell me if anyone still does that.”",
 "„Und? Lag was da?“ Einmal ja, einmal nein, sagst du. „Dann fange ich eben wieder an.“ Am Seil liegt ab jetzt ein Bündel für dich bereit.":"“Well? Was there any?” Once yes, once no, you say. “Then I'll just start again.” From now on, a bundle is waiting for you at the rope.",
