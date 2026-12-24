@@ -11,7 +11,7 @@ const FRC=()=>T_("Du kannst gegen Freunde antreten. Wer am Ende eines Abstiegs s
 function codeGo(){S.hbOpen=false;S.duelIn=true;S.duelErr=0;campGo('abstieg','chal');render()}
 /* Tätigkeiten je Bereich: [Kürzel, Beschriftung, Punkt für Neues]; die erste ist die Vorauswahl */
 function campSubs(a){const m=meta,L=[],z=(k,l,on,dot)=>{if(on)L.push([k,l,dot])},runs=m.runs||0,la=tabOn('lager'),pk=Object.values(m.pack||{}).some(v=>v);
- if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1);z('chal',T_("Herausforderungen"),chalOn()||S.duelIn)}
+ if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1,!!rankReady());z('chal',T_("Herausforderungen"),chalOn()||S.duelIn)}
  if(a==='vorb'){z('anlegen',T_("Anlegen"),la||(m.relics||[]).length||(m.mast||[]).length);z('training',T_("Training"),1);z('vorrat',T_("Vorräte"),(m.gold||0)>0||pk||la);z('begleiter',T_("Begleiter"),(m.pet&&m.pet.own&&m.pet.own.length)>0);z('stile',T_("Kampfstile"),runs>=2&&Object.keys(CLS).some(c=>!m.classes.includes(c)))}
  if(a==='schmiede'){z('schmieden',EN?'Craft':T_("Schmieden"),1);z('veredeln',T_("Veredeln"),1);z('schmelzen',T_("Einschmelzen"),1);z('torvik',T_("Torvik"),m.brutK||(m.mats||{}).wurm||(m.soulOwn||[]).length,!!m.zahnPend)}
  if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('leute',T_("Leute"),bewL().length,bewNew());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1);z('stein',T_("Stein"),(m.deaths||0)>0)}

@@ -48,7 +48,7 @@ function log(t,c=''){if(EN&&typeof t==='string')t=deOf(t);if(P&&E&&typeof t==='s
 const sys=t=>log(t,'sys');
 
 /* ---------- Spieler ---------- */
-const rlTxt=t=>t.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+const rlTxt=t=>{t=t.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();if(EN){/* Laufbericht bleibt deutsch: erst ganze Zeile, dann Stück für Stück */const w=deBack(t);if(w!==t)return w;return t.split(/( · | \| |: |, | → )/).map((x,i)=>i%2?x:deBack(x)).join('')}return t};
 function rlAdd(t){if(P.inFight&&/^\+\d+ LP \((Lebensraub|Vurmzahn)\)$|blutet\.$|brennt\.$|ist vergiftet\.$/.test(rlTxt(t)))return;P.rl.push((P.inFight?'  ':'')+rlTxt(t));if(P.rl.length>4000)P.rl.splice(200,1)}
 function playTick(){try{if(!P||P.tut)return;const n=Date.now(),d=n-(P.lastAct||n);if(d>0&&d<180000)P.playMs=(P.playMs||0)+d;P.lastAct=n}catch(e){}}
 function evTxt(h){return String(h||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()}
