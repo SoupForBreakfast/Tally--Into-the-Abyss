@@ -85,6 +85,16 @@ Nach dem ersten Tod fragt das Spiel getrennt von den Laufberichten, ob man mitz�
 - Gegen Fluten wird die IP-Adresse mit einem täglich wechselnden Zufallswert zu einem Prüfwert verrechnet und nach höchstens 48 Stunden gelöscht. Die IP-Adresse selbst speichert die Datenbank nicht. Für die Server-Protokolle des Anbieters gilt dasselbe wie bei den Laufberichten.
 - Aufbau der Datenbank: `tools/sql/gemein.sql`.
 
+## Datenschutz: Feedback
+
+Auf dem Endbildschirm und in den Einstellungen kann man eine Rückmeldung schicken. Gesendet wird nur, was man selbst mit „Senden“ abschickt, unabhängig davon, ob Laufberichte geteilt werden.
+
+- Gespeichert wird: die angetippte Antwort, der freiwillige Text (höchstens 500 Zeichen), Zeitpunkt, Spielversion, Sprache und Geräteart (Handy oder PC). Nach einem Abstieg dazu Klasse, Etage und wer den Abstieg beendet hat. Das Fenster zeigt diese Angaben vor dem Senden.
+- Keine Spieler-Nummer, kein Name, keine E-Mail-Adresse. Eine Zufallsnummer je Nachricht verhindert Doppelungen.
+- Das Spiel kann Rückmeldungen nur abschicken, nicht lesen.
+- Gegen Fluten wird aus der IP-Adresse ein Prüfwert gebildet und nach höchstens 48 Stunden gelöscht, wie beim gemeinsamen Stein. Für die Server-Protokolle des Anbieters gilt dasselbe wie bei den Laufberichten.
+- Speicherort: dieselbe Supabase-Datenbank in Frankfurt. Aufbau: `tools/sql/feedback.sql`.
+
 ## Datenschutz: Koop („Gemeinsam hinab“)
 
 - Koop läuft über Supabase Realtime (Broadcast) desselben Supabase-Projekts. Die beiden Geräte tauschen über einen Kanal mit dem 4-stelligen Gruppencode Spielstand-Nachrichten aus: den selbst gewählten Namen, Klasse, LP, Etage, Kartenwahl und Gegner-LP.
