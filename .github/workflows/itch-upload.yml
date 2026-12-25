@@ -7,7 +7,7 @@ on:
     inputs:
       ziel:
         description: "itch-Seite und Kanal (Benutzer/Seite:Kanal)"
-        default: "mightynight/tally---into-the-abyss:html5"
+        default: "mightynight/tally-into-the-abyss:html5"
         required: true
       probelauf:
         description: "Nur bauen und prüfen, nichts hochladen"
