@@ -248,6 +248,7 @@ body.nolog #loghead,body.nolog #log{display:none}
 .btitle{position:absolute;left:0;right:0;bottom:7%;z-index:7;pointer-events:none;text-align:center;line-height:1.25;text-shadow:0 0 8px #000,0 0 18px #000,0 2px 2px #000;animation:btin .6s ease-out both,btout .9s ease-in 2.6s forwards}
 .btitle i{display:block;font-style:normal;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:#bdb6a6}
 .btitle b{display:block;font-weight:normal;font-size:clamp(1.6rem,7vw,2.6rem);letter-spacing:.12em;color:#ece5d4;margin:2px 0}
+.btitle i.wied{text-transform:none;letter-spacing:.02em;font-size:.85rem;font-style:italic;color:#d8c9a8;max-width:90%;margin:4px auto 0}
 .btitle.small b{font-size:clamp(1.2rem,5vw,1.8rem)}
 @keyframes btin{from{opacity:0;transform:translateY(8px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @keyframes btout{to{opacity:0}}
