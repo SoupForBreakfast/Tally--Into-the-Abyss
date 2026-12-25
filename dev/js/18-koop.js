@@ -226,7 +226,7 @@ CAMPSC.push('koop');
 const _kStart=startRun;startRun=function(id){const r=_kStart(id);try{if(K.on&&K.st==='ok'&&koopConn()&&P&&!P.tut&&!P.duel&&!HC){P.koop=K.code;K.node=null;K.down=false;K.gate=0;K.myGate=0;K.gates={};K.maps={};K.pp={};K.pvs={};K.picks={};K.kcs={};K.grp=null;K.grpIds=[];K.solo=null;K.fork=null;K.essF=0;if(K.role==='h'){K.trS=K.trOn?Math.random().toString(36).slice(2,10):'';K.trIds=[K.me,...koopPeers().map(p=>p.id)].sort();K.trD={};K.accs={};K.acc=null;K.trUn=0;K.trCaught=0;K.trL=null}if(P.rl)P.rl.push(TD_("Koop: ja")+(koopPeers().length>1?' ('+(koopPeers().length+1)+')':''));koopStatus(true)}}catch(e){}return r};
 const _kEnd=endRun;endRun=function(retreat){try{if(K.on&&P&&P.koop)koopTrEnd()}catch(e){}try{if(K.on){K.down=false;K.node=null;setTimeout(()=>koopStatus(true),50)}}catch(e){}return _kEnd(retreat)};
 /* Anzeige: Gruppenleiste, Marker auf der Karte, Aufheben-Knöpfe */
-const _kRender=render;render=function(){_kRender();try{koopAfter()}catch(e){}if(K.on)try{artFit()}catch(e){}};
+const _kRender=render;render=function(){_kRender();try{koopAfter()}catch(e){}if(K.on){try{artFit()}catch(e){}try{pcTrim()}catch(e){}}};
 function koopLine(p){if(Date.now()-(p.t||0)>30000||!p.run)return`<b>${koopNm(p.id)}</b> <span class="ko">· ${p.run?T_("Verbindung weg"):T_("im Lager")}</span>`;
  return T_("<b>{0}</b> · {1} · Etage {2} · {3}{4}",koopNm(p.id),esc(p.cls||''),p.f,p.down?'<span class="kd">gefallen</span>':`${p.hp}/${p.max} LP`,p.en&&p.node!==K.node?T_(" · kämpft: {0}{1}",esc(p.en),p.eh!=null?` (${Math.round(p.eh*100)} %)`:''):'')}
 function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc=$('#scene');if(!sc)return;const ps=Object.values(K.ps).filter(p=>p.run||Date.now()-(p.t||0)<30000);
@@ -248,7 +248,7 @@ function koopAfter(){if(!K.on)return;koopStatus();if(!koopLive())return;const sc
  if(S.screen==='doors'&&M){const tk={},add=(pos,cl,t)=>{const k=pos.r+':'+pos.i;(tk[k]=tk[k]||[]).push(`<i class="ktok ${cl}">${t}</i>`)};
   if(grp){if(K.vote&&K.vote.s===M.s)add(K.vote,'me',esc((K.name||'?')[0]));for(const v of koopPVs())add(v.v,'',esc((K.ps[v.id].nm||'?')[0]))}
   else for(const id in K.pp){const q=K.pp[id],p=K.ps[id];if(q.s===M.s&&p&&p.run&&Date.now()-(p.t||0)<30000)add(q,'',esc((p.nm||'?')[0]))}
-  for(const k in tk){const [r,i]=k.split(':'),n=sc.querySelector(`.gmn[data-r="${r}"][data-i="${i}"]`);if(n)n.insertAdjacentHTML('beforeend',`<span class="ktw">${tk[k].join('')}</span>`)}
+  for(const k in tk){const [r,i]=k.split(':'),n=document.querySelector(`.gmn[data-r="${r}"][data-i="${i}"]`);if(n)n.insertAdjacentHTML('beforeend',`<span class="ktw">${tk[k].join('')}</span>`)}
   if(grp&&K.vote)btn(group(''),T_("Nicht warten, allein gehen"),()=>{const v=K.vote;K.solo=P.floor;koopSend({t:'solo'});koopGo(v)},{delay:300,sub:koopMany()?T_("Du gehst ohne die anderen weiter"):T_("Du gehst ohne {0} weiter",koopPN())})}
  if(S.screen==='doors'&&!koopAlone()&&(P.floor+1)%5===0&&koopTrait()!==undefined&&!K.trUn){const g=group(T_('Verräter?'));koopAccBtns(g)}
  if(S.screen==='doors'&&!koopAlone()){const boss=(P.floor+1)%5===0,dn=koopDownP().filter(p=>boss||p.dn===K.node);if(dn.length){const g=group('');for(const p of dn)koopRevBtn(g,false,p)}}

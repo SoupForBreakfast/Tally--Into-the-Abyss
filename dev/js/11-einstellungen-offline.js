@@ -1,7 +1,8 @@
 /* ---------- Klang ---------- */
 const CFG=(()=>{const c={mus:70,fx:80,anim:1,size:1,vib:1};try{Object.assign(c,JSON.parse(localStorage.getItem('riss_cfg')||'{}'))}catch(e){}return c})();
 function cfgSave(){try{localStorage.setItem('riss_cfg',JSON.stringify(CFG))}catch(e){}cfgApply()}
-function cfgApply(){try{const fs=[14,16,18.5][CFG.size]+'px';document.documentElement.style.fontSize=fs;document.body.style.fontSize=fs;document.body.classList.toggle('noanim',!CFG.anim)}catch(e){}
+function cfgFs(){const fs=pcFs()+'px';document.documentElement.style.fontSize=fs;document.body.style.fontSize=fs}
+function cfgApply(){try{cfgFs();document.body.classList.toggle('noanim',!CFG.anim)}catch(e){}
  try{if(AU.ctx&&AU.mus){const t=AU.ctx.currentTime;AU.mus.gain.setTargetAtTime(Math.pow(CFG.mus/100,1.5)*1.2,t,.05);AU.fx.gain.setTargetAtTime(Math.pow(CFG.fx/100,1.5)*1.2,t,.05)}}catch(e){}}
 /* ---------- Offline-Paket ---------- */
 const OFFL={busy:false,kind:'',after:'',done:0,total:0,got:0,bytes:0,err:0,have:null,man:null,need:0,miss:0};

@@ -350,3 +350,36 @@ body.rpag .grp{margin-bottom:8px}body.rpag #actions .row{gap:5px}body.rpag.ceng 
 /* Raunächte: Schnee am Boden des Lagerbilds */
 .rnsn{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(222,230,242,.6) 0%,rgba(214,224,240,.28) 16%,rgba(214,224,240,0) 38%);mix-blend-mode:screen}
 .rnsn~.pt.snow{width:4px;height:4px}
+/* PC-Ansicht (15-pc.js): links Bild, Karte und Verlauf (#pcl), rechts die gewohnte Spalte. Maße kommen aus pcDraw. */
+#pcl{display:none}.kc{display:none}
+body.pc{background:none}
+body.pc::before{content:'';position:fixed;inset:0;background:var(--pcbg) center/cover;filter:blur(38px) brightness(.32);transform:scale(1.15);z-index:-1}
+body.pc #app{max-width:none;width:var(--pcr);margin:0 0 0 var(--pcx);min-height:0!important;padding-left:14px;padding-right:14px;padding-bottom:10px}
+body.pc.dockon:not(.camp) #app{padding-bottom:78px}body.pc.cpag #app{padding-bottom:0}
+body.pc.run #hb{left:var(--pcx);transform:none;width:var(--pcr);border-left:1px solid #34343d}
+body.pc.hbopen #stats{left:var(--pcx);transform:none;width:var(--pcr);top:var(--pcb);max-height:calc(100vh - var(--pcb) - 20px)}
+body.pc.dockon #dock,body.pc.dockon #dpop,body.pc.subon #dsub,body.pc.cpag #pgr{left:calc(var(--pcx) + 14px);transform:none;width:calc(var(--pcr) - 28px)}
+body.pc.camp.dockon #dock,body.pc.camp.subon #dsub{left:calc(var(--pcm) + 16px);width:calc(var(--pcl) - 32px);max-width:none}
+body.pc.camp.dockon #dock{bottom:16px}body.pc.camp.subon #dsub{bottom:86px}body.pc.camp.dockon::after{display:none}
+body.pc.camp.cpag.dockon #pgr{bottom:12px}
+body.pc.camp #dock .btn{max-width:none;min-height:60px;font-size:.85rem}body.pc.camp #dsub .btn{min-height:44px;font-size:.92rem}
+body.pc.dockon #armfab{left:calc(var(--pcm) + 16px);bottom:148px}
+body.pc:not(.mapon) #loghead,body.pc:not(.mapon) #log{display:none}
+body.pc.run #stage{background:none;border:0;box-shadow:none;padding:6px 0 0;margin:0 0 6px}
+#pcl .art.img{margin:0;border:0;border-radius:0;aspect-ratio:auto;height:var(--pch);width:100%}
+body.pc #pcl{display:block;position:fixed;top:0;left:var(--pcm);width:var(--pcl);height:100vh;overflow:hidden;background:#0a0a0c}
+#pcl .artw{top:0;left:50%;right:auto;transform:translateX(-50%);height:100%;width:max(100%,calc(var(--pch) * 16 / 9))}
+#pcl .art.img .edge{box-shadow:inset 0 0 70px 14px rgba(8,8,10,.85)}
+#pcl .art.img::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(transparent,#0a0a0c);z-index:4;pointer-events:none}
+#pclog{padding:6px 24px 10px;position:relative;z-index:5}#pclog .gt{cursor:pointer;margin:0 0 6px}#pclog .ln{margin-bottom:5px;line-height:1.4}
+#pcl .npw{margin:12px 24px 0}#pcl .gmap{padding:14px 0 0}#pcl .gm2{font-size:1.25rem}#pcl .gmi{opacity:.22}#pcl .gmn{max-width:12rem}#pcl .gmn.far{opacity:.72}
+#pcl .gmc{position:relative;width:3.9rem;height:3.9rem;margin-top:calc(24px - 1.95rem)}#pcl .gmn.boss .gmc{width:4.9rem;height:4.9rem;margin-top:calc(31px - 2.45rem)}#pcl .gl1{font-size:.92rem}#pcl .gl2{font-size:.8rem}
+#pcl .gmn.go:hover .gmc{border-color:#ffcf9d;transform:scale(1.06)}
+body.pc.kampf #actions .btn,body.pc.kampf #actions .btn.c3{flex:1 1 42%;min-height:52px;padding:8px 12px}body.pc.kampf #actions .btn.big{flex-basis:100%}
+body.pc.kampf .enemy{padding:11px 14px;margin-bottom:8px}body.pc.kampf .enemy .nm{font-size:1.2rem}
+body.pc .kc{display:block;position:absolute;right:7px;top:6px;min-width:1.35em;padding:0 .35em;border:1px solid #4c4a50;border-bottom-width:2px;border-radius:4px;font:600 .72rem/1.45 ui-sans-serif,system-ui,sans-serif;color:#a9a59b;background:#131318;text-align:center;pointer-events:none}
+.btn:hover:not(:disabled) .kc{color:#ffcf9d;border-color:#ff9d4d}body.pc #dock .kc{right:auto;left:7px;font-size:.68rem}body.pc #dsub .kc{position:static;display:inline-block}body.pc #dsub .btn{flex-direction:row;align-items:center;gap:8px}body.pc #dsub .btn>span{width:auto}
+body.pc #pcl .gmc .kc{right:-10px;top:-6px;font-size:.8rem;color:#f0d79a;border-color:#c9a86a}body.pc #actions .btn:has(>.kc)>span:first-child{padding-right:1.7em}
+#pcg{border-top:1px solid #2b2b30;padding-top:10px;margin-top:4px}#pcg .hzg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:.88rem}#pcg .hzg .pinfo{grid-column:1/-1}#pcg .hz{padding:4px 0}#pcg .hz i{display:none}#pcg .hzh{font-size:.88rem;margin-bottom:6px}#pcg .chl{margin-top:12px}
+body.pc .wch>div{font-size:.86rem}
+body.pc.mapon #scene{min-height:0;margin:0}

@@ -36,4 +36,4 @@ const st=$('#stats');if(st&&st.addEventListener)st.addEventListener('click',e=>{
 linkIn();netInit();
 try{if(meta.intro)tabMig()}catch(e){}try{render()}catch(e){if(P)runRescue(run,e);else S.screen='hub';render()}try{sndLabel()}catch(e){}try{titleShow()}catch(e){}})();
 // Englisch: nach jedem Zeichnen sofort übersetzen, was ohne T_ auf die Seite kam (siehe txDom in 00-sprache.js).
-if(EN){const r0=render;render=function(){const v=r0.apply(this,arguments);try{txDom(document.body)}catch(e){}try{campFit();artKeep()}catch(e){}return v}}
+if(EN){const r0=render;render=function(){const v=r0.apply(this,arguments);try{txDom(document.body)}catch(e){}try{campFit();artKeep();pcTrim()}catch(e){}return v}}
