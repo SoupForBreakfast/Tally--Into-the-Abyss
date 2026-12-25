@@ -1,0 +1,53 @@
+name: Auf itch.io hochladen (butler)
+
+# Läuft nur auf Knopfdruck: GitHub → Actions → „Auf itch.io hochladen“ → „Run workflow“.
+# Braucht das Secret BUTLER_API_KEY (itch-API-Schlüssel) in den Repo-Einstellungen.
+on:
+  workflow_dispatch:
+    inputs:
+      ziel:
+        description: "itch-Seite und Kanal (Benutzer/Seite:Kanal)"
+        default: "mightynight/tally---into-the-abyss:html5"
+        required: true
+      probelauf:
+        description: "Nur bauen und prüfen, nichts hochladen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch-upload
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # ganze Historie, damit die Versionsnummer stimmt
+      - name: itch-Fassung bauen
+        run: python3 dev/build.py --itch _itch
+      - name: Inhalt prüfen
+        run: |
+          test -f _itch/index.html
+          echo "Dateien: $(find _itch -type f | wc -l), Größe: $(du -sh _itch | cut -f1)"
+      - name: butler holen
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler-bin
+          chmod +x butler-bin/butler
+          butler-bin/butler -V
+      - name: Zu itch.io hochladen
+        if: ${{ !inputs.probelauf }}
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::error::Das Secret BUTLER_API_KEY fehlt (Repo → Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          VER="2.$(git rev-list --count HEAD)"
+          butler-bin/butler push _itch "${{ inputs.ziel }}" --userversion "$VER"
