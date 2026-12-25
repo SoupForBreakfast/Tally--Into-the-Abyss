@@ -32,13 +32,13 @@ if(S.tabFix){S.tabFix=0;try{const t=document.querySelector('#actions .tabrow'),g
 try{const shop=P&&S.screen==='room'&&S.roomKey==='haendler';document.body.classList.toggle('nolog',!!(shop||!['combat','room','doors','loot','gate','acard','story','end','perks','fire'].includes(S.screen)));}catch(e){}
 const th=tutHint();if(th)$('#scene').insertAdjacentHTML('afterbegin',th);
 let ah='';try{ah=artFor()}catch(e){}if(ah){const hit=S.screen==='combat'&&E&&S.lastE===E&&E.hp<S.lastEhp;if(hit)ah=ah.replace('class="art','class="art hitfx ');try{ah=artOv(ah)}catch(e){}if(S.screen==='doors'&&document.querySelector('#scene .gmap'))ah='';if(campOn()&&!(S.screen==='brut'||S.screen==='leute'&&S.bewK||S.screen==='hub'&&(campCur()==='los'||campCur()==='ausbau')))ah='';$('#scene').insertAdjacentHTML('afterbegin',ah)}/* nie innerHTML neu setzen: Knöpfe in der Szene (Teilen im Endbildschirm) verlören ihre Funktion */
-S.lastE=E;S.lastEhp=E?E.hp:null;try{npathUp();dockUp()}catch(e){}
+S.lastE=E;S.lastEhp=E?E.hp:null;try{npathUp();dockUp()}catch(e){}try{pcDraw()}catch(e){}
 {const st=$('#stage');if(st&&st.classList&&st.classList.remove){const hurt=P&&S.lastPhp!=null&&P.hp<S.lastPhp&&S.screen==='combat';st.classList.remove('hurtfx');if(hurt){void st.offsetWidth;st.classList.add('hurtfx')}}S.lastPhp=P?P.hp:null}
 try{audioScene()}catch(e){}
 try{const low=!!(P&&!P.tut&&['combat','doors','room','loot','perks','gate','inv'].includes(S.screen)&&P.hp>0&&P.hp/maxHp()<.25);document.body.classList.toggle('lowhp',low);AU.lowhp=low}catch(e){}
 $('#log').innerHTML=logs.slice(0,3).map((l,i)=>`<div class="${l.c}" style="opacity:${Math.max(.15,1-i*.22)}">${fxc(l.t)}</div>`).join('');{const t=$('#logtog');if(t)t.textContent=logs.length>3?T_("▸ alle {0}",logs.length):''}
 {let sh=document.getElementById('logsh');if(S.logOpen&&logs.length){if(!sh){sh=document.createElement('div');sh.id='logsh';document.body.appendChild(sh);sh.addEventListener('click',ev=>{if(ev.target.id==='logsh'||ev.target.closest('.lsx')){S.logOpen=false;render()}})}sh.innerHTML=T_("<div class=\"lsp\"><div class=\"lsh\">Verlauf<span class=\"lsx\">✕</span></div><div class=\"lsl\">{0}</div></div>",logs.map(l=>`<div class="${l.c}">${fxc(l.t)}</div>`).join(''));document.body.classList.add('lsopen')}else{if(sh)sh.remove();document.body.classList.remove('lsopen');if(S.logOpen&&!logs.length)S.logOpen=false}}
-try{artFit()}catch(e){}try{storyFit()}catch(e){}try{roomFit()}catch(e){}try{scrFit(y0)}catch(e){}try{endFit()}catch(e){}if(!EN)try{campFit();artKeep()}catch(e){}
+try{artFit()}catch(e){}try{storyFit()}catch(e){}try{roomFit()}catch(e){}try{scrFit(y0)}catch(e){}try{endFit()}catch(e){}if(!EN)try{campFit();artKeep();pcTrim()}catch(e){}
 miniCheck()}
 // Im Kampf: LP des Gegners unter der Leiste zeigen, sobald sein Kasten weggescrollt ist
 function miniCheck(){const m=document.querySelector('#hb .hbe'),b=document.querySelector('#scene .enemy');if(!m||!b)return;m.classList.toggle('on',b.getBoundingClientRect().bottom<$('#hb').offsetHeight+4)}

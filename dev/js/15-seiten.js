@@ -36,7 +36,7 @@ function pgSplit(U,over,room){const P_=[];let a=0;
  return P_}
 function campFit(){const B=document.body,el=barEl('pgr');B.classList.toggle('rpag',runPg());B.classList.remove('cfit','ceng','cpag');el.innerHTML='';document.querySelectorAll('.pgx').forEach(e=>e.classList.remove('pgx'));
  if(!pgOn())return;const app=$('#app'),st=$('#stage');B.classList.add('cfit');const art=document.querySelector('#scene>.art.img');if(art){art.style.height='';if(/img\/x3[2-5]\./.test(art.innerHTML)&&art.clientWidth)art.style.height=Math.round(art.clientWidth*9/16)+'px'}
- const lim=()=>{const d=[...['pgr','dsub','dock'].map(i=>document.getElementById(i))].filter(e=>e&&e.offsetHeight).map(e=>e.getBoundingClientRect().top);return Math.min(window.innerHeight,...d)-6},
+ const lim=()=>{const d=[...(pcOn()&&campOn()?['pgr']:['pgr','dsub','dock']).map(i=>document.getElementById(i))].filter(e=>e&&e.offsetHeight).map(e=>e.getBoundingClientRect().top);return Math.min(window.innerHeight,...d)-6},
  over=()=>Math.ceil(st.getBoundingClientRect().bottom+window.scrollY-lim());
  if(shopOn()&&art)art.classList.add('pin');
  // Händler: beim ersten Blick großes Bild und Begrüßung, ab dem ersten Tippen nur noch ein Bildstreifen, damit beim Einkaufen nichts springt
