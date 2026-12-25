@@ -383,3 +383,9 @@ body.pc #pcl .gmc .kc{right:-10px;top:-6px;font-size:.8rem;color:#f0d79a;border-
 #pcg{border-top:1px solid #2b2b30;padding-top:10px;margin-top:4px}#pcg .hzg{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:.88rem}#pcg .hzg .pinfo{grid-column:1/-1}#pcg .hz{padding:4px 0}#pcg .hz i{display:none}#pcg .hzh{font-size:.88rem;margin-bottom:6px}#pcg .chl{margin-top:12px}
 body.pc .wch>div{font-size:.86rem}
 body.pc.mapon #scene{min-height:0;margin:0}
+
+/* Feedback (14-feedback.js): Knopf oben im Endbildschirm, Fenster im Stil des Teilen-Fensters */
+.fbh{display:flex;align-items:center;justify-content:space-between;gap:8px}.fbp{position:relative;flex:none;margin:-3px 0;font:inherit;font-size:.86rem;letter-spacing:0;text-transform:none;color:#f0d79a;background:#1c1c22;border:1px solid #8a7340;border-radius:14px;padding:4px 12px;cursor:pointer}.fbp::after{content:'';position:absolute;inset:-8px}.fbp.ok{color:#a29e96;border-color:transparent;background:none;cursor:default}
+#shp .fbq{margin:0 0 10px;font-size:1.05rem}#shp .fbd{text-align:center;margin:14px 0}#shp .fbo{display:flex;gap:8px}#shp .fbo button{flex:1 1 0;min-height:46px;padding:4px;background:#1c1c22;border:1px solid #3a3a42;border-radius:4px;color:var(--fg);font:inherit;font-size:.9rem;cursor:pointer}#shp .fbo button.on{border-color:#c9a23a;background:#2a2418;color:#f0d79a}
+#shp.fb textarea{font-size:max(16px,1rem);line-height:1.4}#shp .fbz{float:right;margin-left:10px}#shp .fbn{margin:8px 0 12px;line-height:1.4}#shp.fb .shb button{border-radius:4px}#shp.fb .shb [data-a=s]:not(:disabled){border-color:#c9a23a}
+@media(max-width:375px){.endt.fbh{letter-spacing:.03em;font-size:.78rem}body.ende .kerbl,body.ende .endm{margin:2px 0}body.ende #app{padding-bottom:4px}}
