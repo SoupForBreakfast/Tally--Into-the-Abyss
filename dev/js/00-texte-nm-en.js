@@ -1813,5 +1813,15 @@ const TX_NM={
 "150 % Schaden, heilt um 80 % davon":"150% damage, heals for 80% of it",
 "Blutpakt heilt dich um 80 % des Schadens, dazu +4 % Lebensraub":"Blood Pact heals you for 80% of the damage, plus +4% lifesteal",
 "Blutpakt trifft nur noch mit 150 %":"Blood Pact hits for only 150%",
-"Raunächte":"Smoke Nights"
+"Raunächte":"Smoke Nights",
+"— Tropfende Höhlen —":"— Dripping Caves —",
+"— Vergessene Krypta —":"— Forgotten Crypt —",
+"— Glutschlund —":"— Ember Maw —",
+"— Frostgruft —":"— Frost Vault —",
+"— Die Leere —":"— The Void —",
+"— Das Gewebe —":"— The Weave —",
+"— Das Vergessene Reich —":"— The Forgotten Realm —",
+"— Der Sternenschacht —":"— The Star Shaft —",
+"— Die Ankerkammer —":"— The Anchor Chamber —",
+"— Der Ursprung —":"— The Origin —"
 };
