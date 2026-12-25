@@ -309,7 +309,7 @@ const RB={5:['Brenn','Brakk hat dich also auch erwischt. Der kennt jeden Stein d
 15:['Varga','Morvane hat mich früher zusammengeflickt. Jetzt flickt sie dich auseinander.\nSie hält länger durch als du. Nimm Tränke mit, und spar sie dir für sie auf.'],
 20:['Hild','Der Knochenkönig? Gegen den brauchst du Eisen, nicht Leder. Komm in die Schmiede, bevor du wieder runtergehst.'],
 25:['Nell','Du riechst noch nach Asche. Gegen Feuer helfen meine Kräuter nicht. Aber ein voller Bauch und volle LP schon.'],
-30:['Hild','Das da unten ist mein Vater.\nEr schlägt hart, aber er schlägt langsam. Halt durch, bis er ausholt, und dann weich aus.'],
+30:['Hild','Das da unten ist mein Vater.\nEr schlägt hart, aber er schlägt langsam. Halt durch, bis er ausholt, und dann weich aus.\nUnd lass ihn nicht heiß laufen. Ein harter Treffer oder ein Schildschlag schlägt ihm die Glut raus.'],
 35:['Varga','Skadi war schneller als wir alle. Sie wird nicht müde, du schon. Mach es kurz.'],
 40:['Brenn','Hrimfang.\nIch will morgen keinen Strich neben dir finden.'],
 45:['Varga','Weiter als bis zum Hüter bin ich nie gekommen. Du schon.'],
