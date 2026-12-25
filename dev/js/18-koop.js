@@ -213,7 +213,7 @@ SCR.koop=function(){const cn=K.st==='ok',ps=koopPeers(),full=ps.length>=KMAX-1;
   cn?(ps.length===1?T_("<p>Verbunden mit <b>{0}</b>. Wählt eure Klassen und steigt hinab.</p>",koopNm(ps[0].id)):T_("<p>In der Gruppe: <b>{0}</b>. Wählt eure Klassen und steigt hinab.</p>",koopNames(ps))):'',
   K.err?`<p class="bad small">${esc(K.err)}</p>`:''));
  const g=group('');
- if(!K.on){scene($('#scene').innerHTML+`<input id="kname" class="kin" maxlength="14" placeholder="Dein Name" value="${esc(K.name||meta.kname||'')}"><input id="kcode" class="kin" maxlength="4" placeholder="Code" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.3em">`);
+ if(!K.on){scene($('#scene').innerHTML+`<input id="kname" class="kin" maxlength="14" placeholder="${T_("Dein Name")}" value="${esc(K.name||meta.kname||'')}"><input id="kcode" class="kin" maxlength="4" placeholder="Code" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.3em">`);
   const nm=()=>{const v=(($('#kname')||{}).value||'').trim().slice(0,14)||'Ankerträger';K.name=v;meta.kname=v;saveMeta()};
   btn(g,T_("Gruppe eröffnen"),()=>{nm();let c='';for(let i=0;i<4;i++)c+=KCH[Math.floor(Math.random()*KCH.length)];koopConnect(c,'h')},{cls:'big',delay:300});
   btn(g,T_("Mit Code beitreten"),()=>{const c=(($('#kcode')||{}).value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==4){K.err='Der Code hat vier Zeichen.';return}K.err='';nm();koopConnect(c,'g')},{delay:300})}
