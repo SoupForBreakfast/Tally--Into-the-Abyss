@@ -3632,6 +3632,7 @@ const TX_UI={
 "Gemerkt. Das Spiel schickt es später los.":"Saved. The game will send it later.",
 "Danke. Ist angekommen.":"Thanks. It has arrived.",
 "Das hat nicht geklappt. Die Nachricht kam nicht an.":"That didn’t work. The message wasn’t delivered.",
+"Feedback":"Feedback",
 "Feedback schicken":"Send feedback",
 "Ideen und Fehler, direkt an den Entwickler":"Ideas and bugs, straight to the developer"
 };
