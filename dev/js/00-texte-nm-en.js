@@ -1791,7 +1791,7 @@ const TX_NM={
 "Aderlasser":"Bloodletter",
 "125 % Schaden, danach stehst du in Deckung":"125% damage, then you stand guarded",
 "Wehrst du einen Schlag ab, schlägst du zurück: 60 % deines Angriffs plus deine Verteidigung. Nach dem Schildschlag stehst du in Deckung":"When you block a blow you strike back: 60% of your attack plus your defense. After Shield Bash you stand guarded",
-"Schildschlag betäubt nicht mehr":"Shield Bash no longer stuns",
+"Schildschlag betäubt nicht mehr. Wer nur abwehrt, schlägt bald nicht mehr zurück":"Shield Bash no longer stuns. If you only defend, you soon stop hitting back",
 "125 % Schaden, betäubt 1 Runde (Bosse: 70 %), danach +50 %":"125% damage, stuns 1 round (bosses: 70%), then +50%",
 "Nach jeder Betäubung durch den Schildschlag trifft dein nächster Hieb 50 % härter":"After every stun from Shield Bash your next strike hits 50% harder",
 "Abwehren blockt nur noch 60 %":"Defending blocks only 60%",

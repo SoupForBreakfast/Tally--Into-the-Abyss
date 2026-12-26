@@ -148,7 +148,7 @@ function duelParse(t){const m=/(?:^|[?&]f=|\s)([ab][a-z0-9]{5})[.\-](\d{1,3})(?!
 /* Beim Öffnen: Herkunft einmalig merken, Herausforderung oder Tagesriss übernehmen, Adresse säubern */
 function linkIn(){try{const q=new URLSearchParams(location.search),v=q.get('v'),f=duelParse(q.get('f')),tag=q.get('riss')==='tag';
  if(!meta.t0){let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(ref===location.hostname)ref='';
-  meta.t0=Date.now();meta.via=meta.intro||meta.runs?'vorher':/^[a-z0-9_-]{1,20}$/i.test(v||'')?v:f?'freund':tag?'tag':ref||'direkt';saveMeta()}
+  meta.t0=Date.now();meta.via=meta.intro||meta.runs?'vorher':/^(?!\d+$)[a-z0-9_-]{1,20}$/i.test(v||'')?v:PLAT==='itch'?'itch':f?'freund':tag?'tag':ref||'direkt';saveMeta()}
  if(f){meta.duel=f;saveMeta();if(!P&&meta.tut){S.screen='hub';S.hubTab='abstieg'}}
  else if(tag&&(meta.runs||0)>=3){S.chal='day';if(!P){S.screen='hub';S.hubTab='abstieg'}}
  if(['v','f','riss'].some(k=>q.has(k))){['v','f','riss'].forEach(k=>q.delete(k));const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}}catch(e){}}
