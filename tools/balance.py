@@ -171,24 +171,40 @@ def human_stats(path, minver=None):
         rows = keep
     rows = assemble(rows)
     st = {}
+
+    def eintrag(name, cls, seal):
+        key = name + (' (Siegel)' if seal else '')
+        return st.setdefault(key, {'w': 0, 'l': 0, 'loss': [], 'cls': {}}), cls
+
+    def zaehle(d, cls, win):
+        d['w' if win else 'l'] += 1
+        c = d['cls'].setdefault(cls, [0, 0])
+        c[0 if win else 1] += 1
+
     for r in rows:
         t = r.get('report') or ''
+        mc = re.search(r'TALLY Run-Bericht · ([^\n·(]+)', t)
+        cls = mc.group(1).strip() if mc else '?'
         cur = None
+        seal = False
         for l in t.split('\n'):
             m = re.match(r'\s*>> Kampf \((\w+)\) gegen ([^:]+):.*deine LP (\d+)/(\d+)', l)
             if m:
                 cur = (m.group(1), re.sub(r' · Prüfer|\s*\(Wiederkehr\)', '', m.group(2)).strip(), int(m.group(3)), int(m.group(4))) if m.group(1) == 'boss' else None
+                seal = False
                 continue
+            if cur and 'Siegel gebrochen' in l:
+                seal = True
             if cur and l.strip().startswith('<< Sieg'):
                 m2 = re.search(r'deine LP (\d+)/(\d+)', l)
-                d = st.setdefault(cur[1], {'w': 0, 'l': 0, 'loss': []})
-                d['w'] += 1
+                d, _ = eintrag(cur[1], cls, seal)
+                zaehle(d, cls, True)
                 if m2:
                     d['loss'].append(round((cur[2] - int(m2.group(1))) / max(1, int(m2.group(2))) * 100))
                 cur = None
         if cur and re.search(r'=== Ende: gestorben', t):
-            d = st.setdefault(cur[1], {'w': 0, 'l': 0, 'loss': []})
-            d['l'] += 1
+            d, _ = eintrag(cur[1], cls, seal)
+            zaehle(d, cls, False)
             d['loss'].append(100)
     note = f'{len(rows)} echte Berichte'
     if minver:
@@ -282,8 +298,13 @@ async def main():
             if hu and hu['w'] + hu['l'] > 0:
                 hwr = hu['w'] / (hu['w'] + hu['l'])
                 htxt = f' · Menschen {hu["w"]}/{hu["w"]+hu["l"]} ({hwr*100:.0f} %), LP-Verlust Median {median(hu["loss"])} %'
+                if len(hu['cls']) > 1 or '?' not in hu['cls']:
+                    htxt += ' (' + ', '.join(f'{c} {v[0]}/{v[0]+v[1]}' for c, v in sorted(hu['cls'].items())) + ')'
                 if abs(hwr - wr) > .25 and hu['w'] + hu['l'] >= 3:
                     htxt += ' ⚠ Bot und Menschen liegen weit auseinander, nicht nach Bot-Zahlen tunen'
+            hz = (hs or {}).get(n + ' (Siegel)')
+            if hz and hz['w'] + hz['l'] > 0:
+                htxt += f' · mit gebrochenem Siegel {hz["w"]}/{hz["w"]+hz["l"]}'
             ha = (hall or {}).get(n)
             if ha and ha['w'] + ha['l'] > hn:
                 htxt += f' · alle Versionen {ha["w"]}/{ha["w"]+ha["l"]}'

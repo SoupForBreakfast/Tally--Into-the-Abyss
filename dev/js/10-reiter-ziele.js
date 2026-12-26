@@ -87,6 +87,9 @@ blut:{f:'Sabeth leckt sich das Blut vom Daumen. „Lass dich ruhig ein bisschen 
 /* Rekord liegt mindestens 5 Etagen über der Prüfungsetage, Rang fehlt noch: Die Prüfung wird das Ziel (erst ab dem 2. Abstieg). */
 function rankReady(){const nx=RANG[(meta.rank||0)+1];return nx&&!meta.rankPend&&!S.trial&&((meta.bosses||0)>=1||(meta.rank||0)>0)&&(meta.runs||0)>=2&&(meta.best||0)>=nx.f+5&&tabOn('abstieg')?nx:null}
 /* Was bei einem Tod hier unten verloren ginge (Schacht-Knöpfe) */
+/* Am Tor mit Korb: einen Heiltrank für Gold herunterschicken lassen (einer je Wächter, doppelter Händlerpreis). P.kpot = Etage, für die er gekauft ist (Neuladen gibt keinen zweiten). */
+function korbPot(g){try{if(!P||P.tut||P.probe||P.kpot===P.floor||P.potions>=potMax())return;const pr=Math.round((15+P.floor*2)*2);if(P.gold<pr)return;
+ btn(g,T_("Einen Heiltrank schicken lassen"),()=>{if(P.kpot===P.floor||P.gold<pr||P.potions>=potMax())return;P.gold-=pr;P.kpot=P.floor;gainPot();log(T_("Du ziehst zweimal am Seil. Der Korb kommt zurück, darin ein Trank und ein Zettel von Brenn: „Quittiert.“"),'good')},{sub:T_("{0} Gold · einer je Wächter",pr)})}catch(e){}}
 function gateRisk(){try{if(!P||P.tut||P.gold<100)return'';const mt=Object.values(P.mats||{}).reduce((a,b)=>a+b,0);return mt?T_(" · {0} Gold und {1} Material gehen mit, wenn du fällst",P.gold,mt):T_(" · {0} Gold gehen mit, wenn du fällst",P.gold)}catch(e){return''}}
 /* Strichliste je Kampfstil: jede geschaffte Etage zählt, auch im verlorenen Lauf */
 const CSTRN=[25,75,150],CSTRE=[40,80,150];

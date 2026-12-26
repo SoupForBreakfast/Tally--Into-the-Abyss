@@ -1,7 +1,7 @@
 /* Zwei Wege je Klasse: Hinter dem ersten Torwächter jedes Abstiegs (ab Etage 5) wählt man eine Richtung (P.weg).
    Sie verändert die Fähigkeit der Klasse und kostet dafür etwas anderes. Beim Alten bleiben geht immer. Wirkung: hasG(id). */
 const WEGE={
-mauer:{cls:'krieger',n:'Mauer',sk:'125 % Schaden, danach stehst du in Deckung',pro:'Wehrst du einen Schlag ab, schlägst du zurück: 60 % deines Angriffs plus deine Verteidigung. Nach dem Schildschlag stehst du in Deckung',con:'Schildschlag betäubt nicht mehr'},
+mauer:{cls:'krieger',n:'Mauer',sk:'125 % Schaden, danach stehst du in Deckung',pro:'Wehrst du einen Schlag ab, schlägst du zurück: 60 % deines Angriffs plus deine Verteidigung. Nach dem Schildschlag stehst du in Deckung',con:'Schildschlag betäubt nicht mehr. Wer nur abwehrt, schlägt bald nicht mehr zurück'},
 brecher:{cls:'krieger',n:'Brecher',sk:'125 % Schaden, betäubt 1 Runde (Bosse: 70 %), danach +50 %',pro:'Nach jeder Betäubung durch den Schildschlag trifft dein nächster Hieb 50 % härter',con:'Abwehren blockt nur noch 60 %'},
 sturm:{cls:'klinge',n:'Klingensturm',sk:'5 Hiebe à 60 %, jeder mit +15 % Krit-Chance',pro:'Wirbelklinge schlägt fünfmal zu, je 60 % Schaden',con:'−10 % Ausweichen'},
 schatten:{cls:'klinge',n:'Schatten',sk:'Ein Hieb mit 135 %, immer kritisch, danach weichst du einmal aus',pro:'Wirbelklinge wird ein einziger Hieb, immer kritisch, und dem nächsten Angriff weichst du aus, auch Feuer und anderen Spezialangriffen',con:'Nur noch 135 % Schaden statt dreimal 80 %'},
