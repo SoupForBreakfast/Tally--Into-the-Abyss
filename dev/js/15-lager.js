@@ -22,7 +22,7 @@ function campCur(){const s=S.screen,a=campArea();return s==='forge'?(forgeRef()?
 function forgeRef(){return!!S.refSel||(S.sub||{}).schmiede==='veredeln'}
 function campGo(a,u){if(u!=='chal')S.duelIn=false;S.sub=S.sub||{};u=u||campSub(a);S.sub[a]=u;S.hubTab=a;S.screen=CSUB[a+':'+u]||'hub';S.armMulti=u==='schmelzen';S.armPick=[];S.armSel=S.refSel=null;S.tvMsg=null;S.hbOpen=false;S.info=null;S.bewK=null;S.campTop=1}
 function campNav(){const a=campArea(),u=campCur();if((meta.tabNew||{})[a]){meta.tabNew[a]=0;saveMeta()}
- const g=group('');for(const [k,i,l] of CAREA){const on=tabOn(k);btn(g,on?l:l+' 🔒',on?()=>campGo(k):()=>{sys(T_("Noch verschlossen. Varga zeigt es dir {0}.",TABW[k==='schmiede'?'lager':k]))},{delay:40,cls:on?'':'locked',dock:{i,t:nmEN(l),n:!on?'🔒':k!==a&&tabDot(k)?'•':'',on:k===a}})}
+ const g=group('');for(const [k,i,l] of CAREA){const on=tabOn(k);if(!on&&k!==a)continue;btn(g,on?l:l+' 🔒',on?()=>campGo(k):()=>{sys(T_("Noch verschlossen. Varga zeigt es dir {0}.",TABW[k==='schmiede'?'lager':k]))},{delay:40,cls:on?'':'locked',dock:{i,t:nmEN(l),n:!on?'🔒':k!==a&&tabDot(k)?'•':'',on:k===a}})}
  const L=campSubs(a);if(L.length>1){const s=group('');s.parentElement.classList.add('subn');for(const [k,l,d] of L)btn(s,l+(d&&k!==u?' <b class="tdot">•</b>':''),()=>campGo(a,k),{delay:40,cls:'pl'+(k===u?' on':'')})}}
 /* Neue Fassung: im Lager höchstens alle 20 Minuten leise nachsehen, nie im Abstieg */
 let VERC={t:0};

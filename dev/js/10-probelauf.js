@@ -19,7 +19,7 @@ newRun(id);P.tut=true;P.probe=id;P.baseHp=c.hp;P.baseAtk=c.atk;P.baseDef=c.def;P
 P.weapon=buildItem('w',c.w,1,3,1.3);P.armor=buildItem('a',c.a,1,3,1.3);P.hp=maxHp();S.queue=[];logs=[];
 log(T_("{0} bringt dich zu der Grube hinter dem Lager und drückt dir eine Waffe in die Hand. „Geliehen. Hier unten stirbt keiner, dafür bin ich da.“",PROBE[id].who));goDoors()}
 function demoLeave(){clearRun();P=null;E=null;S.queue=[];S.vline=null;S.prevScreen=null;S.screen='hub'}
-function demoQuit(g){btn(g,T_("Probelauf abbrechen"),demoLeave,{sub:T_("Zurück ins Lager · du kannst ihn jederzeit wiederholen"),delay:300})}
+function demoQuit(g){btn(g,T_("Probelauf abbrechen"),demoLeave,{sub:T_("Zurück ins Lager · du kannst ihn jederzeit wiederholen"),delay:250})}
 // Zwei legendäre Waffen zur Wahl. Die gewählte wird sofort angelegt.
 function roomDemo(){const c=DEMO[P.probe];if(!P.demoW)P.demoW=c.w2.map(t=>Object.assign(buildItem('w',t,3,6,1.6),{crit:0,ls:0}));
 room(T_("{0} schlägt ein Tuch auf. Zwei Waffen liegen darin, beide besser als die in deiner Hand. „Such dir eine aus.“",PROBE[P.probe].who),()=>P.demoW.map(it=>({l:nmEN(it.name),sub:T_("Angriff {0}",it.atk)+' · '+nmEN(WT[it.type].d),fn:()=>{P.weapon=it;P.hp=maxHp();log(T_("Du nimmst {0}. {1} verbindet dir die Schrammen, du bist wieder bei vollen LP.",nmEN(it.name),PROBE[P.probe].who),'good');next()}})),'probew')}
