@@ -34,6 +34,8 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
 - Wo etwas steht: `grep -n "NAME" dev/js/*.js`, dann nur diese Datei lesen.
 
 ## Regeln
+- Vor neuen Funktionen `docs/ziele.md` (Ziele, Nicht-Ziele), vor neuen Texten `docs/ton.md` (Ton, Grenzen, Beispielzeilen) lesen.
+- Zufall für Krit, Ausweichen, Betäubung und seltene Beute läuft über `prd(art, prozent)` (01-grund): gleiche Quote im Schnitt, keine langen Pechsträhnen, Zähler in `P.prd`. Neue Würfe dieser Art ebenfalls darüber.
 - Eine Funktion, die beim Laden (oben in einer Datei, nicht in einer Funktion) aufgerufen wird, muss in derselben oder einer früheren Datei stehen. Aufrufe innerhalb von Funktionen dürfen überallhin zeigen.
 - Neue Datei: in `dev/js/` anlegen und in `dev/riss.html` eintragen, sonst bricht `dev/build.py` ab.
 - Syntax prüfen: `for f in dev/js/*.js; do node --check "$f" || break; done`

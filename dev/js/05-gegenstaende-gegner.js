@@ -17,7 +17,7 @@ function curseItem(it,ck){it.curse=ck||pick(Object.keys(CURSES));for(const k of 
 function genItem(...a){const it=genItem0(...a);itBook(it);return it}
 function itBook(it){try{if(P&&!P.tut&&!P.noPity&&it){const d=P.drops=P.drops||{n:0,r:[0,0,0,0,0],s:{}};d.n++;d.r[Math.min(4,it.r||0)]++;d.s[it.slot]=(d.s[it.slot]||0)+1}}catch(e){}try{if(P&&!P.tut&&!P.noPity){const act=setAct();if(act){if(it.set===act)P.setPity=0;else P.setPity=Math.min(12,(P.setPity||0)+1)}}}catch(e){}}
 function genItem0(boost=0,minR=0,src=null,not=[]){const f=Math.max(1,P.floor),luck=luckV()+boost*3,x=R()*100;
-let r=0;if(x<.4+luck*.25)r=3;else if(x<3+luck*.8)r=2;else if(x<20+luck*1.8)r=1;r=Math.max(r,minR);
+let r=0;if(x<.4+luck*.25)r=3;else if(x<3+luck*.8)r=2;else if(prd('rar',Math.min(100,(17+luck)/(1-Math.min(.9,(3+luck*.8)/100)))))r=1;r=Math.max(r,minR);
 const m=RAR[r].m*(.9+R()*.2);
 const noW=!P.tut&&P.floor<=3&&!P.weapon&&!(P.bag||[]).some(b=>b&&b.slot==='w');const eb=k=>!P.tut&&P.floor<=10&&!P[SK[k]]&&!(P.bag||[]).some(b=>b&&b.slot===k)?2.5:1;const sw=[['w',noW?200:30],['a',22*eb('a')],['h',16*eb('h')],['g',16*eb('g')],['j',16*eb('j')]].filter(x=>!not.includes(x[0]));
 let slot=src&&R()<.7?pick(['w','a'].filter(x=>src[x]&&!not.includes(x)))||wpick(sw):wpick(sw);if(!slot)slot=wpick(sw);
