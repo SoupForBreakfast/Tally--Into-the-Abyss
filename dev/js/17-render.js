@@ -22,7 +22,7 @@ checkQuests();playTick();
 if(S.screen!=='settings'){giveArm=false;resetArm=false}
 try{if(!P&&CAMPSC.includes(S.screen))localStorage.setItem('riss_ui',JSON.stringify({s:S.screen,t:S.hubTab||null,sb:S.sub||null,fs:S.fSlot||null,ft:S.fType||null,pg:S.cpg||null,ba:S.bsA??null}))}catch(e){}
 try{rankInit();contractTick()}catch(e){}if(S.screen==='end')try{endQuiet()}catch(e){}
-const spY=$('#stats').scrollTop;hbDraw();$('#stats').innerHTML=statsHTML();if(S.hbOpen)$('#stats').scrollTop=spY;$('#actions').innerHTML='';SCR[S.screen]();if(campOn())campNav();if(S._camp!==campOn()){hbDraw();$('#stats').innerHTML=statsHTML()}
+const spY=$('#stats').scrollTop;hbDraw();$('#stats').innerHTML=statsHTML();if(S.hbOpen)$('#stats').scrollTop=spY;try{const fo=document.activeElement,sp=fo&&fo.matches&&fo.matches('#actions button')&&fo.querySelector('span');S._foc=sp?sp.textContent:null}catch(e){S._foc=null}$('#actions').innerHTML='';SCR[S.screen]();if(campOn())campNav();if(S._camp!==campOn()){hbDraw();$('#stats').innerHTML=statsHTML()}
 // Erst nach dem Zeichnen speichern: Karte, Wurmgang und Siegel werden dabei ausgewürfelt und sollen beim Neuladen gleich bleiben.
 if(P&&!['hub','end','chronik','settings','save'].includes(S.screen))lsPut(RUNSAVE,()=>JSON.stringify({v:2,P,E,S:{screen:S.screen,queue:S.queue,doors:S.doors,ptitle:S.ptitle,choices:S.choices,item:S.item,lootAuto:S.lootAuto,lootDelta:S.lootDelta,lootOn:S.screen==='loot'&&!!S.item&&P[SK[S.item.slot]]===S.item,story:S.story,acard:S.acard,roomKey:S.roomKey,rdI:S.rdI,rdK:S.rdK,invSel:S.invSel,invT:S.invT,cpg:S.cpg,shopSlim:S.shopSlim,sellI:S.sellO&&P.bag.includes(S.sellO)?P.bag.indexOf(S.sellO):null,fireOpen:S.fireOpen,shopTab:S.roomKey==='haendler'&&S.room?S.room.tab:null,shopO:S.shopO,sg:S.sagaOn?S.sagaId:null},logs:logs.slice(0,15)}));
 campSave();
@@ -39,8 +39,16 @@ try{const low=!!(P&&!P.tut&&['combat','doors','room','loot','perks','gate','inv'
 $('#log').innerHTML=logs.slice(0,3).map((l,i)=>`<div class="${l.c}" style="opacity:${Math.max(.15,1-i*.22)}">${fxc(l.t)}</div>`).join('');{const t=$('#logtog');if(t)t.textContent=logs.length>3?T_("▸ alle {0}",logs.length):''}
 {let sh=document.getElementById('logsh');if(S.logOpen&&logs.length){if(!sh){sh=document.createElement('div');sh.id='logsh';document.body.appendChild(sh);sh.addEventListener('click',ev=>{if(ev.target.id==='logsh'||ev.target.closest('.lsx')){S.logOpen=false;render()}})}sh.innerHTML=T_("<div class=\"lsp\"><div class=\"lsh\">Verlauf<span class=\"lsx\">✕</span></div><div class=\"lsl\">{0}</div></div>",logs.map(l=>`<div class="${l.c}">${fxc(l.t)}</div>`).join(''));document.body.classList.add('lsopen')}else{if(sh)sh.remove();document.body.classList.remove('lsopen');if(S.logOpen&&!logs.length)S.logOpen=false}}
 try{artFit()}catch(e){}try{storyFit()}catch(e){}try{roomFit()}catch(e){}try{scrFit(y0)}catch(e){}try{endFit()}catch(e){}if(!EN)try{campFit();artKeep();pcTrim()}catch(e){}
+try{liveUp()}catch(e){}
 miniCheck()}
 // Im Kampf: LP des Gegners unter der Leiste zeigen, sobald sein Kasten weggescrollt ist
 function miniCheck(){const m=document.querySelector('#hb .hbe'),b=document.querySelector('#scene .enemy');if(!m||!b)return;m.classList.toggle('on',b.getBoundingClientRect().bottom<$('#hb').offsetHeight+4)}
 try{window.addEventListener('scroll',()=>{try{miniCheck()}catch(e){}},{passive:true})}catch(e){}
 
+
+/* Vorlesen (VoiceOver, TalkBack): neue Verlaufszeilen in ein unsichtbares aria-live-Feld, gewählter Knopf bleibt gewählt */
+let LIVE={last:null,el:null};
+function liveUp(){let el=LIVE.el;if(!el||!el.isConnected){el=LIVE.el=document.createElement('div');el.id='live';el.setAttribute('aria-live','polite');el.setAttribute('role','log');document.body.appendChild(el)}
+ const n=[];for(const l of logs){if(l===LIVE.last||n.length>=8)break;n.push(l)}LIVE.last=logs[0]||null;
+ if(n.length)el.textContent=n.reverse().map(l=>String(l.t).replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean).join('. ');
+ if(S._foc){const f=S._foc;S._foc=null;const b=[...document.querySelectorAll('#actions button')].find(x=>{const sp=x.querySelector('span');return sp&&sp.textContent===f});if(b&&!b.disabled)b.focus({preventScroll:true})}}
