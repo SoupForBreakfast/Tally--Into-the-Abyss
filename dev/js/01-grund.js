@@ -5,6 +5,9 @@ const BAL={xpB:16,xpE:1.4,lh:3,laEvery:1,ia:.55,id:.25,ih:1.6,eh:1.042,ea:1.031,
 const HC=(()=>{try{return localStorage.getItem('tally_slot')==='hc'}catch(e){return false}})(),SAVE=HC?'riss_meta_hc':'riss_meta_v1',RUNSAVE=HC?'riss_run_hc':'riss_run_v1',HCL=3;
 /* Nur ein Tab spielt: Der zuletzt geöffnete trägt seine Nummer in TABK ein, alle anderen schreiben nichts mehr und zeigen einen Hinweis.
    TABX: 0 = dieser Tab spielt, 1 = gesperrt, 2 = Seite wird vom Browser nur vorgeladen. */
+/* Gedämpfter Zufall (Pseudozufall, wie bei Dota): gleiche Trefferquote im Schnitt, aber kurze Pechsträhnen. Zähler je Art in P.prd (Neuladen-fest). */
+const PRDC={};function prdC(p){if(PRDC[p])return PRDC[p];let lo=0,hi=p;for(let i=0;i<40;i++){const c=(lo+hi)/2;let s=0,q=1;for(let n=1;n<=400&&q>1e-9;n++){const pn=Math.min(1,c*n);s+=n*q*pn;q*=1-pn;if(pn>=1)break}if(1/s>p)hi=c;else lo=c}return PRDC[p]=(lo+hi)/2}
+function prd(k,pct){const p=pct/100;if(!(p>0))return false;if(p>=1)return true;if(typeof P==='undefined'||!P||P.tut)return R()<p;const d=P.prd=P.prd||{},n=(d[k]||0)+1;if(R()<Math.min(1,prdC(Math.round(p*1000)/1000)*n)){d[k]=0;return true}d[k]=n;return false}
 const TABK='tally_tab',TABID=Math.random().toString(36).slice(2,10);let TABX=0;
 try{if(document.prerendering){TABX=2;document.addEventListener('prerenderingchange',()=>location.reload())}else{localStorage.removeItem(TABK);localStorage.setItem(TABK,TABID)}}catch(e){}
 function tabOk(){if(TABX)return false;let v=null;try{v=localStorage.getItem(TABK)}catch(e){}if(!v||v===TABID)return true;tabLock();return false}
