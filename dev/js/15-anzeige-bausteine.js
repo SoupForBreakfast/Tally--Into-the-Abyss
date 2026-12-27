@@ -1,7 +1,7 @@
 /* ---------- Darstellung ---------- */
 function shN(c){const m=P&&P.cls==='magier';return c?(m?T_("Der Runenschild"):T_("Der Schorf")):(m?T_("der Runenschild"):T_("der Schorf"))}
 function kpTxt(rc){return T_("Stand noch mit {0} % LP.",rc.kp)+(rc.gwB&&gwMap()[rc.gwB]?T_(" Die Wunde bleibt: Beim nächsten Versuch beginnt der Kampf bei {0} % LP.",Math.round((1-gwMap()[rc.gwB])*100)):'')}
-function bar(v,m,c){return `<div class="bar2"><div style="width:${Math.max(0,Math.min(100,v/m*100))}%;background:${c}"></div></div>`}
+function bar(v,m,c,alt,dl){const w=Math.max(0,Math.min(100,v/m*100)),a=alt==null?0:Math.max(0,Math.min(100,alt/m*100));/* alt = Wert vom letzten Bild: das verlorene Stück bleibt kurz hell stehen (.weg, nur beim Verlust, nie bei Heilung) */return `<div class="bar2"><div style="width:${w}%;background:${c}"></div>${a>w+.3?`<i class="weg" style="left:${w}%;width:${a-w}%;animation-delay:${dl||.25}s"></i>`:''}</div>`}
 function scene(h){$('#scene').innerHTML=h}
 function group(t,c){const g=document.createElement('div');g.className='grp'+(c?' '+c:'');if(t)g.innerHTML=`<div class="gt">${t}</div>`;const w=document.createElement('div');w.className='row';g.appendChild(w);$('#actions').appendChild(g);return w}
 function npathUp(){const bs=[...document.querySelectorAll('#actions .npath')],m=document.querySelector('#scene .gmap');if(!bs.length||!m)return;const w=document.createElement('div');w.className='npw';bs.forEach(b=>w.appendChild(b));m.parentNode.insertBefore(w,m)}
