@@ -329,11 +329,8 @@ QUESTS:{
 "44.t":"Clear the bounty list"
 },
 INTRO:{
-"0":"Varga sits by the fire, close to the edge. Her left sleeve is empty. “That's the Abyss. How deep it goes, nobody knows. Don't watch your feet, and you stay down there.”",
-"1":"“There's stuff down there merchants pay good money for. That's why riffraff come from all over. Hardly anyone used to come back.”",
-"2":"“Then the first expedition brought that stone up. Back then it was no bigger than a loaf of bread.” She nods at the black rock behind you, taller than any tower in the camp. “Whoever gives it their blood is bound to it. Die down there, and you wake up again up here.”",
-"3":"“The ones at the rope call themselves Anchorbearers. You're new in town. I'll make sure you don't die on your first day.”",
-"4":"She takes your hand, slits it with her knife and presses it to the Stone. It is ice cold. Something tugs at your chest, as if someone had tied a knot around your heart. “I'm Varga. Now you're one of us. Come on, I'll show you how we do things down there.”"
+"0":"Varga sits by the fire, her left sleeve empty. “Whoever gives their blood to the Stone is bound to it. If you die down there, you wake up here again.”",
+"1":"She slits your hand with her knife and presses it to the Stone. It is ice cold. “I'm Varga. Now you're one of us. Come, I'll show you how we do it down there.”"
 },
 TUT_END:{
 "0":"Varga waits up at the edge of the Abyss and holds out her hand. “There you go. Told you.”",
@@ -444,10 +441,8 @@ NLW:{
 "0":"“You step too hard.”","1":"“Not yet. But soon.”","2":"“I already know your name.”","3":"“Don't turn around.”","4":"“You smell of stone.”","5":"“They all started out like you.”"
 },
 PROLOG:{
-"0":"Beneath the town of Aschwald lies an abyss. Nobody knows how deep it goes. Every night its tunnels shift, and yesterday's maps are worthless today. Still, people climb down every morning. Down there are ore, old weapons and things merchants from all over the land will pay for.",
-"1":"In the old days, hardly anyone came back. Thirty years ago an expedition went down, seven people from Aschwald. Only one woman came back, missing an arm. She was carrying a black stone.",
-"2":"Today the Stone looms over a camp at the edge of the Abyss, taller than any tower. It is growing. The Order lives around it: people who had nothing left to lose. The Anchorbearers.",
-"3":"Brenn, the quartermaster, sits by the rope and writes down everyone who descends. You arrived in Aschwald last night, without money or company. This morning you stand at the edge of the Abyss."
+"0":"Beneath the town of Aschwald lies an abyss. Nobody knows how deep it goes. Every night its tunnels shift. Still, people climb down every morning, for ore and old weapons. In the old days, hardly anyone came back.",
+"1":"Thirty years ago an expedition went down. Of seven, only one woman came back, missing an arm. She brought a black stone with her. Today it looms over the camp at the Abyss, and it is growing. The Order of the Anchorbearers lives around it. You arrived yesterday, without money."
 },
 GATET:{
 "0":"The tunnel ends at a grate of rusty bars. Behind it lies a heap of bones. The thing on top is chewing.",

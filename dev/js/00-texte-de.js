@@ -2,17 +2,12 @@
 // Nur Text ändern, keine Schlüssel. Reihenfolge in Listen nicht ändern: die englische Fassung zählt mit.
 
 // Prolog beim ersten Start
-const PROLOG=['Unter der Stadt Aschwald liegt ein Abgrund. Niemand weiß, wie tief er geht. Jede Nacht verschieben sich seine Gänge, und die Karten von gestern taugen heute nichts mehr. Trotzdem steigen jeden Morgen Leute hinab. Unten liegen Erz, alte Waffen und Dinge, für die Händler aus dem ganzen Land bezahlen.',
-'Früher kam kaum einer zurück. Vor dreißig Jahren stieg eine Expedition hinab, sieben Leute aus Aschwald. Zurück kam nur eine Frau, ohne ihren Arm. Dabei hatte sie einen schwarzen Stein.',
-'Heute ragt der Stein über einem Lager am Rand des Abgrunds auf, höher als jeder Turm. Er wächst. Um ihn herum lebt der Orden. Leute, die nichts mehr zu verlieren hatten. Die Ankerträger.',
-'Am Seil sitzt Brenn, der Quartiermeister, und schreibt jeden auf, der hinabsteigt. Du bist gestern Abend in Aschwald angekommen, ohne Geld und ohne Begleitung. Heute Morgen stehst du am Rand des Abgrunds.'];
+const PROLOG=['Unter der Stadt Aschwald liegt ein Abgrund. Niemand weiß, wie tief er geht. Jede Nacht verschieben sich seine Gänge. Trotzdem steigen jeden Morgen Leute hinab, wegen Erz und alten Waffen. Früher kam kaum einer zurück.',
+'Vor dreißig Jahren stieg eine Expedition hinab. Von sieben kam nur eine Frau zurück, ohne ihren Arm. Sie brachte einen schwarzen Stein mit. Heute ragt er über dem Lager am Abgrund auf, und er wächst. Um ihn lebt der Orden der Ankerträger. Du bist gestern angekommen, ohne Geld.'];
 
 // Einführung am Feuer
-const INTRO=['Varga sitzt am Feuer, nah am Rand. Ihr linker Ärmel ist leer. „Das da ist der Abgrund. Wie tief er geht, weiß keiner. Wer nicht auf seine Füße achtet, bleibt unten.“',
-'„Unten liegt Zeug, für das Händler gut bezahlen. Darum kommt Gesindel von überall her. Früher kam kaum einer zurück.“',
-'„Dann hat die erste Expedition den Stein da raufgebracht. Damals war er nicht größer als ein Brotlaib.“ Sie nickt zu dem schwarzen Fels hinter dir, der höher ist als jeder Turm im Lager. „Wer sein Blut draufgibt, ist an ihn gebunden. Stirbst du unten, wachst du hier oben wieder auf.“',
-'„Die da am Seil nennen sich Ankerträger. Du bist neu in der Stadt. Ich sorg dafür, dass du nicht gleich am ersten Tag draufgehst.“',
-'Sie nimmt deine Hand, ritzt sie mit dem Messer auf und drückt sie auf den Stein. Er ist eiskalt. Etwas zieht an deiner Brust, als hätte jemand einen Knoten um dein Herz gelegt. „Ich bin Varga. Jetzt gehörst du zu uns. Komm, ich zeig dir, wie wir das da unten machen.“'];
+const INTRO=['Varga sitzt am Feuer, ihr linker Ärmel ist leer. „Wer sein Blut auf den Stein gibt, ist an ihn gebunden. Stirbst du unten, wachst du hier wieder auf.“',
+'Sie ritzt deine Hand auf und drückt sie auf den Stein. Er ist eiskalt. „Ich bin Varga. Jetzt gehörst du zu uns. Komm, ich zeig dir, wie wir das da unten machen.“'];
 
 // Ende der Übung
 const TUT_END=['Varga wartet oben am Rand des Abgrunds und hält dir die Hand hin. „Na also. Geht doch.“',
