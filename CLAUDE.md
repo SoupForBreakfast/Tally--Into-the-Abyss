@@ -18,6 +18,7 @@ Das Spiel ist Vanilla JS ohne Framework. Quelle ist `dev/`, nicht `index.html` (
   - 08-pruefung: Prüfungsfragen (QPOOL), Ereignisse (EVENTS), KAM
   - 09-ereignisse: Gebietsereignisse, Mott, Sammlerin, Rätsel (RIDDLES)
   - 09-tiefe: ruhige Ereignisse ab Etage 41, der Mann ohne Namen (meta.npc.mann), Figuren reagieren auf den Rang (RKT, RKC)
+  - 09-begegnungen: Begegnungen für Krypta, Glutschlund und Frostgruft und weitere Türrätsel (neue immer hinten anhängen, Spielstände merken sich die Nummer). Zusatzantwort für einen Kampfstil: `...kl('klinge',{l,fn})` (09-ereignisse)
   - 09-raetsel-leute: die Tür mit drei Zeichen (Rätsel über vier Etagen, P.map.z3) und die Leute im Lager (meta.bew, Bitten über bewHit)
   - 09-raunaechte: Raunächte vom 22. Dezember bis 6. Januar (rnOn, meta.rn): Schnee im Lager, Gäste am Feuer, zwölf Lichter
   - 09-stille: die Stille in der Frostgruft (P.still, Lärm statt Kampf; E.schlaf = was aufwacht)

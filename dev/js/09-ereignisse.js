@@ -4,6 +4,8 @@ const aIdx=()=>AREAS.indexOf(areaOf(P.floor));
 function evHurt(f,t){const d=Math.max(1,Math.round(maxHp()*f));P.hp=Math.max(1,P.hp-d);log(T_("{0} −{1} LP",t,d),'bad');return d}
 const EVIMG={};function addEv(cond,f,img){EVENTS.push(f);EVC[EVENTS.length-1]=cond;if(img)EVIMG['ev'+(EVENTS.length-1)]=img}
 const inA=(...a)=>{const f=()=>a.includes(aIdx());f.a=a;return f};
+/* Zusatzantwort für einen Kampfstil: ...kl('klinge',{l,fn}). Darunter steht nur sein Name. */
+const kl=(c,o)=>P.cls===c?[Object.assign({sub:nmEN(CLS[c].name)},o)]:[];
 const npcM=id=>{meta.npc=meta.npc||{};return meta.npc[id]=meta.npc[id]||{n:0}};
 
 /* Tropfende Höhlen */
@@ -27,10 +29,12 @@ addEv(inA(1),()=>room(T_("Eine Totenglocke hängt über einem Schacht. Das Seil 
 /* Glutschlund */
 addEv(inA(2),()=>room(T_("Ein Aschenkultist hämmert an einem Lavastrom auf eine Klinge. Er hört nicht auf, als du hereinkommst. „Leg deine Waffe in die Glut. Sie kommt stärker zurück, vielleicht.“"),()=>[
  {l:T_("Waffe in die Glut legen"),sub:P.weapon?T_("Riskant"):T_("Du hast keine Waffe"),dis:!P.weapon,fn:()=>{if(R()<.7){P.bonus.atk+=3;sys(T_("Die Klinge kommt dunkelrot und summend zurück: +3 Angriff."))}else{P.bonus.atk-=2;log(T_("Sie kommt zurück, aber verzogen. −2 Angriff."),'bad')}next()}},
+ ...kl('krieger',{l:T_("Selbst den Hammer nehmen"),sub:P.weapon?nmEN(CLS.krieger.name):T_("Du hast keine Waffe"),dis:!P.weapon,fn:()=>{P.bonus.atk+=2;log(T_("Er macht dir Platz. Vier Schläge, dann sitzt die Schneide. Er nickt. +2 Angriff"),'good');next()}}),
  {l:T_("Ihn angreifen"),fn:()=>startCombat('elite',{name:"Schmied der Glut",base:"Aschenkultist",gm:3,ess:5})},
  {l:T_("Weitergehen"),fn:next}]),'e23');
 addEv(inA(2),()=>room(T_("Ein schmaler Steg aus erstarrter Lava führt über einen glühenden Spalt. Auf der anderen Seite liegt ein verbrannter Rucksack."),()=>[
  {l:T_("Rüberrennen"),fn:()=>{if(R()<.65){const g=goldAmt(2.5);P.gold+=g;gainPot();log(T_("Du kommst rüber. Im Rucksack: {0} Gold und ein Heiltrank.",g),'goldt')}else{P.burn=3;log(T_("Der Steg bricht unter deinem Fuß weg. Du ziehst dich hoch, aber du brennst."),'bad')}next()}},
+ ...kl('klinge',{l:T_("Mit Anlauf und zwei Schritten"),fn:()=>{const g=goldAmt(2.5);P.gold+=g;gainPot();log(T_("Der Steg bricht erst, als du schon drüben bist. Im Rucksack: {0} Gold und ein Heiltrank.",g),'goldt');next()}}),
  {l:T_("Umkehren"),fn:next}]),'e24');
 /* Frostgruft */
 addEv(inA(3),()=>room(T_("Im Eis steckt eine Ankerträgerin, die Augen offen. In der Hand hält sie eine Laterne, die noch brennt."),()=>[
@@ -39,6 +43,7 @@ addEv(inA(3),()=>room(T_("Im Eis steckt eine Ankerträgerin, die Augen offen. In
  {l:T_("Weitergehen"),fn:next}]),'e25');
 addEv(inA(3),()=>room(T_("Ein zugefrorener See. In der Mitte glitzert etwas unter dem Eis."),()=>[
  {l:T_("Übers Eis gehen"),fn:()=>{if(R()<.6){const g=goldAmt(3);P.gold+=g;log(T_("Ein eingefrorener Geldbeutel. Du steckst ihn ein. +{0} Gold",g),'goldt')}else evHurt(.2,T_("Das Eis bricht. Das Wasser ist so kalt, dass es wehtut."));next()}},
+ ...kl('magier',{l:T_("Das Eis von unten wärmen"),fn:()=>{const g=goldAmt(2);P.gold+=g;log(T_("Ein Geldbeutel treibt nach oben. Ein Teil der Münzen sinkt wieder. +{0} Gold",g),'goldt');next()}}),
  {l:T_("Weitergehen"),fn:next}]),'e26');
 /* Abgrund */
 addEv(inA(4),()=>room(T_("Eine Stimme ohne Mund bietet dir einen Tausch an. „Ein Stück von dir gegen ein Stück Kraft.“"),()=>[
@@ -66,8 +71,11 @@ const RIDDLES=[
  {a:7,s:['Docht','Stern','Laterne'],t:'Zuerst, was brennt und dabei kürzer wird. Dann, was es trägt. Zuletzt, was leuchtet und von niemandem getragen wird.',o:[0,2,1]},
  {a:8,s:['Kette','Anker','Narbe'],t:'Zuerst, was unten liegt und hält. Dann, was daran zieht. Zuletzt, was davon auf der Hand bleibt.',o:[1,0,2]},
  {a:9,s:['Stille','Echo','Zahl'],t:'Zuerst, was nach dem letzten Wort noch kommt. Dann, was immer eine Nächste hat. Zuletzt, was bleibt, wenn beides aufhört.',o:[1,2,0]}];
-function riddleRoom(){const own=RIDDLES.filter(r=>r.a!=null&&r.a===aIdx()),re=S.rdRe&&RIDDLES[S.rdI],rd=re||koopRdPick(own,RIDDLES.filter(r=>r.a==null))||pick(own.length&&R()<.7?own:RIDDLES.filter(r=>r.a==null));S.rdRe=0;S.rdI=RIDDLES.indexOf(rd);S.rdK=rd.a!=null&&rd.a<5?'e29'+'abcde'[rd.a]:null;const old=re&&P.rdSt&&P.rdSt.f===P.floor?P.rdSt:{};let seq=old.seq||[],fails=old.fails||0;const show=()=>{P.rdSt={f:P.floor,seq,fails};room(T_("Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: {0}. Darüber ist eingeritzt: <i>„{1}“</i>{2}",rd.s.join(', '),koopRdText(rd),seq.length?T_("<br><span class=\"small\">Gezogen: {0}</span>",seq.map(i=>rd.s[i]).join(' → ')):'')+koopRdNote(),()=>[
- ...rd.s.map((n,i)=>({l:n,dis:seq.includes(i),fn:()=>{if(rd.o[seq.length]===i){seq.push(i);if(seq.length===3){log(T_("Ein tiefes Klicken. Die Tür schwingt auf."),'good');const it=genItem(3,R()<.3?3:2);it.src='einer Rätseltür';S.queue.unshift({k:'loot',it});const g=goldAmt(2);P.gold+=g;log(T_("Dahinter: {0} Gold.",g),'goldt');if(!P.tut){meta.riddles=(meta.riddles||0)+1;saveMeta()}next()}else show()}else{fails++;seq=[];evHurt(.08,T_("Falsch. Aus der Wand schnellt ein Pfeil."));if(fails>=3){log(T_("Die Hebel klemmen jetzt. Die Tür bleibt zu."),'dim');next()}else show()}}})),
+/* Zuletzt gelöste Rätsel (meta.rdS, höchstens 6) kommen nicht gleich wieder. Sind alle schon gelöst, fehlt nur das letzte.
+   Im Tages- und Wochenriss und im Duell gilt das nicht: Dort sollen alle dieselbe Tür sehen. */
+function rdFresh(L){if(!bewFair())return L;const u=meta.rdS||[],ix=r=>RIDDLES.indexOf(r),n=L.filter(r=>!u.includes(ix(r)));return n.length?n:L.length>1?L.filter(r=>ix(r)!==u[u.length-1]):L}
+function riddleRoom(){const own=RIDDLES.filter(r=>r.a!=null&&r.a===aIdx()),re=S.rdRe&&RIDDLES[S.rdI],rd=re||koopRdPick(own,RIDDLES.filter(r=>r.a==null))||pick(rdFresh(own.length&&R()<.7?own:RIDDLES.filter(r=>r.a==null)));S.rdRe=0;S.rdI=RIDDLES.indexOf(rd);S.rdK=rd.b?'area':rd.a!=null&&rd.a<5?'e29'+'abcde'[rd.a]:null;const old=re&&P.rdSt&&P.rdSt.f===P.floor?P.rdSt:{};let seq=old.seq||[],fails=old.fails||0;const show=()=>{P.rdSt={f:P.floor,seq,fails};room(T_("Eine Tür ohne Schloss. Darauf drei Hebel mit Zeichen: {0}. Darüber ist eingeritzt: <i>„{1}“</i>{2}",rd.s.join(', '),koopRdText(rd),seq.length?T_("<br><span class=\"small\">Gezogen: {0}</span>",seq.map(i=>rd.s[i]).join(' → ')):'')+koopRdNote(),()=>[
+ ...rd.s.map((n,i)=>({l:n,dis:seq.includes(i),fn:()=>{if(rd.o[seq.length]===i){seq.push(i);if(seq.length===3){log(T_("Ein tiefes Klicken. Die Tür schwingt auf."),'good');const it=genItem(3,R()<.3?3:2);it.src='einer Rätseltür';S.queue.unshift({k:'loot',it});const g=goldAmt(2);P.gold+=g;log(T_("Dahinter: {0} Gold.",g),'goldt');if(!P.tut){meta.riddles=(meta.riddles||0)+1;meta.rdS=[...(meta.rdS||[]).filter(i=>i!==S.rdI),S.rdI].slice(-6);saveMeta()}next()}else show()}else{fails++;seq=[];evHurt(.08,T_("Falsch. Aus der Wand schnellt ein Pfeil."));if(fails>=3){log(T_("Die Hebel klemmen jetzt. Die Tür bleibt zu."),'dim');next()}else show()}}})),
  {l:T_("Aufgeben"),fn:next}])};show();if(S.screen==='room')S.roomKey='ev'+EV_RD}
 const EV_RD=EVENTS.length;addEv(()=>P.floor>=3,riddleRoom,'e29');
 

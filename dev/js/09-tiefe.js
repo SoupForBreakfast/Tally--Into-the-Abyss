@@ -1,8 +1,8 @@
 /* ---------- Ruhige Ereignisse ab Etage 41, der Mann ohne Namen, Figuren reagieren auf den Rang ---------- */
 const tHeal=f=>heal(Math.round(maxHp()*f)),tEss=(t,n)=>{P.ess+=n;log(t,'good');sys(T_("+{0} Seelensplitter",n));next()},tDim=t=>()=>{log(t,'dim');next()};
 const tKey=t=>{P.keys++;log(t,'goldt');next()},tHp=(t,f)=>{const h=tHeal(f);log(t+' '+T_("+{0} LP",h),'good');next()};
-/* In der Tiefe kommen Ereignisse des eigenen Gebiets öfter dran als die allgemeinen */
-const evPool=p=>{if(P.floor<=40)return p;const o=p.filter(i=>EVC[i]&&EVC[i].a);return o.length&&R()<.6?o:p};
+/* Ab Etage 11 kommen Ereignisse des eigenen Gebiets öfter dran als die allgemeinen, ab 41 noch öfter */
+const evPool=p=>{if(P.floor<=10)return p;const o=p.filter(i=>EVC[i]&&EVC[i].a);return o.length&&R()<(P.floor<=40?.4:.6)?o:p};
 /* Die Leere */
 addEv(inA(4),()=>room(T_("Im Dunkeln steht eine Tür ohne Wand. Sie ist abgeschlossen. Du kannst einmal um sie herumgehen."),()=>[
  {l:T_("Anklopfen"),fn:()=>{if(R()<.6)tKey(T_("Es klopft zurück, einmal. Dann entfernen sich Schritte. Unter der Tür liegt ein Schlüssel. +1 Schlüssel"));else tDim(T_("Nichts. Du kommst dir albern vor."))()}},
