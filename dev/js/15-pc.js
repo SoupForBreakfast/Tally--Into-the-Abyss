@@ -43,7 +43,7 @@ function pcMapKeys(){const K_=[],map=S.screen==='doors'&&document.querySelector(
  if(bs.length===1&&act.length===1&&!bs[0].dataset.k&&!map){K_.push(['↵',bs[0],bs[0]]);return K_}
  bs.forEach(b=>{const k=b.dataset.k;if(k==='-')return;if(k)K_.push([k,b,b]);else num(b)});return K_}
 function pcKeys(){document.querySelectorAll('.kc').forEach(e=>e.remove());if(pcScr!==S.screen){pcScr=S.screen;pcScrT=Date.now()}if(!pcOn()||S.screen==='story')return;
- for(const [k,e,t] of pcMapKeys())if(!e.disabled){const c=document.createElement('kbd');c.className='kc';c.setAttribute('aria-hidden','true');c.textContent=k;t.appendChild(c)}}
+ for(const [k,e,t] of pcMapKeys())if(!e.disabled&&!(k==='Esc'&&fsOn())){const c=document.createElement('kbd');c.className='kc';c.setAttribute('aria-hidden','true');c.textContent=k;t.appendChild(c)}}
 function pcKey(e){if(!pcOn()||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;const f=document.activeElement;if(f&&f.matches('input:not([type=range]),textarea,select'))return;
  const ent=e.key==='Enter'||e.key===' ',esc=e.key==='Escape',go=x=>{e.preventDefault();if(!e.repeat)x.click()};
  // Was über dem Spiel liegt, kommt zuerst; solange etwas davon offen ist, erreicht keine Taste die Knöpfe darunter.
