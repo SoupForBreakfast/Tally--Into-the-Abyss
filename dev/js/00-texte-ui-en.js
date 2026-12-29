@@ -3720,5 +3720,9 @@ const TX_UI={
 "Du siehst auf die falsche Hand. −{0} Gold":"You watch the wrong hand. −{0} gold",
 "Eigenes Blut geben":"Give your own blood",
 "Du öffnest die Narbe an deiner Hand und hältst sie über seine.":"You open the scar on your hand and hold it over his.",
-"Seine Adern werden wieder dunkel. Dann erzählt er dir etwas, das er unten gesehen hat.":"His veins turn dark again. Then he tells you something he saw below."
+"Seine Adern werden wieder dunkel. Dann erzählt er dir etwas, das er unten gesehen hat.":"His veins turn dark again. Then he tells you something he saw below.",
+"{0} bei {1} % LP":"{0} at {1}% HP",
+"dein Beutel auf Etage {0}":"your pouch on floor {0}",
+"Noch offen: {0}":"Still open: {0}",
+"Brenn fragt, wie der letzte Abstieg war.":"Brenn asks how the last descent went."
 };
