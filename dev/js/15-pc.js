@@ -36,7 +36,7 @@ const pcVis=e=>e.getClientRects().length>0;
 /* Alle Tasten des Bildschirms: [Taste, Element, Schildchen-Ziel] */
 function pcMapKeys(){const K_=[],map=S.screen==='doors'&&document.querySelector('#pcl .gmap');let n=1;const num=(e,t)=>{if(n<10)K_.push([String(n),e,t||e]);n++};
  document.querySelectorAll('#dock .btn').forEach(b=>{const k=PCDK[b.dataset.k];if(k)K_.push([k,b,b])});
- if(PCMENU.includes(S.screen)){const z=[...document.querySelectorAll('#actions .grp.pin .btn')].filter(pcVis);if(z.length===1)K_.push(['Esc',z[0],z[0]]);return K_}
+ if(PCMENU.includes(S.screen)){const z=[...document.querySelectorAll('#actions .grp.pin:not(.stab) .btn')].filter(pcVis);if(z.length===1)K_.push(['Esc',z[0],z[0]]);return K_}
  const tabs=document.querySelectorAll('#dsub .btn');if(tabs.length||campOn()||runPg()){tabs.forEach(b=>num(b));return K_}
  if(map){map.querySelectorAll('.gmn.go').forEach(e=>num(e,e.querySelector('.gmc')));document.querySelectorAll('#pcl .npw .btn').forEach(b=>num(b))}
  const pop=[...document.querySelectorAll('#dpop .btn')].filter(pcVis),bs=pop.length?pop:[...document.querySelectorAll('#actions .btn')].filter(pcVis),act=bs.filter(b=>!b.disabled);
