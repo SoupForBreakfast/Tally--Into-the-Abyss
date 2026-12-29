@@ -41,7 +41,11 @@ function openCfg(){if(S.screen!=='settings'&&S.screen!=='save'){S.prevScreen=S.s
 /* ---------- Vollbild ---------- */
 // Knopf in den Einstellungen und Taste V. Wo der Browser es nicht kann (iPhone, eingebettet ohne Erlaubnis), gibt es beides nicht.
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
-function fsCan(){const e=document.documentElement;return !!(document.fullscreenEnabled&&e.requestFullscreen||document.webkitFullscreenEnabled&&e.webkitRequestFullscreen)}
+// Schon von außen im Vollbild (itch.io startet am Handy so): Das sieht das eingebettete Spiel nicht, der Knopf täte sichtbar nichts.
+function fsOuter(){if(window.self===window.top||fsOn())return false;
+ if(PLAT==='itch'&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600)return true;
+ return innerWidth>=screen.width*.94&&innerHeight>=screen.height*.94}
+function fsCan(){if(fsOuter())return false;const e=document.documentElement;return !!(document.fullscreenEnabled&&e.requestFullscreen||document.webkitFullscreenEnabled&&e.webkitRequestFullscreen)}
 function fsToggle(){if(!fsCan())return;try{const d=document,e=d.documentElement,p=fsOn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 // Esc gehört im Vollbild dem Browser (beendet es) und darf im Spiel nichts auslösen.
 addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn())e.stopImmediatePropagation()},true);
