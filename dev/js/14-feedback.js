@@ -7,7 +7,7 @@ const FBW={lauf:()=>[['leicht',T_("Zu leicht")],['passend',T_("Passend")],['schw
 let FB=null,fbBusy=0,fbBad=null,fbDr={};
 function fbQ(){try{const q=JSON.parse(localStorage.getItem(FBQ)||'[]');return Array.isArray(q)?q:[]}catch(e){return[]}}
 /* Was außer Antwort und Text mitgeht */
-function fbCtx(art){const x=art==='lauf'?S.end:null,c={p_klasse:null,p_etage:null,p_ende:null,p_ver:RPT.v,p_spr:EN?'en':'de',p_geraet:pcOn()?'pc':'handy'};
+function fbCtx(art){const x=art==='lauf'?(S.screen==='end'?S.end:meta.fbAsk):null,c={p_klasse:null,p_etage:null,p_ende:null,p_ver:RPT.v,p_spr:EN?'en':'de',p_geraet:pcOn()?'pc':'handy'};
  if(x){c.p_klasse=CLS[x.cls].name;c.p_etage=x.floor;c.p_ende=String(x.retreat?'Lebend zurück':x.recap&&x.recap.killer||'Unbekannt').slice(0,80)}return c}
 function fbLine(c){return[c.p_klasse&&nmEN(c.p_klasse),c.p_etage!=null&&T_("Etage {0}",c.p_etage),c.p_ende&&(c.p_ende==='Lebend zurück'?T_("Lebend zurück"):c.p_ende==='Unbekannt'?T_("Unbekannt"):nmEN(c.p_ende)),T_("Version {0}{1}",c.p_ver,''),EN?'English':'Deutsch',c.p_geraet==='pc'?'PC':T_("Handy")].filter(Boolean).map(esc).join(' · ')}
 const fbPill=x=>x.fb?`<span class="fbp ok">${T_("Danke")}</span>`:`<button class="fbp" onclick="fbOpen('lauf')">${T_("Feedback")}</button>`;
@@ -22,8 +22,8 @@ function fbOpen(art){shareClose();const d=fbDr[art]||(fbDr[art]={w:null,t:''}),r
  document.body.appendChild(e);up();fbVv()}
 async function fbSend(){const f=FB;if(!f)return;const m={p_id:uuid4(),p_art:f.art,p_wahl:f.d.w,p_txt:f.d.t.trim().slice(0,FBMAX),...f.c},w=$('#shp.fb .shw');
  const kept=lsPut(FBQ,()=>JSON.stringify(fbQ().concat(m).slice(-10)));if(!kept){const n=w.querySelector('.fbn');n.textContent=T_("Das ließ sich auf diesem Gerät nicht speichern. Versuch es noch einmal.");return}
- delete fbDr[f.art];if(f.art==='lauf'&&S.end)S.end.fb=1;
- w.innerHTML=`<p class="fbq fbd" role="status">${T_("Wird gesendet …")}</p><div class="shb"><button data-a="x">${T_("Schließen")}</button></div>`;if(f.art==='lauf'&&S.screen==='end')render();
+ delete fbDr[f.art];if(f.art==='lauf'){if(S.end)S.end.fb=1;if(meta.fbAsk){delete meta.fbAsk;saveMeta()}}
+ w.innerHTML=`<p class="fbq fbd" role="status">${T_("Wird gesendet …")}</p><div class="shb"><button data-a="x">${T_("Schließen")}</button></div>`;if(f.art==='lauf'&&(S.screen==='end'||S.screen==='hub'))render();
  await fbFlush();if(FB!==f)return;const p=$('#shp.fb .fbd');if(p)p.textContent=fbBad===m.p_id?T_("Das hat nicht geklappt. Die Nachricht kam nicht an."):fbQ().some(x=>x.p_id===m.p_id)?T_("Gemerkt. Das Spiel schickt es später los."):T_("Danke. Ist angekommen.")}
 /* Schickt Wartendes los. Bleibt liegen bei Funkloch, Serverfehler oder erreichter Tagesgrenze (Antwort false); nur Unbrauchbares (HTTP 400) fliegt raus. */
 async function fbFlush(){if(fbBusy)return;fbBusy=1;try{for(let q;(q=fbQ()).length;){const m=q[0];try{if(await gemCall('feedback_neu',m)!==true)break}catch(e){if(e.message!=='HTTP 400')break;fbBad=m.p_id}
@@ -31,3 +31,8 @@ async function fbFlush(){if(fbBusy)return;fbBusy=1;try{for(let q;(q=fbQ()).lengt
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#shp.fb')){e.preventDefault();fbClose()}});
 if(window.visualViewport)for(const n of ['resize','scroll'])visualViewport.addEventListener(n,fbVv);
 addEventListener('online',()=>fbFlush());setTimeout(()=>fbFlush(),6000);
+
+/* Brenn fragt einmal im Lager, nach dem zweiten Abstieg. meta.fbAsk hält die Angaben zum Abstieg, weil S.end das Neuladen nicht übersteht. */
+const fbHubOn=()=>!!(meta.fbAsk&&meta.runs===2);
+function fbPre(k){fbDr.lauf={w:k,t:(fbDr.lauf||{}).t||''};fbOpen('lauf')}
+const fbRow=()=>fbHubOn()?`<div class="fbi"><span class="small dim">${T_("Brenn fragt, wie der letzte Abstieg war.")}</span><div>${FBW.lauf().map(([k,l])=>`<button onclick="fbPre('${k}')">${l}</button>`).join('')}</div></div>`:'';

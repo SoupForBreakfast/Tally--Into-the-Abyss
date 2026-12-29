@@ -142,3 +142,6 @@ function tier(c,v){const t=NUMT[c]||NUMT.def0;v=Math.abs(v);return v<t[0]?'':v<t
 function numc(t){return t.replace(NUMRE,(m,n,pc,mx,w)=>{let c=EN?NUMCE(w):NUMC[w];const v=parseInt(n.replace('−','-').replace(/,/g,''));if(c==='hp')c=/^[−-]/.test(n)?'hp':/^\+/.test(n)?'heal':'hp';return `<span class="c-${c}${pc?'':tier(c,v)}">${m}</span>`})}
 const FXN=new RegExp('((?:[+−-]?\\d+(?:[.,]\\d+)?\\s?%?\\s)?)('+FXRE.source+')','g');
 const fxc=t=>t==null?t:numc(String(nmAll(t)).replace(FXN,(m,n,w)=>`<span class="fx-${fxClass(w)}">${m}</span>`));
+
+/* Was unten offen ist: Wunde eines Wächters und der liegengebliebene Beutel. Im Riss des Tages gilt beides nicht, im Riss der Woche nur der Beutel. */
+function offenLine(){try{if(S.chal==='day')return'';const g=gwMap(),lf=meta.lastFall,k=g[meta.gwLast]?meta.gwLast:lf&&g[lf.k]?lf.k:null,L=[];if(k&&S.chal!=='week')L.push(T_("{0} bei {1} % LP",nmEN(k.split('|')[0]),Math.round((1-g[k])*100)));if(meta.purse)L.push(T_("dein Beutel auf Etage {0}",meta.purse.f));return L.length?`<p class="small goldt">${T_("Noch offen: {0}",L.join(' · '))}</p>`:''}catch(e){return''}}

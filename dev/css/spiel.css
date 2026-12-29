@@ -392,3 +392,5 @@ body.pc.mapon #scene{min-height:0;margin:0}
 
 #live{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.gmn.go:focus-visible{outline:2px solid #e6e1d3;outline-offset:2px}
 .vnew{padding:5px 14px;text-align:center;font-size:0.875rem;color:#e6e1d3;background:#2a2a30;border-top:1px solid #34343d;cursor:pointer}
+
+.fbi{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 0;flex-wrap:wrap}.fbi>div{display:flex;gap:6px}.fbi button{font:inherit;font-size:.875rem;color:#f0d79a;background:#1c1c22;border:1px solid #8a7340;border-radius:12px;padding:8px 10px}
