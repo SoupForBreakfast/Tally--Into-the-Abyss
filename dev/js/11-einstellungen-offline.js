@@ -38,6 +38,15 @@ function offAuto(){if(!offOk())return;try{if(navigator.connection&&navigator.con
  offMan().then(m=>{const st=new Set(m.start);return offGet(m.files.filter(x=>st.has(x[0])),2,'start')}).catch(()=>{})}
 window.addEventListener('load',()=>setTimeout(offAuto,15000));
 function openCfg(){if(S.screen!=='settings'&&S.screen!=='save'){S.prevScreen=S.screen;S.screen='settings'}else S.screen=S.prevScreen||'hub';render()}
+/* ---------- Vollbild ---------- */
+// Knopf in den Einstellungen und Taste V. Wo der Browser es nicht kann (iPhone, eingebettet ohne Erlaubnis), gibt es beides nicht.
+function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fsCan(){const e=document.documentElement;return !!(document.fullscreenEnabled&&e.requestFullscreen||document.webkitFullscreenEnabled&&e.webkitRequestFullscreen)}
+function fsToggle(){if(!fsCan())return;try{const d=document,e=d.documentElement,p=fsOn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+// Esc gehört im Vollbild dem Browser (beendet es) und darf im Spiel nichts auslösen.
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn())e.stopImmediatePropagation()},true);
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='v'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const f=document.activeElement;if(f&&f.matches('input:not([type=range]),textarea,select'))return;if(fsCan()){e.preventDefault();fsToggle()}});
+for(const n of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.matches('input:not([type=range]),textarea'))return;try{render()}catch(e){}},200));
 function saveCode(){return 'RISS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(meta))))}
 function loadCode(t){t=String(t||'').trim();if(t.startsWith('{'))return JSON.parse(t);return JSON.parse(decodeURIComponent(escape(atob(t.replace(/^RISS1:/,'').replace(/\s+/g,'')))))}
 function importMeta(o){if(o)o=metaMig(o);if(!o||typeof o!=='object'||typeof o.best!=='number'||typeof o.essence!=='number')throw new Error('bad');meta=Object.assign(defMeta(),o);S.sagaId=null;saveMeta();try{clearRun();localStorage.removeItem(CAMPK)}catch(e){}P=null;E=null;S.queue=[];S.screen='hub';S.saveIn='';S.loadArm=false;S.vline=null;sys(T_("Spielstand geladen. Willkommen zurück."))}
