@@ -17,7 +17,7 @@ function offSub(){if(!offOk())return T_("Geht nur in der installierten App bzw. 
  if(OFFL.busy)return T_("{0}: {1} von {2} Dateien · {3} von {4} MB{5}",OFFL.kind==='start'?T_("Startpaket"):T_("Wird geladen"),OFFL.done,OFFL.total,offMB(OFFL.got),offMB(OFFL.bytes),OFFL.after?T_(" · danach der Rest"):'');
  if(!OFFL.have)return T_("Prüfe, was schon auf dem Gerät liegt …");
  if(!OFFL.miss)return T_("Alle Bilder, Musik und Geräusche liegen auf dem Gerät");
- return T_("Noch {0} MB ({1} Dateien) · am besten im WLAN{2}",offMB(OFFL.need),OFFL.miss,OFFL.err?T_(" · {0} Dateien fehlgeschlagen, bitte erneut versuchen",OFFL.err):'')}
+ return T_("Noch {0} MB, am besten im WLAN{1}",offMB(OFFL.need),OFFL.err?T_(" · {0} Dateien fehlgeschlagen, bitte erneut versuchen",OFFL.err):'')}
 function offPaint(){const e=document.getElementById('offst');if(e)e.textContent=offSub()}
 async function offGet(list,par,kind){if(OFFL.busy)return;OFFL.busy=true;OFFL.kind=kind;OFFL.err=0;
  try{if(!OFFL.have)await offScan();const c=await caches.open(OFFC),todo=list.filter(([f])=>!OFFL.have.has(f));
@@ -37,7 +37,7 @@ function offBtn(g){const all=OFFL.busy&&OFFL.kind==='all';
 function offAuto(){if(!offOk())return;try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
  offMan().then(m=>{const st=new Set(m.start);return offGet(m.files.filter(x=>st.has(x[0])),2,'start')}).catch(()=>{})}
 window.addEventListener('load',()=>setTimeout(offAuto,15000));
-function openCfg(){if(S.screen!=='settings'&&S.screen!=='save'){S.prevScreen=S.screen;S.screen='settings'}else S.screen=S.prevScreen||'hub';render()}
+function openCfg(){if(S.screen!=='settings'&&S.screen!=='save'){S.prevScreen=S.screen;S.screen='settings';S.setT=''}else S.screen=S.prevScreen||'hub';render()}
 /* ---------- Vollbild ---------- */
 // Knopf in den Einstellungen und Taste V. Wo der Browser es nicht kann (iPhone, eingebettet ohne Erlaubnis), gibt es beides nicht.
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
