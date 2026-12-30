@@ -83,8 +83,8 @@ if(oneOff(it)){it.r=4;if(!it.soul){it.soul=1;delete it.lock}}}};
 const soulAdd=id=>{meta.soulOwn=[...new Set([...(meta.soulOwn||[]),id])]};
 function vargaSword(){const it=makeUnique('varga',Math.max(5,meta.best||0));it.soul=1;it.src='Varga';it.aid='s'+Date.now().toString(36)+ri(0,999);soulAdd('varga');return it}
 // Höchstens zwei Teile pro Abstieg, nur das Brut-Set darf zu dritt mit
-const takeOk=L=>L.length<=2||L.length===3&&L.every(brutP);
-const takeMax=()=>new Set((meta.armory||[]).filter(brutP).map(i=>i.slot)).size>=3?3:2;
+const takeOk=L=>L.length<=(tabOn('lager')?2:1)||L.length===3&&L.every(brutP);
+const takeMax=()=>!tabOn('lager')?1:new Set((meta.armory||[]).filter(brutP).map(i=>i.slot)).size>=3?3:2;
 const armMax=()=>6+((meta.wk||{}).erlo?2:0);
 // Tod: Hild ersetzt die Hälfte von dem, was in verlorenen Teilen an Veredelung steckt
 function refBack(L){let g=0;const m={};for(const it of L)if(it&&!it.soul&&it.armT)for(let n=0;n<(it.ref||0);n++){const c=refCost(it,n);g+=c.g/2;m[c.k]=(m[c.k]||0)+c.q/2}g=Math.round(g);if(!g)return null;

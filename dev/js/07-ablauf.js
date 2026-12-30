@@ -63,7 +63,7 @@ function mapGen(s){const rows=[],tw=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);l
    if(i===n-1&&row.length&&row.every(x=>x.t!=='kampf')&&t!=='kampf')t='kampf';
    if(t==='rast')rs=1;if(t==='haendler')hd=1;if(t==='altar')al=1;if(!(s===1&&r===0)&&!lr(r))tw.push([r,i,w.reduce((a,x)=>a+x[1],0)]);
    const o={t};if(t==='kampf'){const rwL=[['waffe',22],['ruest',22],['gold',24],['splitter',20],['trank',12]].filter(x=>!lr(r)||!row.some(y=>y.rw===x[0]));o.rw=wpick(rwL)}
-   if(t==='ungewiss'){o.u=wpick([['ereignis',f>40?75:50],['schatz',16],['geheim',10],['hinterhalt',f>=6?9:0],['amb',7],['schacht',r<=1?8:0]].filter(x=>x[1]>0));o.h=MAPS[o.u]?pick(MAPS[o.u]):pick(MAPG)}
+   if(t==='ungewiss'){o.u=wpick([['ereignis',f>40?75:50],['schatz',16],['geheim',10],['hinterhalt',f>=6?9:0],['amb',7],['schacht',r<=1&&!lern?8:0]].filter(x=>x[1]>0));o.h=MAPS[o.u]?pick(MAPS[o.u]):pick(MAPG)}
    row.push(o)}
   if(s>40&&(r===1||r===3))row[Math.floor(R()*row.length)]={t:'anker'};
   if(s>50&&r===2&&!row.some(o=>o.t==='haendler')&&R()<.75){const k=row.findIndex(o=>o.t!=='kampf');row[k>=0?k:0]={t:'haendler',deep:1}}
