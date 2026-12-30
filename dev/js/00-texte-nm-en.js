@@ -121,6 +121,7 @@ const TX_NM={
 "Abtauchen":"Diving",
 "Abwehren blockt 70 %, der nächste Angriff danach macht +40 % · Eiserne Wucht: jeder Punkt Verteidigung gibt +1 % Schaden (bis +60 %)":"Blocking stops 70 %, the next attack after it deals +40 % · Iron Force: every point of defense gives +1 % damage (up to +60 %)",
 "Abwehren heilt dich":"Blocking heals you",
+"Abwehren heilt dich und härtet dich ab":"Guarding heals and hardens you",
 "Aderlass":"Bloodletting",
 "Alchemie":"Alchemy",
 "Aldo hat immer gesagt, im Dunkeln sieht man nur, was man mitbringt.\nBring mehr mit.":"Aldo always said that in the dark you only see what you bring.\nBring more.",
