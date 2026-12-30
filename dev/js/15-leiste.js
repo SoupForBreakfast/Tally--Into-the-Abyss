@@ -74,6 +74,7 @@ function roomFit(){const B=document.body;B.classList.remove('logweg');if(!barOn(
  const over=()=>Math.ceil((lg.offsetHeight?lg.getBoundingClientRect().bottom:st.getBoundingClientRect().bottom+mb)-st.getBoundingClientRect().top+barEl('hb').offsetHeight+10+pad-window.innerHeight);
  let o=over();if(o>full-min){B.classList.add('logweg');o=over()}
  let h=Math.max(min,Math.min(full,full-o));const p=S._roomF;if(p&&p.k===k)h=Math.min(h,p.h);S._roomF={k,h};if(h<full)artCut(a,full,h)}
-// Endbildschirm: Bild so weit kürzen, dass alles bis zum letzten Knopf auf eine Seite passt; reicht das nicht, entfällt es. Aufgeklapptes darf länger sein.
-function endFit(){const on=S.screen==='end';document.body.classList.toggle('ende',on);if(!on)return;const a=document.querySelector('#scene>.art.img'),d=document.querySelector('.endm');if(!a)return;
- a.style.height='';a.style.aspectRatio='';a.style.display='';const op=d&&d.open;if(op)d.open=false;const full=a.offsetHeight;if(full){const o=document.documentElement.scrollHeight-window.innerHeight,h=full-o;if(o>0){if(h<ARTMIN)a.style.display='none';else artCut(a,full,h)}}if(op)d.open=true}
+// Endbildschirm: Bild so weit kürzen, dass alles bis zum letzten Knopf auf eine Seite passt; reicht das nicht, entfällt es, und auf kleinen Handys rückt der Rest enger (.eng). Aufgeklapptes darf länger sein.
+function endFit(){const on=S.screen==='end',B=document.body;B.classList.toggle('ende',on);B.classList.remove('eng','eng2');if(!on)return;const a=document.querySelector('#scene>.art.img'),d=document.querySelector('.endm'),over=()=>document.documentElement.scrollHeight-window.innerHeight;
+ const op=d&&d.open;if(op)d.open=false;if(a){a.style.height='';a.style.aspectRatio='';a.style.display='';const full=a.offsetHeight;if(full){const o=over(),h=full-o;if(o>0){if(h<ARTMIN)a.style.display='none';else artCut(a,full,h)}}}
+ if(over()>0){B.classList.add('eng');if(over()>0)B.classList.add('eng2')}if(op)d.open=true}
