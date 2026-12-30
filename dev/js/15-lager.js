@@ -12,12 +12,12 @@ function codeGo(){S.hbOpen=false;S.duelIn=true;S.duelErr=0;campGo('abstieg','cha
 /* Tätigkeiten je Bereich: [Kürzel, Beschriftung, Punkt für Neues]; die erste ist die Vorauswahl */
 function campSubs(a){const m=meta,L=[],z=(k,l,on,dot)=>{if(on)L.push([k,l,dot])},runs=m.runs||0,la=tabOn('lager'),pk=Object.values(m.pack||{}).some(v=>v);
  if(a==='abstieg'){z('los',T_("Losgehen"),1);z('ziele',T_("Ziele"),runs>=1,!!rankReady());z('chal',T_("Herausforderungen"),chalOn()||S.duelIn)}
- if(a==='vorb'){z('anlegen',T_("Anlegen"),la||(m.relics||[]).length||(m.mast||[]).length);z('training',T_("Training"),1);z('vorrat',T_("Vorräte"),(m.gold||0)>0||pk||la);z('begleiter',T_("Begleiter"),(m.pet&&m.pet.own&&m.pet.own.length)>0);z('stile',T_("Kampfstile"),runs>=2&&Object.keys(CLS).some(c=>!m.classes.includes(c)),stilReady())}
+ if(a==='vorb'){z('anlegen',T_("Anlegen"),la||(m.armory||[]).length||(m.relics||[]).length||(m.mast||[]).length);z('training',T_("Training"),1);z('vorrat',T_("Vorräte"),(m.gold||0)>0||pk||la);z('begleiter',T_("Begleiter"),(m.pet&&m.pet.own&&m.pet.own.length)>0);z('stile',T_("Kampfstile"),runs>=2&&Object.keys(CLS).some(c=>!m.classes.includes(c)),stilReady())}
  if(a==='schmiede'){z('schmieden',EN?'Craft':T_("Schmieden"),1);z('veredeln',T_("Veredeln"),1);z('schmelzen',T_("Einschmelzen"),1);z('torvik',T_("Torvik"),m.brutK||(m.mats||{}).wurm||(m.soulOwn||[]).length,!!m.zahnPend)}
  if(a==='lager'){z('ausbau',T_("Ausbau"),1,!!campReady());z('leute',T_("Leute"),bewL().length,bewNew());z('seile',T_("Seile"),(m.best||0)>=21||m.rope);z('frei',T_("Freischaltungen"),1);z('stein',T_("Stein"),(m.deaths||0)>0)}
  if(a==='wissen'){z('ueber',T_("Übersicht"),1,kerbOpen()>0||wNewK('chronik'));z('kopf',T_("Kopfgeld"),(m.best||0)>=3||m.bounty.length,wNewK('bounty'));z('auft',T_("Aufträge"),1,wNewK('quests'));z('best',T_("Bestiarium"),(m.kills||0)>0,wNewK('beast'))}
  return L}
-function campSub(a){const L=campSubs(a).map(x=>x[0]),w=(S.sub||{})[a];return L.includes(w)?w:L[0]}
+function campSub(a){const L=campSubs(a).map(x=>x[0]),w=(S.sub||{})[a];return L.includes(w)?w:a==='vorb'&&!tabOn('lager')?'training':L[0]}
 function campCur(){const s=S.screen,a=campArea();return s==='forge'?(forgeRef()?'veredeln':'schmieden'):s==='brut'?'torvik':s==='armory'?(S.armMulti?'schmelzen':'anlegen'):s==='bounty'?'kopf':s==='quests'?'auft':s==='beast'?'best':s==='leute'?'leute':s==='hub'?campSub(a):a==='wissen'?'ueber':''}
 function forgeRef(){return!!S.refSel||(S.sub||{}).schmiede==='veredeln'}
 function campGo(a,u){if(u!=='chal')S.duelIn=false;S.sub=S.sub||{};u=u||campSub(a);S.sub[a]=u;S.hubTab=a;S.screen=CSUB[a+':'+u]||'hub';S.armMulti=u==='schmelzen';S.armPick=[];S.armSel=S.refSel=null;S.tvMsg=null;S.hbOpen=false;S.info=null;S.bewK=null;S.campTop=1}

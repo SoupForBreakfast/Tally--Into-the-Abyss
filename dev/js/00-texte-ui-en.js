@@ -2299,6 +2299,8 @@ const TX_UI={
 "⛓ Brakks Ketten sprengen":"⛓ Break Brakk's chains",
 "Am Tor zur Grube hängen Brakks alte Ketten, mit einem Siegel aus Blei verschlossen. Du schlägst es auf. Die Ketten fallen. Unten wird es still, dann sehr laut.":"Brakk's old chains hang at the gate to the pit, sealed with lead. You strike it open. The chains fall. Below it goes quiet, then very loud.",
 "Bis 1,6× LP, 1,3× Angriff · epischer Fund":"Up to 1.6× HP, 1.3× attack · epic loot",
+"Noch darfst du nur ein Teil mitnehmen. Nimm erst das andere wieder raus.":"For now you may only take one item. Take the other one out first.",
+"<p class=\"small dim\" style=\"width:100%;margin:4px 0\">Ein Teil pro Abstieg. Mehr gibt Varga noch nicht frei.</p>":"<p class=\"small dim\" style=\"width:100%;margin:4px 0\">One item per descent. Varga won't release more yet.</p>",
 "♛ Zum Torwächter":"♛ To the warden",
 "🜂 Das gesprungene Siegel brechen":"🜂 Break the cracked seal",
 "Ab 1,8× LP · Schläge um ⅓ deiner LP · Kern":"From 1.8× HP · hits for ⅓ of your HP · core",
