@@ -73,7 +73,9 @@ function mapGen(s){const rows=[],tw=[],kA=(P.kamA||[]),ar=Math.floor((s-1)/10);l
   for(let j=0;j<b;j++)if(!e.some(x=>x.includes(j))){let bi=0,bd=9;for(let i=0;i<a;i++){const d=Math.abs(i/(Math.max(1,a-1))-j/Math.max(1,b-1));if(d<bd){bd=d;bi=i}}e[bi].push(j)}
   ed.push(e)}
  for(const r of [1,3]){const ai=rows[r].findIndex(o=>o.t==='anker');if(ai>=0)ed[r-1].forEach(e=>{if(!e.includes(ai))e.push(ai)})}
- if((P.keys||0)>0){const kw=Math.min(16,6+4*P.keys);for(const [r,i,W] of tw){if(ts||R()>=kw/(W+kw))continue;const row=rows[r];if(row[i].t==='anker'||row[i].deep||!row.some((o,j)=>j!==i&&o.t==='kampf'))continue;row[i]={t:'tresorTuer'};ts=1}}
+ if((P.keys||0)>0){const kw=Math.min(16,6+4*P.keys);for(const [r,i,W] of tw){if(ts||R()>=kw/(W+kw))continue;const row=rows[r];if(row[i].t==='anker'||row[i].deep||!row.some((o,j)=>j!==i&&o.t==='kampf'))continue;row[i]={t:'tresorTuer'};ts=1}
+  if(!ts&&P.keyW){const L=tw.filter(([r,i])=>{const row=rows[r];return row[i].t!=='anker'&&!row[i].deep&&row.some((o,j)=>j!==i&&o.t==='kampf')});if(L.length){const [r,i]=pick(L);rows[r][i]={t:'tresorTuer'};ts=1}}
+  P.keyW=ts?0:1}
  const npc=P.daily||P.duel?null:s===6&&!P.mottD&&!P.mottX&&mottTile()?'mott':((s===21&&R()<.5)||s===26)&&!P.samD&&!P.samX?'sammlerin':null,npcR=npc?(lern?pick([1,3]):ri(0,3)):-1;
  if(!lern&&!P.daily&&!P.duel&&!koopSeed()&&s>=6&&R()<.3){const rr=[1,2].filter(r=>rows[r].filter(o=>o.t==='kampf').length&&rows[r].length>1);if(rr.length){const r=pick(rr),ks=rows[r].map((o,i)=>o.t==='kampf'?i:-1).filter(i=>i>=0),i=pick(ks);rows[r][i]={t:'risiko'}}}
  rows.forEach((row,r)=>{const f=s+r;
