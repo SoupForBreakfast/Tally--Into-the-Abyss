@@ -29,7 +29,7 @@ if(!meta.intro){storyPages('prolog');if(c&&c.st&&c.st.id==='prolog'&&c.st.i<STOR
 else{try{const u=JSON.parse(localStorage.getItem('riss_ui')||'null');if(u&&CAMPSC.includes(u.s)&&SCR[u.s]){S.screen=u.s;if(u.t)S.hubTab=u.t;if(u.sb&&typeof u.sb==='object')S.sub=u.sb;if(u.s==='armory')S.armMulti=u.t==='schmiede';if(u.pg&&u.pg.k)S.cpg=u.pg;if(u.ba!=null)S.bsA=u.ba;if(u.fs)S.fSlot=u.fs;if(u.ft)S.fType=u.ft;const y=+(sessionStorage.getItem('riss_y')||0);if(y>0)setTimeout(()=>{try{window.scrollTo(0,y)}catch(e){}},120)}}catch(e){}
 if(c)try{S.trial=!!c.tr;S.jump=c.ju||false;S.chal=c.ch==='duel'&&!meta.duel?null:c.ch||null;
  if(c.end){S.end=c.end;S.screen='end'}else if(c.st&&STORIES[c.st.id]&&c.st.i<STORIES[c.st.id].p().length){S.screen='story';S.story=c.st}
- else if(c.sg&&SAGA[c.sg]){S.sagaDone=true;S.sagaId=c.sg;S.screen='hub';setTimeout(()=>{if(S.screen==='hub')saga(c.sg)},700)}}catch(e){S.screen='hub'}}}
+ else if(c.sg&&SAGA[c.sg]){S.sagaDone=true;S.sagaId=c.sg;S.screen='hub';setTimeout(()=>{if(S.screen==='hub')saga(c.sg);else S.sagaId=null},700)}}catch(e){S.screen='hub'}}}
 if(METAR)boot(METAR===2?T_("Dein Fortschritt war beschädigt. Die letzte Sicherungskopie wurde geladen."):T_("Dein Fortschritt war beschädigt und ließ sich nicht retten."));
 try{addEventListener('pagehide',()=>{try{sessionStorage.setItem('riss_y',String(Math.round(window.scrollY||0)))}catch(e){}})}catch(e){}
 const st=$('#stats');if(st&&st.addEventListener)st.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-i]');if(!c)return;S.info=S.info===c.dataset.i?null:c.dataset.i;render()});
