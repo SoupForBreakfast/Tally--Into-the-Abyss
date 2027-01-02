@@ -35,7 +35,8 @@ const evN=ai=>(meta.evA||{})[ai]||0,qVis=q=>!q.at||(meta.best||0)>=q.at||(meta.q
 const rwS=b=>Math.round(b*Math.max(1,1+((typeof meta!=='undefined'&&meta.best)||0)/30));
 function checkQuests(){for(const q of QUESTS)if(!meta.quests.includes(q.id)&&q.c()){meta.quests.push(q.id);const r=rwS(q.r);meta.essence+=r;saveMeta();sys(T_("Auftrag erfüllt: {0} · +{1} ✧",q.t,r))}}
 const gName=f=>{if(f===40&&hrimT())return KALDRA;if(f>50&&f%10===5&&deepB(f))return deepB(f).n;const ai=Math.min(AREAS.length-1,Math.floor((f-1)/10));return f%10===5?TW[Math.min(4,ai)].n:AREAS[ai].boss};
-function findNote(){const left=FUNDE.filter(x=>!meta.lore.includes(x[0]));if(!left.length)return false;const [id,t,x]=pick(left);P.ess+=3;log(T_("Fundstück: {0}. {1}",t,x),'good');unlock(id);return true}
+const noteA=id=>{const i=CHAP.findIndex(c=>c[1].includes(id));return i<2?0:i-2};
+function findNote(){const a=AREAS.indexOf(areaOf(P.floor)),left=FUNDE.filter(x=>!meta.lore.includes(x[0])&&noteA(x[0])<=a);if(!left.length)return false;const [id,t,x]=pick(left);P.ess+=3;log(T_("Fundstück: {0}. {1}",t,x),'good');unlock(id);return true}
 const PWR={5:{n:'Grubenkraft',d:'+20 % Schaden gegen Torwächter',e:{bossDmg:20}},10:{n:'Beutegier',d:'+40 % Gold',e:{gold:40}},15:{n:'Letzte Pflege',d:'Nach jedem Sieg 10 % der max. LP geheilt',e:{killHeal:10}},20:{n:'Knochenthron',d:'−10 % erlittener Schaden',e:{dr:10}},25:{n:'Ewige Glut',d:'25 % Chance, den Gegner in Brand zu setzen',e:{burn:25}},30:{n:'Meisterhieb',d:'+30 % Fähigkeitsschaden',e:{skill:30}},35:{n:'Eiswächterin',d:'+10 % Ausweichen',e:{dodge:10}},40:{n:'Uralter Frost',d:'Nach jedem Sieg 7 % der max. LP geheilt, −6 % erlittener Schaden',e:{killHeal:7,dr:6}},45:{n:'Hüterschwur',d:'+15 % max. LP',e:{hpP:15}},55:{n:'Gewebe',d:'+12 % Chance zu betäuben',e:{stun:12}},60:{n:'Fesselknoten',d:'+30 % Schaden gegen Betäubte',e:{stunDmg:30}},65:{n:'Vergessen',d:'Gegner haben 10 % weniger Angriff',e:{weaken:10}},70:{n:'Wegfinder',d:'+30 % Seelensplitter',e:{ess:30}},75:{n:'Sternenhaut',d:'−12 % erlittener Schaden',e:{dr:12}},80:{n:'Laternenlicht',d:'+12 % Lebensraub',e:{ls:12}},85:{n:'Ankerherz',d:'+20 % max. LP',e:{hpP:20}},90:{n:'Vargas Arm',d:'+15 % Angriff',e:{atkP:15}}};
 const MASTN=20;
 const memF=it=>{if(!it||!it.memento)return 0;if(it.mf)return it.mf;for(const f in GLORE)if(GLORE[f].m&&GLORE[f].m.n===it.name){it.mf=+f;return +f}return 0};
@@ -72,10 +73,12 @@ function saga(id,cb){if(typeof document==='undefined'||S.sagaOn||!SAGA[id])retur
  let shownAt=0;const show=()=>{q.style.transition='';q.style.opacity=0;shownAt=Date.now();setTimeout(()=>{q.textContent=G.l[i];dots.innerHTML=G.l.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');q.style.opacity=1},CFG.anim?350:0)};
  let lock=false;d.addEventListener('click',()=>{if(CFG.anim&&shownAt&&Date.now()-shownAt<700){shownAt=0;q.style.transition='none';q.textContent=G.l[i];dots.innerHTML=G.l.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');q.style.opacity=1;return}if(lock)return;lock=true;setTimeout(()=>lock=false,500);i++;if(i<G.l.length){show();return}d.classList.remove('on');setTimeout(()=>{d.remove();S.sagaOn=false;S.sagaId=null;if(cb)cb();render()},CFG.anim?700:0)});
  requestAnimationFrame(()=>{d.classList.add('on');show()})}
-function scOK(){return meta.scR!==meta.runs}
-function scMark(){meta.scR=meta.runs;saveMeta()}
+/* Noch offene Lagerszenen. Ist nach der ersten eine weitere offen, darf dieselbe Rückkehr auch die zweite zeigen, sonst kommen sie viele Abstiege zu spät. */
+function scLag(){const g=meta.gwin||[];return (!meta.brakkBr&&g.includes(5)?1:0)+(meta.gbPend||[]).filter(f=>GB[f]&&(!GB[f].ok||GB[f].ok())).length+SAGA_ORD.filter(([id,ok])=>!(meta.saga||{})[id]&&ok()).length+(!meta.vq&&meta.runs>=3?1:0)}
+function scOK(){if(S.sagaId)return false;return meta.scR!==meta.runs||((meta.scN||1)<2&&!meta.rankPend&&!tabPend()&&scLag()>=1)}
+function scMark(){meta.scN=meta.scR===meta.runs?(meta.scN||1)+1:1;meta.scR=meta.runs;saveMeta()}
 function sagaNext(){if(S.sagaOn||S.sagaDone||!meta.tut)return null;meta.saga=meta.saga||{};for(const [id,ok] of SAGA_ORD)if(!meta.saga[id]&&ok())return id;return null}
-function sagaCheck(){const id=sagaNext();if(!id)return;S.sagaDone=true;S.sagaId=id;setTimeout(()=>{if(S.screen==='hub')saga(id)},700)}
+function sagaCheck(){const id=sagaNext();if(!id)return;S.sagaDone=true;S.sagaId=id;setTimeout(()=>{if(S.screen==='hub')saga(id);else S.sagaId=null},700)}
 function unlock(id){if(!meta.lore.includes(id)){meta.lore.push(id);saveMeta();if(LORE[id])sys(T_("Neuer Chronik-Eintrag: „{0}“",LORE[id].t))}}
 const STORIES={
 bq0:{p:()=>QSTORY.bq0,end:()=>[{l:T_("„Ich schau mir die Wand an.“"),fn:()=>{meta.bq=1;saveMeta();S.screen='hub'}}]},
@@ -141,7 +144,7 @@ const g=group(T_("Tagesaufgaben · neu um Mitternacht"));for(const id of q.ids){
 function introDone(){meta.intro=true;['riss','stein','orden','varga','expedition'].forEach(unlock);saveMeta()}
 function clearRun(){if(!tabOk())return;try{localStorage.removeItem(RUNSAVE)}catch(e){}}
 function storyPages(id){S.screen='story';S.story={id,i:0}}
-function stLbl(id){const L=[[/^bq/,'Brenns Buch'],[/^rn_/,'Raunächte'],[/^vq/,'Varga'],[/^narbe/,'Die Narbe'],[/^gp_/,'Vor dem Tor'],[/^gw_/,'Nach dem Kampf'],[/^nl_/,'Die Leere'],[/^mott/,'Mott'],[/^ruf/,'Nach dem Kampf'],[/^erwacht/,'Im Lager'],[/^gb_/,'Im Lager'],[/^becher/,'Im Lager'],[/^pt_/,'Begleiter'],[/^probez?_/,'Probelauf'],[/^kaelen/,'Kaelen'],[/^kette/,'Die Ankerkette'],[/^epilog/,'Epilog'],[/^(intro|prolog)/,'Der Abgrund']];for(const [r,t] of L)if(r.test(id))return t;return''}
+function stLbl(id){const L=[[/^bq/,'Brenns Buch'],[/^rn_/,'Raunächte'],[/^vq/,'Varga'],[/^narbe/,'Die Narbe'],[/^gp_/,'Vor dem Tor'],[/^gw_/,'Nach dem Kampf'],[/^nl_/,'Die Leere'],[/^mott/,'Mott'],[/^ruf/,'Nach dem Kampf'],[/^erwacht/,'Im Lager'],[/^gb_/,'Im Lager'],[/^becher/,'Im Lager'],[/^brief/,'Im Lager'],[/^pt_/,'Begleiter'],[/^probez?_/,'Probelauf'],[/^kaelen/,'Kaelen'],[/^kette/,'Die Ankerkette'],[/^epilog/,'Epilog'],[/^(intro|prolog)/,'Der Abgrund']];for(const [r,t] of L)if(r.test(id))return t;return''}
 // Weiterblättern nur bei einem Tipp auf die Geschichte selbst, nicht auf etwas, das darüber liegt (Banner, Fenster).
 document.addEventListener('click',e=>{try{const w=e.composedPath();if(S.screen!=='story'||e.target.closest('button,a,input')||!w.includes($('#app'))&&e.target!==document.body&&e.target!==document.documentElement)return;const b=document.querySelector('#actions .stnext');if(b)b.click()}catch(x){}});
 function startTutorial(){newRun('krieger');P.tut=true;S.queue=[];logs=[];

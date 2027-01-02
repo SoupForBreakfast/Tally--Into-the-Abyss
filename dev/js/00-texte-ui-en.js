@@ -3719,5 +3719,15 @@ const TX_UI={
 "{0} bei {1} % LP":"{0} at {1}% HP",
 "dein Beutel auf Etage {0}":"your pouch on floor {0}",
 "Noch offen: {0}":"Still open: {0}",
-"Brenn fragt, wie der letzte Abstieg war.":"Brenn asks how the last descent went."
+"Brenn fragt, wie der letzte Abstieg war.":"Brenn asks how the last descent went.",
+"<details class=\"small kerbl\"><summary>Brenn ritzt {0} · <span class=\"c-ess\">+{1} ✧ ausgezahlt</span></summary>{2}<p class=\"dim\">Jede Kerbe: +1 % Splitter für immer.</p></details>":"<details class=\"small kerbl\"><summary>Brenn carves {0} · <span class=\"c-ess\">+{1} ✧ paid out</span></summary>{2}<p class=\"dim\">Every notch: +1 % shards forever.</p></details>",
+"von der Palisade ein Heiltrank und ein Schlüssel":"from the palisade a healing potion and a key",
+"von der Palisade ein Schlüssel":"from the palisade a key",
+"Wieder anlegen: {0}":"Equip again: {0}",
+"Zuletzt getragen. Stirbst du, bleibt es unten.":"Worn last time. If you die, it stays below.",
+"Zuletzt getragen. Nur Seelengebundenes kommt nach einem Tod zurück.":"Worn last time. Only soulbound gear comes back after a death.",
+"Du legst Brenn den Brief hin. Er liest ihn im Stehen. „Alter Sturkopf“, sagt er. „Selber.“":"You put the letter down in front of Brenn. He reads it standing up. “Stubborn old goat”, he says. “Look who's talking.”",
+"Er blättert zurück, bis zu einem ausgefransten Rand. Dort fehlt eine Seite. „Den Haken hatte ich längst gemacht. Jeden Abend noch mal drüber, damit er nicht verblasst. Eines Morgens war die Seite weg.“":"He leafs back to a frayed edge. A page is missing there. “I'd made that hook long ago. Went over it again every evening so it wouldn't fade. One morning the page was gone.”",
+"Du legst die Seite daneben, die du unten gefunden hast. Brenn streicht sie glatt und schiebt sie an ihren Platz. Dann zieht er den Haken noch einmal nach, ganz leicht.":"You lay the page you found below next to it. Brenn smooths it out and slides it back into place. Then he traces the hook one more time, very lightly.",
+"Er legt den Brief an die Stelle, wo die Seite war, und klappt das Buch zu. „So lange geht es so.“":"He puts the letter where the page used to be and closes the book. “It'll do until then.”"
 };
